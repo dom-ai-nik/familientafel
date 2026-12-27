@@ -1,0 +1,99 @@
+// Startbildschirm: zeigt je nach Uhrzeit das, was gerade gebraucht wird.
+import { h, wennNeu, jetzt, uhrzeit, datumLang, plusTage, tagKey } from '../kern.js';
+import { konfig, hatDienst } from '../konfig.js';
+import { nachLoebtau, erreichbar } from '../daten/abfahrten.js';
+import { termineAm, istElternsache } from '../daten/familie.js';
+import { spuren, restzeit } from './kinder.js';
+import { kitaPlan, tafel } from './abfahrten.js';
+import { termin, nichtVerbunden, standFamilie } from './kalender.js';
+import { heutigesBriefing, wetterBlock, mitbringen } from './briefing.js';
+
+// --- Zeigeruhr. Der farbige Keil läuft vom Minutenzeiger bis zum Losgehen. ----------------
+const P = (w, r) => [100 + r * Math.sin(w), 100 - r * Math.cos(w)].map(n => n.toFixed(2)).join(' ');
+const keil = (von, bis, r) => { const a = von * Math.PI / 30, b = bis * Math.PI / 30; return `M100 100L${P(a, r)}A${r} ${r} 0 ${b - a > Math.PI ? 1 : 0} 1 ${P(b, r)}Z`; };
+const ZIFFERN = Array.from({ length: 12 }, (_, i) => { const [x, y] = P((i + 1) * Math.PI / 6, 76).split(' '); return `<text x="${x}" y="${y}" dy=".36em">${i + 1}</text>`; }).join('');
+const STRICHE = Array.from({ length: 60 }, (_, i) => i % 5 ? `<path d="M${P(i * Math.PI / 30, 91)}L${P(i * Math.PI / 30, 95)}"/>` : `<path class="fuenf" d="M${P(i * Math.PI / 30, 88)}L${P(i * Math.PI / 30, 95)}"/>`).join('');
+export function uhr() {
+  const el = h('div', { class: 'zeigeruhr', role: 'img' });
+  return { el, update(ziele = []) {
+    const d = jetzt(), m = d.getMinutes() + d.getSeconds() / 60, s = d.getHours() % 12 + m / 60;
+    el.setAttribute('aria-label', `Es ist ${uhrzeit(d)} Uhr`);
+    const offen = ziele.map((z, i) => ({ nr: i + 1, rest: z ? (z - d) / 60000 : 0 })).filter(z => z.rest > 0 && z.rest < 60).sort((a, b) => b.rest - a.rest);
+    const gleich = offen.length > 1 && Math.abs(offen[0].rest - offen[1].rest) < 3;
+    wennNeu(el, `${Math.floor(d / 5000)}${offen.map(o => o.rest.toFixed(1))}`, () => {
+      const t = document.createElement('template');
+      t.innerHTML = `<svg viewBox="0 0 200 200"><circle class="blatt" cx="100" cy="100" r="96"/>${offen.map((o, i) => `<path class="keil k${o.nr}" d="${keil(m, m + o.rest, gleich && i ? 48 : 94)}"/>`).join('')}
+        <g class="striche">${STRICHE}</g><g class="ziffern">${ZIFFERN}</g><path class="std" d="M100 100L${P(s * Math.PI / 6, 48)}"/><path class="min" d="M100 100L${P(m * Math.PI / 30, 74)}"/><circle class="nabe" cx="100" cy="100" r="6"/></svg>`;
+      return t.content.firstChild;
+    });
+  } };
+}
+
+// --- Morgen und Abend: Kinderspuren mit Uhr -------------------------------------------------
+function routine(teil, ctx) {
+  const s = spuren(teil, ctx), u = uhr(), digital = h('p', { class: 'digital' }), bus = tafel('Zur Kita');
+  const tasche = h('section', { class: 'mit' });
+  const seite = h('aside', { class: 'seite' }, h('div', { class: 'uhrblock' }, u.el, digital), bus.el, tasche);
+  const el = h('div', { class: `ansicht start ${teil}` }, s.el, seite);
+  return { el, update() {
+    const plan = teil === 'morgen' ? kitaPlan(ctx) : null;
+    s.update(plan);
+    const r = konfig.kinder.map(k => restzeit(k, teil, plan));
+    u.update(r.map(x => x.bis)); digital.textContent = uhrzeit(jetzt());
+    const vorn = !plan || !hatDienst(konfig.kinder.find(k => k.ziel === 'schule') || {}) || r.some(x => x.unterwegs);
+    el.classList.toggle('busvorn', !!plan && vorn);
+    bus.el.hidden = !plan;
+    if (plan) bus.update(plan.wahl.slice(0, 2), ctx.daten.kita, { gross: vorn && 2, knapp: !vorn });
+    const morgens = teil === 'morgen', tag = plusTage(jetzt(), 1);
+    const l = morgens ? heutigesBriefing(ctx)?.mitbringen || [] : termineAm(ctx.daten.familie?.wert?.termine, tag).filter(x => !istElternsache(x)).slice(0, 3);
+    tasche.hidden = !l.length;
+    wennNeu(tasche, l, () => morgens ? [h('h2', {}, 'Mitnehmen'), mitbringen(l)] : [h('h2', {}, 'Morgen'), h('ul', {}, l.map(x => termin(x, tag, ctx)))]);
+  } };
+}
+
+// --- Tag und später Abend: Uhr, Termine, Bus ---------------------------------------------------
+function brett(ctx, spaet) {
+  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), satz = h('div', { class: 'satz' });
+  const plan = h('section', { class: 'plan' }), bus = tafel('Nach Löbtau');
+  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, u.el, digital, datum, satz), plan, bus.el), update() {
+    const d = jetzt(), b = heutigesBriefing(ctx), q = ctx.daten.familie, t = q?.wert?.termine;
+    u.update(); digital.textContent = uhrzeit(d); datum.textContent = datumLang(d);
+    wennNeu(satz, [b?.wetter, spaet], () => !spaet && b?.wetter ? wetterBlock(b.wetter) : []);
+    wennNeu(plan, [tagKey(d), Math.floor(d / 300000), q?.stand, spaet, !!konfig.quelle], () => {
+      if (!t) return [h('h2', {}, 'Heute'), konfig.quelle ? h('p', { class: 'frei' }, 'Kalender wird geladen.') : nichtVerbunden(ctx)];
+      const block = (name, tag) => {
+        const l = termineAm(t, tag).filter(x => !istElternsache(x) && (x.ganz || new Date(x.bis) > d));
+        return [h('h2', {}, name), l.length ? h('ul', { class: 'liste' }, l.slice(0, 4).map(x => termin(x, tag, ctx))) : h('p', { class: 'frei' }, name === 'Heute' ? 'Heute steht nichts mehr an.' : 'Nichts eingetragen')];
+      };
+      return [spaet ? [] : block('Heute', d), block('Morgen', plusTage(d, 1)), spaet ? block('Übermorgen', plusTage(d, 2)) : [], standFamilie(q) && h('p', { class: 'alter' }, standFamilie(q))];
+    });
+    const alle = [...(ctx.daten.altplauen?.wert || []), ...(ctx.daten.plauen?.wert || []).filter(a => a.linie === '63')].filter(nachLoebtau);
+    // Die 63 fährt beide Haltestellen an. Gezeigt wird sie dort, wo ihr einsteigt: S-Bahnhof Plauen.
+    const eigene = erreichbar(alle.filter(a => a.linie !== '63' || a.halt === 'plauen'), konfig.weg).sort((x, y) => x.ab - y.ab);
+    const a = ctx.daten.altplauen, p = ctx.daten.plauen;
+    bus.update(eigene.slice(0, 5), !a?.stand || !p?.stand ? a : a.stand < p.stand ? a : p, { gross: 1 });
+  } };
+}
+
+function nacht(ctx) {
+  const p = h('p');
+  return { el: h('button', { class: 'nacht', type: 'button', 'aria-label': 'Bildschirm aufwecken', onclick: () => ctx.wecke() }, p), update() { p.textContent = uhrzeit(jetzt()); } };
+}
+
+export default {
+  id: 'jetzt', name: 'Jetzt', zeichen: 'jetzt',
+  braucht: ctx => ctx.phase === 'morgen' ? ['familie', ...(konfig.kinder.some(k => k.ziel === 'kita' && hatDienst(k)) ? ['kita'] : [])]
+    : ctx.phase === 'nacht' ? [] : ctx.phase === 'abend' ? ['familie'] : ['familie', 'altplauen', 'plauen'],
+  mount(ctx) {
+    const el = h('div', { class: 'fuell' });
+    let p, teil;
+    return { el, update() {
+      if (p !== ctx.phase) {
+        p = ctx.phase;
+        teil = p === 'morgen' || p === 'abend' ? routine(p, ctx) : p === 'nacht' ? nacht(ctx) : brett(ctx, p === 'spaet');
+        el.replaceChildren(teil.el);
+      }
+      teil.update();
+    } };
+  },
+};
