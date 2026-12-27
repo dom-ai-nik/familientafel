@@ -76,6 +76,7 @@ export const SZENE = {
 
 export const WETTER = {
   sonne: svg(`<circle cx="100" cy="100" r="40" ${f(3)}/><path d="M100 18v22M100 160v22M18 100h22M160 100h22M42 42l16 16M142 142l16 16M158 42l-16 16M58 142l-16 16" ${L}/>`),
+  mond: svg(`<path d="M118 26a76 76 0 1 0 58 104 62 62 0 0 1-58-104Z" ${f(3)}/>`),
   wolke: svg(`<path d="M52 150a34 34 0 0 1 2-68 48 48 0 0 1 92-6 38 38 0 0 1 4 74Z" ${f('w')}/>`),
   heiter: svg(`<circle cx="128" cy="70" r="34" ${f(3)}/><path d="M128 8v14M186 70h-6M172 26l-9 10M84 26l9 10" ${L}/><path d="M46 164a32 32 0 0 1 2-64 44 44 0 0 1 84-4 34 34 0 0 1 4 68Z" ${f('w')}/>`),
   regen: svg(`<path d="M52 124a34 34 0 0 1 2-68 48 48 0 0 1 92-6 38 38 0 0 1 4 74Z" ${f('w')}/><path d="M66 146l-10 28M102 146l-10 28M138 146l-10 28" fill="none" stroke="var(--p2)" stroke-width="11" stroke-linecap="round"/>`),
@@ -83,6 +84,10 @@ export const WETTER = {
   nebel: svg(`<path d="M30 62h140M18 92h140M42 122h140M26 152h120" ${L}/>`),
   gewitter: svg(`<path d="M52 118a34 34 0 0 1 2-68 48 48 0 0 1 92-6 38 38 0 0 1 4 74Z" ${f('w')}/><path d="M106 104 78 148h24l-10 38 38-52h-24l12-30Z" ${f(3)}/>`),
 };
+
+export const TROPFEN = '<svg viewBox="0 0 24 30" aria-hidden="true" focusable="false"><path d="M12 2c5 7.5 9 11.5 9 17a9 9 0 0 1-18 0C3 13.5 7 9.5 12 2Z"/></svg>';
+export const SONNENCREME = svg(`<path d="M52 18h96l-12 122H64L52 18Z" ${f(3)}/><path d="M52 18h96" ${L}/><path d="M62 140h76v38c0 6-4 8-8 8H70c-4 0-8-2-8-8v-38Z" ${f('w')}/>
+  <circle cx="100" cy="78" r="17" ${f(1)}/><path d="M100 44v6M100 106v6M66 78h6M128 78h6M76 54l4 4M120 98l4 4M124 54l-4 4M80 98l-4 4" ${L}/><path d="M82 152v22M100 152v22M118 152v22" ${L}/>`);
 
 const N = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const zeichen = d => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${N}>${d}</svg>`;

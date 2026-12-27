@@ -4,6 +4,7 @@ import { konfig, phase, verbinde } from './konfig.js';
 import { ZEICHEN } from './bilder.js';
 import { holeAbfahrten } from './daten/abfahrten.js';
 import { holeFamilie, liesCode } from './daten/familie.js';
+import { holeWetter } from './daten/wetter.js';
 import jetztM from './module/jetzt.js';
 import kinderM from './module/kinder.js';
 import kalenderM from './module/kalender.js';
@@ -23,6 +24,7 @@ export const QUELLEN = {
     const k = konfig.kinder.find(x => x.ziel === 'kita'), start = new Date(Math.max(+jetzt(), +um(jetzt(), k.los)));
     return (await Promise.all(['plauen', 'altplauen'].map(p => holeAbfahrten(p, start)))).flat().sort((a, b) => a.ab - b.ab);
   } },
+  wetter:    { alle: 1800, merken: true, hole: holeWetter },
   familie:   { alle: 300, merken: true, hole: holeFamilie },
 };
 
