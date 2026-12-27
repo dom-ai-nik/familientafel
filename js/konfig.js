@@ -29,7 +29,7 @@ export const VORGABE = {
   weg: { plauen: 5, altplauen: 3 },
   pause: 20,          // Sekunden, bis der nächste Schritt gemeldet werden kann
   ton: true,
-  versteckt: ['prüfen', 'rechnung', 'anmelden', 'abmelden', 'bezahlen', 'überweisen', 'kündig', 'frist', 'antrag', 'beantragen', 'steuer'],
+  versteckt: ['to do', 'todo', 'gutschein', 'prüfen', 'rechnung', 'anmelden', 'abmelden', 'bezahlen', 'überweisen', 'kündig', 'frist', 'antrag', 'steuer'],
   quelle: null,       // { url, key } des Google-Skripts
 };
 
