@@ -4,10 +4,10 @@
 @font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(../fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
 
 /* Farben: Tag, Abend, Nacht. Jedes Kind behält seine Farbe. */
-:root{color-scheme:light;--tinte:#1b2a41;--leise:#51607a;--grund:#fff;--flaeche:#eef1f5;--linie:#d5dbe4;--k1:#ffc93d;--k2:#c9b6f7;--scheibe:#fff;--leiste:#1b2a41;--leistetext:#c6cfdd;--leistean:#fff;--warn:#a3261a;
+:root{color-scheme:light;--tinte:#1b2a41;--leise:#51607a;--grund:#fff;--flaeche:#eef1f5;--linie:#d5dbe4;--k1:#ffc93d;--k2:#c9b6f7;--scheibe:#fff;--leiste:#1b2a41;--leistetext:#c6cfdd;--leistean:#fff;--warn:#a3261a;--sonne:#ffb02e;
  --pi:#1b2a41;--pw:#fff;--p1:#f2664f;--p2:#4a90d9;--p3:#ffd75e;--p4:#6fbf73;
  --kal0:#ffc93d;--kal1:#c9b6f7;--kal2:#7fcf9b;--kal3:#f79a86;--kal4:#86bdf0}
-:root[data-licht=abend]{color-scheme:dark;--tinte:#f3dfc1;--leise:#c0a98c;--grund:#1d1815;--flaeche:#2a231e;--linie:#43382f;--k1:#4f3a10;--k2:#3a2c55;--scheibe:#1d1815;--leiste:#120f0d;--leistetext:#a08d76;--leistean:#f3dfc1;--warn:#f0a08c;
+:root[data-licht=abend]{color-scheme:dark;--tinte:#f3dfc1;--leise:#c0a98c;--grund:#1d1815;--flaeche:#2a231e;--linie:#43382f;--k1:#4f3a10;--k2:#3a2c55;--scheibe:#1d1815;--leiste:#120f0d;--leistetext:#a08d76;--leistean:#f3dfc1;--warn:#f0a08c;--sonne:#d18f2a;
  --pi:#0f0c0a;--pw:#d9c6aa;--p1:#b0503f;--p2:#4a6f9c;--p3:#d6a94a;--p4:#557f56;
  --kal0:#c7962a;--kal1:#8e78bf;--kal2:#5b9670;--kal3:#b56b5a;--kal4:#5d87af}
 :root[data-licht=nacht]{color-scheme:dark;--grund:#000;--tinte:#6b4f2a}
@@ -54,12 +54,13 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .ring circle{fill:none;stroke:var(--tinte);stroke-width:6;stroke-dasharray:296;stroke-dashoffset:296}
 .haelt .ring circle{stroke-dashoffset:0;transition:stroke-dashoffset var(--dauer,.9s) linear}
 .schritt.wartet .bild{opacity:.82}
+.start .mitte{container-type:size}.start .schritt{height:min(18rem,100cqh - 6rem)}.start .szene{height:min(17rem,100cqh - 6rem)}
 .gross{font:700 2.7rem/1.15 Andika,sans-serif}
 .hinweis{font:400 1.25rem/1.35 Andika,sans-serif;min-height:1.4em}
 .vorlesen{position:absolute;top:1.5rem;right:1.6rem;width:4rem;height:4rem;padding:.95rem;border-radius:50%;background:var(--tinte);color:var(--k1)}
 .spur[data-kind="2"] .vorlesen{color:var(--k2)}
 .szene{height:min(17rem,40vh);aspect-ratio:320/272}
-.klein .szene{width:100%;height:auto;aspect-ratio:1}
+.spur.klein .szene{width:100%;height:auto;aspect-ratio:1}
 .spur.klein header{padding-right:0}.klein .gross{font-size:1.9rem}.klein .rest{visibility:hidden}
 
 .weg{position:relative;padding-top:4.1rem}
@@ -74,8 +75,29 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .ende svg{width:120%;margin-left:-10%}
 .stein.haelt{background:color-mix(in srgb,var(--tinte) 25%,transparent);transition:background 1.2s}
 
+/* Wetter */
+.wetterband{background:var(--grund);border-top:.25rem solid var(--tinte);padding:.65rem 1.4rem .7rem}
+.wetterband h2{font-size:1.5rem;margin-bottom:.3rem}
+.bandzeile{display:flex;gap:.7rem;align-items:stretch}.bandzeile.leer{height:0}
+.stunden{flex:1;padding:0;list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.stunden li{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;align-items:center;column-gap:.35rem;line-height:1.05;padding:0 .2rem}
+.stunden li+li{border-left:2px solid var(--linie)}
+.stunden .um{grid-column:1/3;font-size:1.1rem;color:var(--leise);white-space:nowrap}
+.stunden .wbild{width:2.9rem;height:2.9rem}.stunden b{font-size:1.8rem;font-variant-numeric:tabular-nums}
+.werte{grid-column:1/3;display:flex;align-items:center;justify-content:center;gap:.25rem;min-height:1.6rem}
+.regen{display:inline-flex;align-items:center;gap:.25rem;font-weight:700;font-size:1.12rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tropfen{position:relative;width:.95rem;height:1.2rem;flex:none}.tropfen path{fill:var(--grund);stroke:var(--tinte);stroke-width:2.6;stroke-linejoin:round}
+.voll{position:absolute;inset:0;clip-path:inset(var(--leer) 0 0 0)}.voll path{fill:var(--p2)}
+.uv{font-weight:700;font-size:1rem;padding:.08rem .35rem;border-radius:.3rem;box-shadow:inset 0 0 0 2px var(--linie);white-space:nowrap}.uv.schutz{background:var(--sonne);color:#1b2a41;box-shadow:none}
+.creme{height:100%;width:13.2rem;display:flex;align-items:center;gap:.6rem;background:var(--sonne);color:#1b2a41;border-radius:.4rem;padding:.3rem .5rem;line-height:1.15}
+.creme b,.creme span{display:block}.creme b{font:700 1.2rem Andika,sans-serif}.creme p span{font-size:1.12rem;font-weight:700;white-space:nowrap}
+.tube{width:3.3rem;height:3.3rem;flex:none;--pi:#1b2a41;--pw:#fff;--p1:#f2664f;--p3:#ffe48a}
+[data-licht=abend] .wetterband,[data-licht=abend] .morgenwetter{--pi:#f3dfc1;--pw:#6b5a49;--p3:#d6a94a}
+.morgenwetter .wbild{width:4.4rem;height:4.4rem}.morgenwetter .wetter p>span{display:inline-flex;margin-right:.7rem}.morgenwetter .creme{margin-top:.7rem;width:auto;height:auto}
+
 /* Start am Morgen und am Abend */
-.start{display:grid;grid-template-columns:minmax(0,1fr) 21.5rem}
+.start{display:grid;grid-template-columns:minmax(0,1fr) 21.5rem;grid-template-rows:minmax(0,1fr) auto}
+.start>.seite{grid-column:2;grid-row:1/3}
 .start .spuren:has(.klein){grid-template-columns:13.5rem minmax(0,1fr)}
 .start .spuren:has(.klein:last-child){grid-template-columns:minmax(0,1fr) 15rem}
 .start .spuren:has(.klein)>*{grid-row:1}
@@ -113,17 +135,17 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .leer,.frei{color:var(--leise);padding:.5rem 0;font-size:1.25rem}
 
 /* Tag */
-.brett{display:grid;grid-template-columns:22rem minmax(0,1fr) minmax(0,1fr)}
+.brett{display:grid;grid-template-columns:22rem minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.brett>.zeitfeld{grid-row:1/3}.brett>.wetterband{grid-column:2/4}
 .zeitfeld{background:var(--tinte);color:var(--grund);padding:1.8rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center}
 [data-licht=abend] .zeitfeld{background:var(--flaeche);color:var(--tinte)}
 .zeitfeld .zeigeruhr{width:16rem}
 .zeitfeld .digital{font-size:6.4rem;line-height:1}
 .zeitfeld .datum{font:700 1.5rem Andika,sans-serif}
-.satz{margin-top:auto;width:100%}
-.plan,.brett .tafel{padding:1.8rem;overflow:auto}
+.zeitfeld .wetter{margin-top:auto;width:100%}
+.plan,.brett .tafel{padding:1.4rem 1.8rem;overflow:hidden}
 .brett .tafel{border-left:2px solid var(--linie)}
-.plan h2,.brett .tafel h2{font-size:2rem;margin-bottom:.6rem}.plan h2:not(:first-child){margin-top:1.8rem}
-.brett .fahrt{padding:.8rem 0}
+.plan h2,.brett .tafel h2{font-size:2rem;margin-bottom:.6rem}.plan h2:not(:first-child){margin-top:1.3rem}
+.brett .fahrt{padding:.65rem 0}
 .termin{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.8rem;padding:.55rem .8rem;margin-bottom:.5rem;background:var(--flaeche);border-radius:.4rem;box-shadow:inset .5rem 0 0 var(--kal);padding-left:1.2rem;line-height:1.25}
 .termin b{font-size:1.35rem;overflow-wrap:anywhere;grid-row:1;grid-column:1}.termin .zeit{grid-row:1;grid-column:2;font-weight:700;font-size:1.35rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .termin small{grid-column:1/3;color:var(--leise)}
@@ -191,11 +213,11 @@ input[type=number]{width:5.5rem}textarea{width:100%}
 
 /* Hochformat */
 @media(orientation:portrait){
- .start,.start.busvorn{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+ .start,.start.busvorn{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto auto}.start>.seite{grid-column:1;grid-row:3}.start.abend{grid-template-rows:minmax(0,1fr) auto}.start.abend>.seite{grid-row:2}
  .seite{display:grid;grid-template-columns:14rem minmax(0,1fr);column-gap:1.8rem;border-top:3px solid var(--tinte)}.uhrblock{grid-row:1/4}
  .busvorn .uhrblock{grid-template-columns:1fr}.busvorn .zeigeruhr{width:14rem}
- .zeigeruhr{width:14rem}.schritt{height:min(17rem,34vw)}.szene{height:min(15rem,30vw)}
- .brett{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)}.zeitfeld{grid-column:1/3;display:grid;grid-template-columns:16rem 1fr;justify-items:start;text-align:left;column-gap:2.4rem}.zeitfeld .zeigeruhr{grid-row:1/4}.satz{margin:0}
+ .zeigeruhr{width:14rem}.start .schritt{height:min(17rem,34vw,100cqh - 6rem)}.start .szene{height:min(15rem,30vw,100cqh - 6rem)}
+ .brett{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto}.brett>.zeitfeld{grid-row:1}.brett>.wetterband{grid-column:1/3}.zeitfeld{grid-column:1/3;display:grid;grid-template-columns:16rem 1fr;justify-items:start;text-align:left;column-gap:2.4rem}.zeitfeld .zeigeruhr{grid-row:1/4}.zeitfeld .wetter{margin:0}
  .bloecke{grid-template-columns:1fr 1fr}.zwei .fahrt{grid-template-columns:3.6rem minmax(0,1fr) auto}.zwei .los{grid-column:2/4;justify-self:start}
  nav button{flex-direction:column;gap:.2rem;font-size:1.1rem}nav button:last-child{flex:1}nav button:last-child span{font-size:inherit}nav button:last-child svg{width:2.1rem}
  .tage{grid-template-columns:1fr;align-content:start}.tag{border-left:0;border-top:2px solid var(--linie)}
@@ -204,9 +226,9 @@ input[type=number]{width:5.5rem}textarea{width:100%}
 /* Handy */
 @media(max-width:560px){
  #app{height:100dvh}.start{display:block;height:auto}.spuren{height:auto;grid-auto-flow:row;grid-auto-columns:auto}.start .spuren:has(.klein){grid-template-columns:1fr!important}.start .spuren:has(.klein)>*{grid-row:auto}
- .spur{padding:1.1rem 1.1rem 1rem}.schritt{height:13rem}.szene{height:12rem}.mitte{padding:.8rem 0}.gross{font-size:2.1rem}.klein .mitte{padding:0}.klein .szene{width:8rem}
+ .start .mitte{container-type:normal}.spur{padding:1.1rem 1.1rem 1rem}.start .schritt,.schritt{height:13rem}.start .szene,.szene{height:12rem}.wetterband{padding:1rem 1.1rem}.bandzeile{flex-direction:column}.creme{width:auto}.mitte{padding:.8rem 0}.gross{font-size:2.1rem}.klein .mitte{padding:0}.spur.klein .szene{width:8rem}
  .seite{grid-template-columns:9rem minmax(0,1fr);column-gap:1rem;padding:1.1rem}.zeigeruhr,.busvorn .zeigeruhr{width:9rem}.digital{font-size:2.4rem}
- .brett,.zwei,.felder,.bloecke{display:block;height:auto}.zeitfeld{grid-template-columns:9.5rem 1fr;padding:1.1rem;column-gap:1.1rem}.zeitfeld .zeigeruhr{width:9.5rem}.zeitfeld .digital{font-size:4rem}.zeitfeld .datum{font-size:1.15rem}.satz{grid-column:1/3}
+ .brett,.zwei,.felder,.bloecke{display:block;height:auto}.zeitfeld{grid-template-columns:9.5rem 1fr;padding:1.1rem;column-gap:1.1rem}.zeitfeld .zeigeruhr{width:9.5rem}.zeitfeld .digital{font-size:4rem}.zeitfeld .datum{font-size:1.15rem}.zeitfeld .wetter{grid-column:1/3}
  .plan,.brett .tafel,.zwei .tafel{padding:1.1rem;border-left:0!important}.zwei .tafel+.tafel{border-top:2px solid var(--linie)}
  nav button{height:4.1rem;font-size:.86rem}nav svg,nav button:last-child svg{width:1.6rem;height:1.6rem}
  .leiste{padding:1rem 1.1rem;flex-wrap:wrap;gap:.6rem}.leiste h1{font-size:1.45rem}.leiste .leise{margin-left:0}.umschalter{padding:1rem 1.1rem}
