@@ -6,7 +6,8 @@ import { termineAm, istElternsache } from '../daten/familie.js';
 import { spuren, restzeit } from './kinder.js';
 import { kitaPlan, tafel } from './abfahrten.js';
 import { termin, nichtVerbunden, standFamilie } from './kalender.js';
-import { heutigesBriefing, wetterBlock, mitbringen } from './briefing.js';
+import { heutigesBriefing, mitbringen } from './briefing.js';
+import { wetterband, jetztWetter, morgenWetter } from './wetter.js';
 
 // --- Zeigeruhr. Der farbige Keil läuft vom Minutenzeiger bis zum Losgehen. ----------------
 const P = (w, r) => [100 + r * Math.sin(w), 100 - r * Math.cos(w)].map(n => n.toFixed(2)).join(' ');
@@ -34,10 +35,14 @@ function routine(teil, ctx) {
   const s = spuren(teil, ctx), u = uhr(), digital = h('p', { class: 'digital' }), bus = tafel('Zur Kita');
   const tasche = h('section', { class: 'mit' });
   const seite = h('aside', { class: 'seite' }, h('div', { class: 'uhrblock' }, u.el, digital), bus.el, tasche);
-  const el = h('div', { class: `ansicht start ${teil}` }, s.el, seite);
+  // Morgens das Wetter von heute unter den Spuren, abends ein kurzer Blick auf morgen in der Seitenleiste.
+  const band = teil === 'morgen' ? wetterband() : null, morgen = teil === 'abend' ? morgenWetter() : null;
+  if (morgen) seite.append(morgen.el);
+  const el = h('div', { class: `ansicht start ${teil}` }, s.el, band?.el, seite);
   return { el, update() {
     const plan = teil === 'morgen' ? kitaPlan(ctx) : null;
     s.update(plan);
+    band?.update(ctx.daten.wetter, jetzt(), jetzt().getHours()); morgen?.update(ctx.daten.wetter, plusTage(jetzt(), 1));
     const r = konfig.kinder.map(k => restzeit(k, teil, plan));
     u.update(r.map(x => x.bis)); digital.textContent = uhrzeit(jetzt());
     const vorn = !plan || !hatDienst(konfig.kinder.find(k => k.ziel === 'schule') || {}) || r.some(x => x.unterwegs);
@@ -53,17 +58,17 @@ function routine(teil, ctx) {
 
 // --- Tag und später Abend: Uhr, Termine, Bus ---------------------------------------------------
 function brett(ctx, spaet) {
-  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), satz = h('div', { class: 'satz' });
+  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), band = wetterband({ titel: spaet ? 'Wetter morgen' : 'Wetter heute' });
   const plan = h('section', { class: 'plan' }), bus = tafel('Nach Löbtau');
-  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, u.el, digital, datum, satz), plan, bus.el), update() {
-    const d = jetzt(), b = heutigesBriefing(ctx), q = ctx.daten.familie, t = q?.wert?.termine;
+  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, u.el, digital, datum, draussen.el), plan, bus.el, band.el), update() {
+    const d = jetzt(), q = ctx.daten.familie, t = q?.wert?.termine;
     u.update(); digital.textContent = uhrzeit(d); datum.textContent = datumLang(d);
-    wennNeu(satz, [b?.wetter, spaet], () => !spaet && b?.wetter ? wetterBlock(b.wetter) : []);
+    draussen.update(ctx.daten.wetter); band.update(ctx.daten.wetter, spaet ? plusTage(d, 1) : d, spaet ? 7 : d.getHours());
     wennNeu(plan, [tagKey(d), Math.floor(d / 300000), q?.stand, spaet, !!konfig.quelle], () => {
       if (!t) return [h('h2', {}, 'Heute'), konfig.quelle ? h('p', { class: 'frei' }, 'Kalender wird geladen.') : nichtVerbunden(ctx)];
       const block = (name, tag) => {
         const l = termineAm(t, tag).filter(x => !istElternsache(x) && (x.ganz || new Date(x.bis) > d));
-        return [h('h2', {}, name), l.length ? h('ul', { class: 'liste' }, l.slice(0, 4).map(x => termin(x, tag, ctx))) : h('p', { class: 'frei' }, name === 'Heute' ? 'Heute steht nichts mehr an.' : 'Nichts eingetragen')];
+        return [h('h2', {}, name), l.length ? h('ul', { class: 'liste' }, l.slice(0, 3).map(x => termin(x, tag, ctx))) : h('p', { class: 'frei' }, name === 'Heute' ? 'Heute steht nichts mehr an.' : 'Nichts eingetragen')];
       };
       return [spaet ? [] : block('Heute', d), block('Morgen', plusTage(d, 1)), spaet ? block('Übermorgen', plusTage(d, 2)) : [], standFamilie(q) && h('p', { class: 'alter' }, standFamilie(q))];
     });
@@ -71,7 +76,7 @@ function brett(ctx, spaet) {
     // Die 63 fährt beide Haltestellen an. Gezeigt wird sie dort, wo ihr einsteigt: S-Bahnhof Plauen.
     const eigene = erreichbar(alle.filter(a => a.linie !== '63' || a.halt === 'plauen'), konfig.weg).sort((x, y) => x.ab - y.ab);
     const a = ctx.daten.altplauen, p = ctx.daten.plauen;
-    bus.update(eigene.slice(0, 5), !a?.stand || !p?.stand ? a : a.stand < p.stand ? a : p, { gross: 1 });
+    bus.update(eigene.slice(0, 4), !a?.stand || !p?.stand ? a : a.stand < p.stand ? a : p, { gross: 1 });
   } };
 }
 
@@ -82,8 +87,8 @@ function nacht(ctx) {
 
 export default {
   id: 'jetzt', name: 'Jetzt', zeichen: 'jetzt',
-  braucht: ctx => ctx.phase === 'morgen' ? ['familie', ...(konfig.kinder.some(k => k.ziel === 'kita' && hatDienst(k)) ? ['kita'] : [])]
-    : ctx.phase === 'nacht' ? [] : ctx.phase === 'abend' ? ['familie'] : ['familie', 'altplauen', 'plauen'],
+  braucht: ctx => ctx.phase === 'morgen' ? ['familie', 'wetter', ...(konfig.kinder.some(k => k.ziel === 'kita' && hatDienst(k)) ? ['kita'] : [])]
+    : ctx.phase === 'nacht' ? [] : ctx.phase === 'abend' ? ['familie', 'wetter'] : ['familie', 'wetter', 'altplauen', 'plauen'],
   mount(ctx) {
     const el = h('div', { class: 'fuell' });
     let p, teil;

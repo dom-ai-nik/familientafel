@@ -77,6 +77,7 @@ export default {
             block('Ton und Bildschirm', h('div', { class: 'einstellung' }, h('span', {}, 'Vorlesen und Töne'), h('button', { class: 'knopf leise', type: 'button', 'aria-pressed': konfig.ton, onclick: e => { konfig.ton = !konfig.ton; setzeTon(konfig.ton); sichere(); e.currentTarget.textContent = konfig.ton ? 'An' : 'Aus'; e.currentTarget.setAttribute('aria-pressed', konfig.ton); sprich('Der Ton ist an.'); } }, konfig.ton ? 'An' : 'Aus')),
               vollbild && h('button', { class: 'knopf leise', type: 'button', onclick: () => document.documentElement.requestFullscreen().catch(() => {}) }, 'Vollbild öffnen'),
               h('button', { class: 'knopf leise', type: 'button', onclick: e => { routineNeu(); e.currentTarget.textContent = 'Routine von heute ist zurückgesetzt'; } }, 'Routine von heute zurücksetzen')),
+            block('Quellen', h('p', { class: 'erklaer' }, 'Wetter: Open-Meteo.com (CC BY 4.0). Abfahrten: VVO. Sonnenschutz ab UV-Index 3, wie von WHO und Bundesamt für Strahlenschutz empfohlen.')),
             block('Probelauf', h('p', { class: 'erklaer' }, 'Zeigt den Startbildschirm, wie er am nächsten Schultag aussieht.'),
               h('div', { class: 'proben' }, probe.map(([, n, z]) => h('button', { class: 'knopf leise', type: 'button', onclick: () => { stelleUhr(um(naechsterSchultag(), z)); ctx.gehe('jetzt', true); } }, n)),
                 uhrVerstellt() && h('button', { class: 'knopf', type: 'button', onclick: () => { stelleUhr(null); ctx.gehe('jetzt', true); } }, 'Zurück zur echten Zeit'))))));
