@@ -1,13 +1,18 @@
 // Brücke zur Familientafel-App auf dem Tablet. Im normalen Browser gibt es sie nicht.
 const B = window.Haus, offen = new Map(), hoerer = new Set();
-let nr = 0;
+let nr = 0, fassung = null;
+
+/** Neueste Fassung der App. Ältere bekommen im Elternbereich einen Hinweis. */
+const APP_FASSUNG = 2;
+export const appVeraltet = () => fassung != null && fassung < APP_FASSUNG;
+export const appLaedtSelbst = () => fassung >= 2; // ab 2 öffnet die App den Download im Browser
 
 export const inHuelle = !!B;
 if (B) B.onmessage = e => {
   let d; try { d = JSON.parse(e.data); } catch { return; }
   if (d.ereignis) { hoerer.forEach(f => f(d.ereignis)); return; }
   const f = offen.get(d.id); if (!f) return;
-  offen.delete(d.id); clearTimeout(f.wecker);
+  offen.delete(d.id); clearTimeout(f.wecker); if (d.fassung) fassung = d.fassung;
   if (d.fehler) f.nein(new Error(d.fehler)); else f.ja(d);
 };
 
@@ -31,6 +36,10 @@ export function ruf(art, mehr = {}) {
 export async function schnittstelle(ziel, pfad, methode = 'GET', inhalt = null) {
   const a = await ruf('hole', { ziel, pfad, methode, inhalt: inhalt && JSON.stringify(inhalt) });
   let d = null; try { d = a.inhalt ? JSON.parse(a.inhalt) : null; } catch { throw new Error('Unerwartete Antwort.'); }
-  if (a.status >= 400) throw new Error(a.status === 429 ? 'Zu viele Befehle auf einmal. Gleich noch einmal versuchen.' : `Der Befehl wurde abgelehnt (${a.status}).`);
+  if (a.status >= 400) {
+    const code = d?.errors?.[0]?.code; // FRITZ!OS nennt den Grund im Code
+    if (code === 3001) throw new Error('Die Anmeldung ist abgelaufen. App schließen und neu öffnen, dann die neue App-Fassung laden.');
+    throw new Error(a.status === 429 ? 'Zu viele Befehle auf einmal. Gleich noch einmal versuchen.' : `Der Befehl wurde abgelehnt (${a.status}${code ? `, Code ${code}` : ''}).`);
+  }
   return d;
 }
