@@ -90,12 +90,11 @@ async function bleibWach() {
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-let fassung = null;
+const FASSUNG = '1.1.2'; // muss zu version.json passen
 async function pruefeFassung() {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;
-    if (fassung && v !== fassung && Date.now() - zuletzt > 120000 && modul.id === 'jetzt') location.reload();
-    fassung ||= v;
+    if (v !== FASSUNG && Date.now() - zuletzt > 120000 && modul.id === 'jetzt') location.reload();
   } catch { /* offline */ }
 }
 
