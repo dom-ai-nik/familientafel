@@ -4,6 +4,8 @@ import { konfig, sichere, SCHRITTE, hatDienst, stelleDienst, verbinde } from '..
 import { SCHRITTBILD, FIGUR, ZEICHEN } from '../bilder.js';
 import { liesCode } from '../daten/familie.js';
 import { routineNeu } from './kinder.js';
+import { inHuelle, sag } from '../huelle.js';
+import { geraete, raeume, raumname, schluessel, ordne, verschiebe } from '../daten/haus.js';
 
 const block = (titel, ...inhalt) => h('section', { class: 'block' }, h('h2', {}, titel), inhalt);
 const zeileE = (text, feld, id) => h('div', { class: 'einstellung' }, h('label', { for: id }, text), feld);
@@ -59,6 +61,22 @@ function kalenderblock(ctx) {
   h('p', { class: 'erklaer' }, 'Einen einzelnen Termin blendest du aus, indem du im Google Kalender #e an den Titel hängst.'));
 }
 
+/** Verbindungen und Räume fürs Smarthome. Die Zugangsdaten selbst liegen in der App, nicht hier. */
+function hausblock(ctx) {
+  const inhalt = h('div', { class: 'hausliste' });
+  const male = () => {
+    const q = [['FRITZ!Box', ctx.daten.fritz], ['Hue', ctx.daten.hue], ['SwitchBot', ctx.daten.switchbot]], alle = geraete(ctx.daten), liste = raeume(ctx.daten);
+    const namen = [...new Map([...liste.map(r => r.name), ...alle.map(g => (g.art === 'licht' ? g.name : raumname(g.name)))].map(n => [schluessel(n), n])).values()].sort((a, b) => a.localeCompare(b, 'de'));
+    const ort = g => (konfig.haus?.zuordnung[g.id] === '-' ? '-' : liste.find(r => [...r.licht.map(x => 'h:' + x.id), ...r.heizungen.map(x => 'f:' + x.uid), ...r.klima.map(x => x.id)].includes(g.id))?.name);
+    inhalt.replaceChildren(h('ul', {}, q.map(([n, d]) => h('li', { class: 'einstellung' }, h('span', {}, n), h('b', {}, d.fehler || (!d.wert ? 'Wird geprüft' : d.wert.getrennt ? 'Nicht verbunden' : 'Verbunden'))))),
+      ...(alle.length ? [h('h3', {}, 'In welchem Raum steht was?'), ...alle.map(g => { const id = 'g' + nr++; return zeileE(`${g.name} (${{ licht: 'Licht', heizung: 'Heizung', klima: 'Sensor' }[g.art]})`, h('select', { id, onchange: e => { ordne(g.id, e.target.value); male(); } }, namen.map(n => h('option', { value: n, selected: n === ort(g) }, n)), h('option', { value: '-', selected: ort(g) === '-' }, 'Nicht zeigen')), id); }),
+        h('h3', {}, 'Reihenfolge'), h('ul', { class: 'schrittliste' }, liste.map((r, i) => h('li', {}, h('span', {}, r.name), h('button', { class: 'rund', type: 'button', 'aria-label': `${r.name} nach vorn`, disabled: i === 0, bild: ZEICHEN.hoch, onclick: () => { verschiebe(liste, i, i - 1); male(); } }), h('button', { class: 'rund', type: 'button', 'aria-label': `${r.name} nach hinten`, disabled: i === liste.length - 1, bild: ZEICHEN.runter, onclick: () => { verschiebe(liste, i, i + 1); male(); } }))))] : []));
+  };
+  male();
+  if (inHuelle) Promise.allSettled(['fritz', 'hue', 'switchbot'].map(k => ctx.lade(k))).then(male);
+  return block('Smarthome', h('button', { class: 'knopf', type: 'button', onclick: () => sag('einrichten') }, 'Geräte verbinden oder trennen'), inhalt, h('button', { class: 'knopf leise', type: 'button', onclick: male }, 'Liste auffrischen'));
+}
+
 export default {
   id: 'eltern', name: 'Eltern', zeichen: 'eltern',
   braucht: () => [],
@@ -70,7 +88,7 @@ export default {
       const vollbild = document.fullscreenEnabled && !document.fullscreenElement && !matchMedia('(display-mode: fullscreen)').matches;
       el.replaceChildren(h('div', { class: 'leiste' }, h('h1', {}, 'Elternbereich'), h('button', { class: 'knopf', type: 'button', onclick: () => ctx.gehe('jetzt') }, 'Fertig')),
         h('div', { class: 'bloecke' }, konfig.kinder.map(k => kindblock(k, ctx)),
-          h('div', { class: 'spalte' }, kalenderblock(ctx),
+          h('div', { class: 'spalte' }, inHuelle && hausblock(ctx), kalenderblock(ctx),
             block('Wege und Zeiten', zahlfeld('Fußweg zum S-Bahnhof Plauen', konfig.weg, 'plauen', 30, 'Minuten'), zahlfeld('Fußweg nach Altplauen', konfig.weg, 'altplauen', 30, 'Minuten'),
               zeitfeld('Abendroutine ab', konfig.zeiten, 'abendAb'), zeitfeld('Bildschirm dunkel ab', konfig.zeiten, 'nachtAb'), zeitfeld('Bildschirm hell ab', konfig.zeiten, 'morgenAb'),
               zahlfeld('Wartezeit, bis der nächste Schritt gemeldet werden kann', konfig, 'pause', 600, 'Sekunden')),
