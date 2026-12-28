@@ -4,7 +4,7 @@ import { konfig, sichere, SCHRITTE, hatDienst, stelleDienst, verbinde } from '..
 import { SCHRITTBILD, FIGUR, ZEICHEN } from '../bilder.js';
 import { liesCode } from '../daten/familie.js';
 import { routineNeu } from './kinder.js';
-import { inHuelle, sag } from '../huelle.js';
+import { inHuelle, sag, appVeraltet, appLaedtSelbst } from '../huelle.js';
 import { geraete, raeume, raumname, schluessel, ordne, verschiebe } from '../daten/haus.js';
 
 const block = (titel, ...inhalt) => h('section', { class: 'block' }, h('h2', {}, titel), inhalt);
@@ -68,7 +68,8 @@ function hausblock(ctx) {
     const q = [['FRITZ!Box', ctx.daten.fritz], ['Hue', ctx.daten.hue], ['SwitchBot', ctx.daten.switchbot]], alle = geraete(ctx.daten), liste = raeume(ctx.daten);
     const namen = [...new Map([...liste.map(r => r.name), ...alle.map(g => (g.art === 'licht' ? g.name : raumname(g.name)))].map(n => [schluessel(n), n])).values()].sort((a, b) => a.localeCompare(b, 'de'));
     const ort = g => (konfig.haus?.zuordnung[g.id] === '-' ? '-' : liste.find(r => [...r.licht.map(x => 'h:' + x.id), ...r.heizungen.map(x => 'f:' + x.uid), ...r.klima.map(x => x.id)].includes(g.id))?.name);
-    inhalt.replaceChildren(h('ul', {}, q.map(([n, d]) => h('li', { class: 'einstellung' }, h('span', {}, n), h('b', {}, d.fehler || (!d.wert ? 'Wird geprüft' : d.wert.getrennt ? 'Nicht verbunden' : 'Verbunden'))))),
+    const neu = appVeraltet() ? [h('p', { class: 'erklaer' }, 'Es gibt eine neue Fassung der App. ' + (appLaedtSelbst() ? '' : 'Öffne die Familientafel in Chrome, tippe auf „Zuhause“ und lade die App noch einmal. Die Verbindungen bleiben erhalten.')), appLaedtSelbst() && h('a', { class: 'knopf', href: 'android/familientafel.apk' }, 'Neue Fassung laden')].filter(Boolean) : [];
+    inhalt.replaceChildren(...neu, h('ul', {}, q.map(([n, d]) => h('li', { class: 'einstellung' }, h('span', {}, n), h('b', {}, d.fehler || (!d.wert ? 'Wird geprüft' : d.wert.getrennt ? 'Nicht verbunden' : 'Verbunden'))))),
       ...(alle.length ? [h('h3', {}, 'In welchem Raum steht was?'), ...alle.map(g => { const id = 'g' + nr++; return zeileE(`${g.name} (${{ licht: 'Licht', heizung: 'Heizung', klima: 'Sensor' }[g.art]})`, h('select', { id, onchange: e => { ordne(g.id, e.target.value); male(); } }, namen.map(n => h('option', { value: n, selected: n === ort(g) }, n)), h('option', { value: '-', selected: ort(g) === '-' }, 'Nicht zeigen')), id); }),
         h('h3', {}, 'Reihenfolge'), h('ul', { class: 'schrittliste' }, liste.map((r, i) => h('li', {}, h('span', {}, r.name), h('button', { class: 'rund', type: 'button', 'aria-label': `${r.name} nach vorn`, disabled: i === 0, bild: ZEICHEN.hoch, onclick: () => { verschiebe(liste, i, i - 1); male(); } }), h('button', { class: 'rund', type: 'button', 'aria-label': `${r.name} nach hinten`, disabled: i === liste.length - 1, bild: ZEICHEN.runter, onclick: () => { verschiebe(liste, i, i + 1); male(); } }))))] : []));
   };
