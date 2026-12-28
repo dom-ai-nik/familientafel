@@ -23,7 +23,8 @@ export function wetterband({ titel = '' } = {}) {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), breite = zeile.clientWidth / rem - (s && innerWidth > 560 ? 13.9 : 0);
     return Math.max(4, Math.min(7, Math.floor(breite / 6.2)));
   };
-  return { el, update(q, tag, ab) {
+  return { el, update(q, tag, ab, name = titel) {
+    kopf.textContent = name;
     const w = q?.wert, s = sonnenschutz(w, tag, ab), l = verlauf(w, tag, ab, platz(s)), alt = q?.stand && Date.now() - q.stand > 6 * 3600000;
     const text = !w ? (q?.fehler ? 'Der Wetterdienst antwortet nicht.' : 'Wetter wird geladen.') : !l.length ? 'Für diesen Tag gibt es noch keine Vorhersage.' : alt ? `Vorhersage von ${uhrzeit(new Date(q.stand))} Uhr.` : '';
     notiz.hidden = !text; notiz.textContent = text;

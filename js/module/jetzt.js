@@ -58,19 +58,21 @@ function routine(teil, ctx) {
 
 // --- Tag und später Abend: Uhr, Termine, Bus ---------------------------------------------------
 function brett(ctx, spaet) {
-  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), band = wetterband({ titel: spaet ? 'Wetter morgen' : 'Wetter heute' });
+  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), band = wetterband({ titel: 'Wetter heute' });
   const plan = h('section', { class: 'plan' }), bus = tafel('Nach Löbtau');
   return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, u.el, digital, datum, draussen.el), plan, bus.el, band.el), update() {
     const d = jetzt(), q = ctx.daten.familie, t = q?.wert?.termine;
     u.update(); digital.textContent = uhrzeit(d); datum.textContent = datumLang(d);
-    draussen.update(ctx.daten.wetter); band.update(ctx.daten.wetter, spaet ? plusTage(d, 1) : d, spaet ? 7 : d.getHours());
-    wennNeu(plan, [tagKey(d), Math.floor(d / 300000), q?.stand, spaet, !!konfig.quelle], () => {
+    // Spät am Abend zählt der nächste Tag. Nach Mitternacht heißt er schon „heute“.
+    const vor = spaet && d.getHours() >= 12;
+    draussen.update(ctx.daten.wetter); band.update(ctx.daten.wetter, vor ? plusTage(d, 1) : d, vor ? 7 : d.getHours(), vor ? 'Wetter morgen' : 'Wetter heute');
+    wennNeu(plan, [tagKey(d), Math.floor(d / 300000), q?.stand, vor, !!konfig.quelle], () => {
       if (!t) return [h('h2', {}, 'Heute'), konfig.quelle ? h('p', { class: 'frei' }, 'Kalender wird geladen.') : nichtVerbunden(ctx)];
       const block = (name, tag) => {
         const l = termineAm(t, tag).filter(x => !istElternsache(x) && (x.ganz || new Date(x.bis) > d));
         return [h('h2', {}, name), l.length ? h('ul', { class: 'liste' }, l.slice(0, 3).map(x => termin(x, tag, ctx))) : h('p', { class: 'frei' }, name === 'Heute' ? 'Heute steht nichts mehr an.' : 'Nichts eingetragen')];
       };
-      return [spaet ? [] : block('Heute', d), block('Morgen', plusTage(d, 1)), spaet ? block('Übermorgen', plusTage(d, 2)) : [], standFamilie(q) && h('p', { class: 'alter' }, standFamilie(q))];
+      return [vor ? [] : block('Heute', d), block('Morgen', plusTage(d, 1)), vor ? block('Übermorgen', plusTage(d, 2)) : [], standFamilie(q) && h('p', { class: 'alter' }, standFamilie(q))];
     });
     const alle = [...(ctx.daten.altplauen?.wert || []), ...(ctx.daten.plauen?.wert || []).filter(a => a.linie === '63')].filter(nachLoebtau);
     // Die 63 fährt beide Haltestellen an. Gezeigt wird sie dort, wo ihr einsteigt: S-Bahnhof Plauen.
