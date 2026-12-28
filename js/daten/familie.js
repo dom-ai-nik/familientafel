@@ -26,6 +26,9 @@ export function liesCode(text) {
   } catch { return null; }
 }
 
+/** Gegenstück zu liesCode, um die Verbindung an die App weiterzugeben. */
+export const alsCode = q => btoa(JSON.stringify({ u: q.url, k: q.key })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
 /** Elternaufgabe? Stichwörter stehen in den Einstellungen, "#e" im Titel wirkt immer. */
 export const istElternsache = t => /(^|\s)#e(\s|$)/i.test(t.titel) || konfig.versteckt.some(w => t.titel.toLowerCase().includes(w.toLowerCase()));
 
