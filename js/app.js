@@ -5,15 +5,18 @@ import { ZEICHEN } from './bilder.js';
 import { holeAbfahrten } from './daten/abfahrten.js';
 import { holeFamilie, liesCode } from './daten/familie.js';
 import { holeWetter } from './daten/wetter.js';
+import { holeFritz, holeHue, holeKlima } from './daten/haus.js';
+import { beiEreignis } from './huelle.js';
 import jetztM from './module/jetzt.js';
 import kinderM from './module/kinder.js';
 import kalenderM from './module/kalender.js';
 import busM from './module/abfahrten.js';
+import hausM from './module/haus.js';
 import briefingM from './module/briefing.js';
 import elternM from './module/eltern.js';
 
 /** Neue Funktion? Modul schreiben, oben importieren, hier eintragen. */
-const MODULE = [jetztM, kinderM, kalenderM, busM, briefingM, elternM];
+const MODULE = [jetztM, kinderM, kalenderM, busM, hausM, briefingM, elternM];
 
 const ab = () => (uhrVerstellt() ? jetzt() : null);
 /** Datenquellen: alle = Sekunden zwischen zwei Abfragen. */
@@ -25,6 +28,9 @@ export const QUELLEN = {
     return (await Promise.all(['plauen', 'altplauen'].map(p => holeAbfahrten(p, start)))).flat().sort((a, b) => a.ab - b.ab);
   } },
   wetter:    { alle: 1800, merken: true, hole: holeWetter },
+  fritz:     { alle: 20, merken: true, hole: holeFritz },
+  hue:       { alle: 10, merken: true, hole: holeHue },
+  switchbot: { alle: 300, merken: true, hole: holeKlima },
   familie:   { alle: 300, merken: true, hole: holeFamilie },
 };
 
@@ -90,7 +96,7 @@ async function bleibWach() {
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-const FASSUNG = '1.1.2'; // muss zu version.json passen
+const FASSUNG = '1.2.0'; // muss zu version.json passen
 async function pruefeFassung() {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;
@@ -107,6 +113,7 @@ export function starte() {
   document.getElementById('app').replaceChildren(buehne, leiste);
   for (const n of ['pointerdown', 'keydown']) addEventListener(n, () => { zuletzt = Date.now(); if (Date.now() < wachBis) wachBis = Date.now() + 60000; bleibWach(); }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { bleibWach(); takt(); });
+  beiEreignis(e => { if (e === 'eingerichtet') for (const k of ['fritz', 'hue', 'switchbot']) { daten[k] = { naechste: 0 }; ctx.lade(k); } });
   ctx.gehe('jetzt'); bleibWach();
   setInterval(takt, 1000);
   if (!document.documentElement.hasAttribute('data-vorschau')) {
