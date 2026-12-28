@@ -6,13 +6,17 @@ const DATEIEN = ['./', 'index.html', 'manifest.webmanifest', 'version.json', 'cs
   'js/start.js', 'js/app.js', 'js/kern.js', 'js/konfig.js', 'js/bilder.js', 'js/daten/abfahrten.js', 'js/daten/familie.js', 'js/daten/wetter.js',
   'js/module/jetzt.js', 'js/module/kinder.js', 'js/module/kalender.js', 'js/module/abfahrten.js', 'js/module/briefing.js', 'js/module/eltern.js', 'js/module/wetter.js'];
 
+// Auch der Arbeitsspeicher des Browsers soll nach jedem Neuladen nachfragen statt eine alte Datei zu nehmen.
+const pruefpflichtig = r => { const kopf = new Headers(r.headers); kopf.set('cache-control', 'no-store'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: kopf }); };
+
 self.addEventListener('install', e => e.waitUntil(caches.open(VORRAT).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return; // Live-Daten nie zwischenspeichern
   e.respondWith((async () => {
     const vorrat = await caches.open(VORRAT);
-    const netz = fetch(e.request).then(r => { if (r.ok) vorrat.put(e.request, r.clone()); return r; });
+    // no-cache: beim Server nachfragen, sonst liefert der Browser bis zu zehn Minuten lang alte Dateien.
+    const netz = fetch(e.request.url, { cache: 'no-cache' }).then(r => { if (!r.ok) return r; const neu = pruefpflichtig(r); vorrat.put(e.request, neu.clone()); return neu; });
     netz.catch(() => {});
     const alt = await vorrat.match(e.request, { ignoreSearch: true });
     if (!alt) return netz;
