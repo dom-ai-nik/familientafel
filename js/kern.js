@@ -1,4 +1,5 @@
 // Kleine Werkzeuge, die alle Module nutzen.
+import { inHuelle, sag } from './huelle.js';
 
 /** Baut ein DOM-Element. Texte landen immer als Text, nie als HTML. */
 export function h(tag, attr = {}, ...kinder) {
@@ -58,9 +59,11 @@ export const speicher = {
 // --- Stimme und Ton -----------------------------------------------------------
 let tonAn = true;
 export const setzeTon = an => { tonAn = an; if (!an) stille(); };
-export function stille() { try { speechSynthesis.cancel(); } catch { /* keine Stimme */ } }
+export function stille() { if (inHuelle) { sag('still'); return; } try { speechSynthesis.cancel(); } catch { /* keine Stimme */ } }
 export function sprich(text) {
-  if (!tonAn || !('speechSynthesis' in window)) return;
+  if (!tonAn) return;
+  if (inHuelle) { sag('sprich', { text }); return; } // die App spricht mit der Stimme des Tablets
+  if (!('speechSynthesis' in window)) return;
   stille();
   const s = new SpeechSynthesisUtterance(text);
   s.lang = 'de-DE'; s.rate = 0.92;

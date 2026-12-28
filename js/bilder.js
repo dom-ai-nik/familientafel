@@ -91,7 +91,26 @@ export const SONNENCREME = svg(`<path d="M52 18h96l-12 122H64L52 18Z" ${f(3)}/><
 
 const N = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const zeichen = d => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${N}>${d}</svg>`;
+// Räume: einfache Dinge, an denen auch Kinder den Raum erkennen.
+export const RAUMBILD = {
+  sofa: svg(`<path d="M42 92V64c0-14 8-22 22-22h72c14 0 22 8 22 22v28" ${f(1)}/><path d="M16 96c0-20 30-20 30 0v24h108V96c0-20 30-20 30 0v52c0 6-4 10-10 10H26c-6 0-10-4-10-10V96Z" ${f(1)}/><path d="M46 120h108M100 44v76M38 158v14M162 158v14" ${L}/>`),
+  topf: svg(`<path d="M76 52c-10-12 10-18 0-32M112 52c-10-12 10-18 0-32" ${L} opacity=".55"/><path d="M40 88h120v62c0 14-8 22-22 22H62c-14 0-22-8-22-22V88Z" ${f(2)}/><path d="M30 78h140v14H30Z" ${f('w')}/><path d="M40 110H18M160 110h22M88 70h24" ${L}/>`),
+  bett: svg(`<path d="M20 44v124M180 106v62" ${L}/><path d="M20 98h160v44H20Z" ${f(2)}/><path d="M32 74h44c10 0 14 6 14 14v10H32V74Z" ${f('w')}/><path d="M20 142h160" ${L}/>`),
+  wanne: svg(`<path d="M44 100V44c0-24 34-24 34-4" ${L}/><path d="M66 42h26" ${L}/><path d="M18 100h164c0 40-14 60-44 60H62c-30 0-44-20-44-60Z" ${f('w')}/><path d="M58 160l-8 16M142 160l8 16" ${L}/><circle cx="118" cy="80" r="15" ${f(2)}/><circle cx="146" cy="62" r="9" ${f(2)}/><circle cx="96" cy="88" r="9" ${f(2)}/>`),
+  teddy: svg(`<circle cx="50" cy="52" r="24" ${f(3)}/><circle cx="150" cy="52" r="24" ${f(3)}/><circle cx="100" cy="102" r="68" ${f(3)}/><ellipse cx="100" cy="126" rx="30" ry="24" ${f('w')}/><path d="M90 116h20l-10 11Z" fill="var(--pi)"/><path d="M100 127v8M88 138c6 6 18 6 24 0" ${L}/><circle cx="74" cy="88" r="7" fill="var(--pi)"/><circle cx="126" cy="88" r="7" fill="var(--pi)"/>`),
+  tuer: svg(`<path d="M48 18h104v160H48Z" ${f(1)}/><path d="M68 38h64v44H68ZM68 100h64v56H68Z" ${f('w')}/><circle cx="138" cy="94" r="6" fill="var(--pi)"/><path d="M20 178h160" ${L}/>`),
+  pflanze: svg(`<path d="M100 122V70" ${L}/><path d="M100 88C60 92 42 70 40 36c36 0 60 16 60 52Z" ${f(4)}/><path d="M100 74c0-34 20-50 58-50 0 34-20 52-58 50Z" ${f(4)}/><path d="M54 122h92l-12 58H66l-12-58Z" ${f(1)}/><path d="M46 122h108" ${L}/>`),
+  tisch: svg(`<path d="M44 24h112v74H44Z" ${f(2)}/><path d="M100 98v18M72 116h56" ${L}/><path d="M12 124h176v16H12Z" ${f(3)}/><path d="M28 140v40M172 140v40" ${L}/>`),
+  haus: svg(`<path d="M36 90h128v86H36Z" ${f('w')}/><path d="M14 98 100 24l86 74" ${L}/><path d="M36 92 100 36l64 56Z" ${f(1)}/><path d="M82 176v-46h36v46" ${f(2)}/>`),
+};
+const birne = '<path d="M72 130c0-18-26-30-26-62a54 54 0 0 1 108 0c0 32-26 44-26 62Z"';
+export const LAMPE = {
+  an: svg(`${birne} ${f(3)}/><path d="M72 146h56M78 162h44M90 178h20M86 78l14 14 14-14M100 92v36" ${L}/><path d="M22 40 8 32M178 40l14-8M20 84H4M180 84h16" ${L}/>`),
+  aus: svg(`${birne} ${f('w')}/><path d="M72 146h56M78 162h44M90 178h20M86 78l14 14 14-14M100 92v36" ${L}/>`),
+};
+
 export const ZEICHEN = {
+  haus: zeichen('<path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/>'), minus: zeichen('<path d="M5 12h14"/>'), plus: zeichen('<path d="M5 12h14M12 5v14"/>'),
   jetzt: zeichen('<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.8 2.4"/>'),
   kinder: zeichen('<circle cx="7.5" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20v-3a5 5 0 0 1 10 0v3M13.8 20v-2a3.8 3.8 0 0 1 7.6 0v2"/>'),
   kalender: zeichen('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2.5V7M16 2.5V7M7.5 14.5h3M13.5 14.5h3"/>'),
