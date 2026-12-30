@@ -4,10 +4,10 @@
 @font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(../fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
 
 /* Farben: Tag, Abend, Nacht. Jedes Kind behält seine Farbe. */
-:root{color-scheme:light;--tinte:#1b2a41;--leise:#51607a;--grund:#fff;--flaeche:#eef1f5;--linie:#d5dbe4;--k1:#ffc93d;--k2:#c9b6f7;--scheibe:#fff;--leiste:#1b2a41;--leistetext:#c6cfdd;--leistean:#fff;--warn:#a3261a;--sonne:#ffb02e;
+:root{color-scheme:light;--tinte:#1b2a41;--leise:#51607a;--grund:#fff;--flaeche:#eef1f5;--linie:#d5dbe4;--k1:#ffc93d;--k2:#c9b6f7;--scheibe:#fff;--leiste:#1b2a41;--leistetext:#c6cfdd;--leistean:#fff;--warn:#a3261a;--sonne:#ffb02e;--hinweis:#f0c36f;
  --pi:#1b2a41;--pw:#fff;--p1:#f2664f;--p2:#4a90d9;--p3:#ffd75e;--p4:#6fbf73;
  --kal0:#ffc93d;--kal1:#c9b6f7;--kal2:#7fcf9b;--kal3:#f79a86;--kal4:#86bdf0}
-:root[data-licht=abend]{color-scheme:dark;--tinte:#f3dfc1;--leise:#c0a98c;--grund:#1d1815;--flaeche:#2a231e;--linie:#43382f;--k1:#4f3a10;--k2:#3a2c55;--scheibe:#1d1815;--leiste:#120f0d;--leistetext:#a08d76;--leistean:#f3dfc1;--warn:#f0a08c;--sonne:#d18f2a;
+:root[data-licht=abend]{color-scheme:dark;--tinte:#f3dfc1;--leise:#c0a98c;--grund:#1d1815;--flaeche:#2a231e;--linie:#43382f;--k1:#4f3a10;--k2:#3a2c55;--scheibe:#1d1815;--leiste:#120f0d;--leistetext:#a08d76;--leistean:#f3dfc1;--warn:#f0a08c;--sonne:#d18f2a;--hinweis:#b98a45;
  --pi:#0f0c0a;--pw:#d9c6aa;--p1:#b0503f;--p2:#4a6f9c;--p3:#d6a94a;--p4:#557f56;
  --kal0:#c7962a;--kal1:#8e78bf;--kal2:#5b9670;--kal3:#b56b5a;--kal4:#5d87af}
 :root[data-licht=nacht]{color-scheme:dark;--grund:#000;--tinte:#6b4f2a}
@@ -127,9 +127,9 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .wohin small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wann{text-align:right;font-variant-numeric:tabular-nums}.wann b{font-size:1.6rem}
 .los{grid-column:2/4;font-weight:700;font-size:1.15rem}
-.eilig .los{background:var(--tinte);color:var(--grund);justify-self:start;padding:.1rem .6rem;border-radius:.3rem;margin-top:.2rem}
+.eilig .los{background:var(--hinweis);color:var(--pi);justify-self:start;padding:.1rem .6rem;border-radius:.3rem;margin-top:.2rem}
 .fahrt.vorn{grid-template-columns:5rem minmax(0,1fr) auto;padding:.8rem 0}.fahrt.vorn .linie{height:3.4rem;font-size:2.4rem}.fahrt.vorn .wann b{font-size:2.6rem;line-height:1}.fahrt.vorn .wohin b{font-size:1.5rem}
-.fahrt.vorn .los{grid-column:1/4;font-size:2.6rem;line-height:1.15;margin-top:.35rem}
+.fahrt.vorn .los{grid-column:1/4;font-size:2rem;line-height:1.2;margin-top:.4rem}
 .aus b{text-decoration:line-through}.aus small{color:var(--warn)}
 .alter{color:var(--warn);font-weight:700;line-height:1.25}.alt .fahrten{opacity:.55}
 .leer,.frei{color:var(--leise);padding:.5rem 0;font-size:1.25rem}
