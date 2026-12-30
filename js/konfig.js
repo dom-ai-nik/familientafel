@@ -28,6 +28,7 @@ export const VORGABE = {
   // Fußweg in Minuten bis zur Haltestelle
   weg: { plauen: 5, altplauen: 3 },
   pause: 20,          // Sekunden, bis der nächste Schritt gemeldet werden kann
+  standby: 60,        // Sekunden ohne Berührung, bis nur noch die gedimmte Uhr zu sehen ist
   ton: true,
   versteckt: ['to do', 'todo', 'gutschein', 'prüfen', 'rechnung', 'anmelden', 'abmelden', 'bezahlen', 'überweisen', 'kündig', 'frist', 'antrag', 'steuer'],
   quelle: null,       // { url, key } des Google-Skripts
