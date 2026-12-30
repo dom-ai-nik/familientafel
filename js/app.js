@@ -6,7 +6,7 @@ import { holeAbfahrten } from './daten/abfahrten.js';
 import { holeFamilie, liesCode } from './daten/familie.js';
 import { holeWetter } from './daten/wetter.js';
 import { holeFritz, holeHue, holeKlima } from './daten/haus.js';
-import { beiEreignis } from './huelle.js';
+import { beiEreignis, inHuelle } from './huelle.js';
 import jetztM from './module/jetzt.js';
 import kinderM from './module/kinder.js';
 import kalenderM from './module/kalender.js';
@@ -108,7 +108,7 @@ async function bleibWach() {
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-const FASSUNG = '1.4.0'; // muss zu version.json passen
+const FASSUNG = '1.6.0'; // muss zu version.json passen
 async function pruefeFassung() {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;
@@ -132,7 +132,7 @@ export function starte() {
   ctx.gehe('jetzt'); bleibWach();
   setInterval(takt, 1000);
   if (!document.documentElement.hasAttribute('data-vorschau')) {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if (!inHuelle && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
     navigator.storage?.persist?.().catch(() => {});
     pruefeFassung(); setInterval(pruefeFassung, 900000);
   }

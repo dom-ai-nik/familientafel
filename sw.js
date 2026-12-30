@@ -1,7 +1,7 @@
 // Hält die App ohne Internet am Laufen: erst das Netz fragen, nach 3 Sekunden den Vorrat nehmen.
 const VORRAT = 'familientafel';
 const DATEIEN = ['./', 'index.html', 'manifest.webmanifest', 'version.json', 'css/app.css',
-  'fonts/andika-latin-400-normal.woff2', 'fonts/andika-latin-700-normal.woff2', 'fonts/barlow-semi-condensed-latin-500-normal.woff2', 'fonts/barlow-semi-condensed-latin-700-normal.woff2',
+  'fonts/figtree-wght.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maske-512.png',
   'js/start.js', 'js/app.js', 'js/kern.js', 'js/konfig.js', 'js/bilder.js', 'js/daten/abfahrten.js', 'js/daten/familie.js', 'js/daten/wetter.js', 'js/daten/waesche.js', 'js/daten/haus.js', 'js/huelle.js',
   'js/module/jetzt.js', 'js/module/kinder.js', 'js/module/kalender.js', 'js/module/abfahrten.js', 'js/module/briefing.js', 'js/module/eltern.js', 'js/module/wetter.js', 'js/module/waesche.js', 'js/module/haus.js'];

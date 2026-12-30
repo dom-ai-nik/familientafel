@@ -61,8 +61,8 @@ export default {
       const x = r.heizungen[0], l = r.licht[0], w = x?.wechsel, werte = r.klima.length > 1 ? r.klima : [];
       const t = temperatur(r), f = feuchte(r), an = r.licht.some(y => y.an);
       const wahl = x && [[x.komfort, 'Warm'], [x.spar, 'Sparen'], ['off', 'Aus']].filter(([s]) => s != null && (s !== 'off' || x.min === 8));
-      const schieber = l && l.hell != null && h('input', { type: 'range', min: 1, max: 100, value: an ? Math.max(1, l.hell) : 1, 'aria-label': `Helligkeit ${r.name}`, stil: { '--weit': `${an ? l.hell : 0}%` },
-        oninput: e => { zieht = true; e.target.style.setProperty('--weit', e.target.value + '%'); }, onchange: e => { zieht = false; for (const y of r.licht) licht(dimme(y, +e.target.value)); ctx.neu(); } });
+      const schieber = l && l.hell != null && h('input', { type: 'range', min: 1, max: 100, value: an ? Math.max(1, l.hell) : 1, 'aria-label': `Helligkeit ${r.name}`,
+        oninput: e => { zieht = true; const s = e.target.parentNode; s.style.setProperty('--weit', e.target.value + '%'); s.classList.remove('aus'); }, onchange: e => { zieht = false; for (const y of r.licht) licht(dimme(y, +e.target.value)); ctx.neu(); } });
       return h('div', { class: `raum${an ? ' hell' : ''}` },
         h('header', {}, h('button', { class: 'knopf leise zurueck', type: 'button', onclick: () => { offen = null; ctx.neu(); } }, 'Alle Räume'), h('span', { class: 'raumbild', bild: raumbild(r.name) }), h('h1', {}, r.name),
           h('span', { class: 'messwert' }, t != null && h('b', {}, `${zahl(t)}°`), f != null && tropfen(f))),
@@ -70,7 +70,7 @@ export default {
           (x || werte.length > 0) && h('section', { class: 'teil' }, x && [h('h2', {}, 'Heizung'), regler(r), h('div', { class: 'wahl' }, wahl.map(([s, n]) => h('button', { class: 'knopf leise', type: 'button', 'aria-pressed': x.soll === s, disabled: x.gesperrt, onclick: () => stelle(r, s) }, s === 'off' ? n : `${n} ${sollText(s)}`))),
             w && h('p', { class: 'erklaer' }, `Ab ${uhrzeit(new Date(w.um))} Uhr stellt der Zeitplan ${w.soll === 'off' ? 'die Heizung aus' : sollText(w.soll) + ' ein'}.`), merkmale(r).map(m => h('p', { class: 'merk' }, m))],
             werte.length > 0 && h('ul', { class: 'fuehler' }, werte.map(k => h('li', {}, h('span', {}, k.name), h('b', {}, `${zahl(k.temp)}°`), k.feuchte != null && tropfen(k.feuchte))))),
-          l && h('section', { class: 'teil' }, h('h2', {}, 'Licht'), lampe(r, true), schieber && h('div', { class: 'schieber' }, schieber), l.szenen.length > 0 && h('div', { class: 'szenen' }, l.szenen.map(s => h('button', { type: 'button', 'aria-pressed': an && s.aktiv, onclick: () => { licht(rufeSzene(l, s)); ctx.neu(); } }, s.name))))));
+          l && h('section', { class: 'teil' }, h('h2', {}, 'Licht'), lampe(r, true), schieber && h('div', { class: `schieber${an ? '' : ' aus'}`, stil: { '--weit': `${an ? l.hell : 0}%` } }, schieber), l.szenen.length > 0 && h('div', { class: 'szenen' }, l.szenen.map(s => h('button', { type: 'button', 'aria-pressed': an && s.aktiv, onclick: () => { licht(rufeSzene(l, s)); ctx.neu(); } }, s.name))))));
     };
 
     const ohneApp = () => {

@@ -1,28 +1,23 @@
-@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(../fonts/andika-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(../fonts/andika-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(../fonts/barlow-semi-condensed-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(../fonts/barlow-semi-condensed-latin-700-normal.woff2) format("woff2")}
+/* Figtree, SIL Open Font License, siehe fonts/Figtree-OFL.txt */
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(../fonts/figtree-wght.woff2) format("woff2")}
 
 /* Farben: Tag, Abend, Nacht. Jedes Kind behält seine Farbe. */
-:root{color-scheme:light;--tinte:#1b2a41;--leise:#51607a;--grund:#fff;--flaeche:#eef1f5;--linie:#d5dbe4;--k1:#ffc93d;--k2:#c9b6f7;--scheibe:#fff;--leiste:#1b2a41;--leistetext:#c6cfdd;--leistean:#fff;--warn:#a3261a;--sonne:#ffb02e;--hinweis:#f0c36f;
- --pi:#1b2a41;--pw:#fff;--p1:#f2664f;--p2:#4a90d9;--p3:#ffd75e;--p4:#6fbf73;
- --kal0:#ffc93d;--kal1:#c9b6f7;--kal2:#7fcf9b;--kal3:#f79a86;--kal4:#86bdf0}
-:root[data-licht=abend]{color-scheme:dark;--tinte:#f3dfc1;--leise:#c0a98c;--grund:#1d1815;--flaeche:#2a231e;--linie:#43382f;--k1:#4f3a10;--k2:#3a2c55;--scheibe:#1d1815;--leiste:#120f0d;--leistetext:#a08d76;--leistean:#f3dfc1;--warn:#f0a08c;--sonne:#d18f2a;--hinweis:#b98a45;
- --pi:#0f0c0a;--pw:#d9c6aa;--p1:#b0503f;--p2:#4a6f9c;--p3:#d6a94a;--p4:#557f56;
- --kal0:#c7962a;--kal1:#8e78bf;--kal2:#5b9670;--kal3:#b56b5a;--kal4:#5d87af}
-:root[data-licht=nacht]{color-scheme:dark;--grund:#000;--tinte:#6b4f2a}
+:root{color-scheme:light;--seite:#e9edf3;--karte:#ffffff;--feld:#f1f4f8;--scheibe:#ffffff;--grund:#ffffff;--leiste:#1b2a41;--x-lan:#ffffff;--x-zeitfeld:#1b2a41;--x-taste:#ffffff;--x-feldrand:#8391a6;--an:#ffe7a0;--x-anfeld:#fff5d6;--x-wdrin:#31415b;--hinweis:#f0c36f;--sonne:#ffb02e;--linie:#d5dbe4;--flaeche:#f1f4f8;--tinte:#1b2a41;--leise:#51607a;--leistetext:#c6cfdd;--x-lantext:#1b2a41;--warn:#a3261a;--x-zeittext:#ffffff;--x-zeitleise:#c6cfdd;--x-auffarbe:#1b2a41;--k1:#ffc93d;--k2:#c9b6f7;--x-kreis1:#ffffff;--x-kreis2:#ffffff;--x-dran:#ffffff;--x-offen1:#e2a81b;--x-offen2:#a58be4;--x-weg1:#1b2a41;--x-weg2:#1b2a41;--x-keil1:#ffc93d;--x-keil2:#c9b6f7;--kal0:#ffc93d;--kal1:#b39bf0;--kal2:#7fcf9b;--kal3:#f79a86;--kal4:#86bdf0;--x-aktiv:#f2664f;--pi:#1b2a41;--pw:#ffffff;--p1:#f2664f;--p2:#4a90d9;--p3:#ffd75e;--p4:#6fbf73;--x-wpi:#1b2a41;--x-wpw:#ffffff;--x-zpi:#ffffff;--x-zpw:#8fa2bd;--x-lpi:#ffffff;--x-lpw:#1b2a41;--x-cpi:#1b2a41;--x-cpw:#ffffff;--x-cp1:#f2664f;--x-cp3:#ffe48a;--x-nacht:#000000;--x-uhr1:#a07c4a;--x-uhr2:#6b4f2a}
+:root[data-licht=abend]{color-scheme:dark;--seite:#0f1114;--karte:#22252a;--feld:#181a1e;--scheibe:#181a1e;--grund:#181a1e;--leiste:#2a2e34;--x-lan:#464c55;--x-zeitfeld:#2a2e34;--x-taste:#373c44;--x-feldrand:#69717d;--an:#4d3a17;--x-anfeld:#352809;--x-wdrin:#181a1e;--hinweis:#b98a45;--sonne:#d18f2a;--linie:#373c44;--flaeche:#181a1e;--tinte:#f3dfc1;--leise:#b0aba4;--leistetext:#b0aba4;--x-lantext:#f3dfc1;--warn:#f0a08c;--x-zeittext:#f3dfc1;--x-zeitleise:#b0aba4;--x-auffarbe:#1b2a41;--k1:#4f3a10;--k2:#3a2c55;--x-kreis1:#6d5c48;--x-kreis2:#6a5a87;--x-dran:#80705a;--x-offen1:#705517;--x-offen2:#5a4585;--x-weg1:#d9b25c;--x-weg2:#b7a3e6;--x-keil1:#8a6516;--x-keil2:#64508e;--kal0:#c7962a;--kal1:#8e78bf;--kal2:#5b9670;--kal3:#b56b5a;--kal4:#5d87af;--x-aktiv:#f0a08c;--pi:#0c0d10;--pw:#d9c6aa;--p1:#b0503f;--p2:#4a6f9c;--p3:#d6a94a;--p4:#557f56;--x-wpi:#f3dfc1;--x-wpw:#555c67;--x-zpi:#ffffff;--x-zpw:#8fa2bd;--x-lpi:#f3dfc1;--x-lpw:#555c67;--x-cpi:#1b2a41;--x-cpw:#ffffff;--x-cp1:#f2664f;--x-cp3:#ffe48a;--x-nacht:#000000;--x-uhr1:#a07c4a;--x-uhr2:#6b4f2a}
+
+:root[data-licht=nacht]{color-scheme:dark;--seite:#000;--karte:#000;--grund:#000;--tinte:#6b4f2a}
 
 *{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
 :root{font-size:clamp(12px,min(1.25vw,2vh),28px)}
-@media(orientation:portrait){:root{font-size:clamp(12px,min(2vw,1.25vh),28px)}}
+@media(max-aspect-ratio:13/10){:root{font-size:clamp(12px,min(2vw,1.25vh),28px)}}
 @media(max-width:560px){:root{font-size:15px}}
 html,body{height:100%}
-body{font:500 1.125rem/1.4 Barlow,"Arial Narrow",sans-serif;background:var(--grund);color:var(--tinte);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body{font:500 1.125rem/1.4 Figtree,sans-serif;background:var(--grund);color:var(--tinte);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 button,input,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:4px solid var(--p2);outline-offset:3px}
-h1,h2,h3{font-family:Andika,sans-serif;font-weight:700;line-height:1.15;text-wrap:balance}
+h1,h2,h3{font-family:Figtree,sans-serif;font-weight:700;line-height:1.15;text-wrap:balance}
 ul{list-style:none;padding:0} svg{display:block;width:100%;height:100%;overflow:visible}
 small{font-size:inherit} [hidden]{display:none!important}
 
@@ -32,7 +27,7 @@ small{font-size:inherit} [hidden]{display:none!important}
 
 /* Leiste */
 nav{display:flex;background:var(--leiste);color:var(--leistetext);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;height:5.25rem;display:flex;align-items:center;justify-content:center;gap:.75rem;font:700 1.35rem Andika,sans-serif}
+nav button{flex:1;height:5.25rem;display:flex;align-items:center;justify-content:center;gap:.75rem;font:700 1.35rem Figtree,sans-serif}
 nav svg{width:2.1rem;height:2.1rem;flex:none}
 nav button[aria-current]{background:var(--grund);color:var(--tinte)}
 nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} nav button:last-child svg{width:1.8rem}
@@ -44,7 +39,7 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .spur[data-kind="2"]{background:var(--k2)}
 .spur header{padding-right:4.5rem}
 .spur h2{font-size:2.6rem}
-.rest{font:400 1.35rem/1.3 Andika,sans-serif}
+.rest{font:400 1.35rem/1.3 Figtree,sans-serif}
 .mitte{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4rem}
 .schritt{position:relative;height:min(18rem,44vh);aspect-ratio:1;border-radius:50%;background:var(--scheibe);touch-action:none;transition:transform .15s}
 [data-licht=abend] .schritt{background:#6d5c48} [data-licht=abend] .spur[data-kind="2"] .schritt{background:#6a5a87}
@@ -55,8 +50,8 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .haelt .ring circle{stroke-dashoffset:0;transition:stroke-dashoffset var(--dauer,.9s) linear}
 .schritt.wartet .bild{opacity:.82}
 .start .mitte{container-type:size}.start .schritt{height:min(18rem,100cqh - 6rem)}.start .szene{height:min(17rem,100cqh - 6rem)}
-.gross{font:700 2.7rem/1.15 Andika,sans-serif}
-.hinweis{font:400 1.25rem/1.35 Andika,sans-serif;min-height:1.4em}
+.gross{font:700 2.7rem/1.15 Figtree,sans-serif}
+.hinweis{font:400 1.25rem/1.35 Figtree,sans-serif;min-height:1.4em}
 .vorlesen{position:absolute;top:1.5rem;right:1.6rem;width:4rem;height:4rem;padding:.95rem;border-radius:50%;background:var(--tinte);color:var(--k1)}
 .spur[data-kind="2"] .vorlesen{color:var(--k2)}
 .szene{height:min(17rem,40vh);aspect-ratio:320/272}
@@ -90,7 +85,7 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .voll{position:absolute;inset:0;clip-path:inset(var(--leer) 0 0 0)}.voll path{fill:var(--p2)}
 .uv{font-weight:700;font-size:1rem;padding:.08rem .35rem;border-radius:.3rem;box-shadow:inset 0 0 0 2px var(--linie);white-space:nowrap}.uv.schutz{background:var(--sonne);color:#1b2a41;box-shadow:none}
 .creme{height:100%;width:13.2rem;display:flex;align-items:center;gap:.6rem;background:var(--sonne);color:#1b2a41;border-radius:.4rem;padding:.3rem .5rem;line-height:1.15}
-.creme b,.creme span{display:block}.creme b{font:700 1.2rem Andika,sans-serif}.creme p span{font-size:1.12rem;font-weight:700;white-space:nowrap}
+.creme b,.creme span{display:block}.creme b{font:700 1.2rem Figtree,sans-serif}.creme p span{font-size:1.12rem;font-weight:700;white-space:nowrap}
 .tube{width:3.3rem;height:3.3rem;flex:none;--pi:#1b2a41;--pw:#fff;--p1:#f2664f;--p3:#ffe48a}
 [data-licht=abend] .wetterband,[data-licht=abend] .morgenwetter{--pi:#f3dfc1;--pw:#6b5a49;--p3:#d6a94a}
 .morgenwetter .wbild{width:4.4rem;height:4.4rem}.morgenwetter .wetter p>span{display:inline-flex;margin-right:.7rem}.morgenwetter .creme{margin-top:.7rem;width:auto;height:auto}
@@ -110,9 +105,9 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .keil.k1{fill:var(--k1)}.keil.k2{fill:var(--k2)}
 [data-licht=abend] .keil.k1{fill:#8a6516}[data-licht=abend] .keil.k2{fill:#64508e}
 .striche path{stroke:var(--tinte);stroke-width:1.4}.striche .fuenf{stroke-width:3.4}
-.ziffern text{font:700 19px Andika,sans-serif;fill:var(--tinte);text-anchor:middle}
+.ziffern text{font:700 19px Figtree,sans-serif;fill:var(--tinte);text-anchor:middle}
 .std,.min{stroke:var(--tinte);stroke-linecap:round;fill:none}.std{stroke-width:9}.min{stroke-width:5.5}.nabe{fill:var(--tinte)}
-.digital{font:700 3.3rem/1 Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.digital{font:700 3.3rem/1 Figtree,sans-serif;font-variant-numeric:tabular-nums}
 .mit{border-top:3px solid var(--tinte);padding-top:.7rem}
 .mit h2,.tafel h2{font-size:1.5rem}.mit h2{margin-bottom:.4rem}.mit .termin b,.mit .termin .zeit{font-size:1.2rem}
 
@@ -140,7 +135,7 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 [data-licht=abend] .zeitfeld{background:var(--flaeche);color:var(--tinte)}
 .zeitfeld .zeigeruhr{width:16rem}
 .zeitfeld .digital{font-size:6.4rem;line-height:1}
-.zeitfeld .datum{font:700 1.5rem Andika,sans-serif;margin-bottom:.8rem}
+.zeitfeld .datum{font:700 1.5rem Figtree,sans-serif;margin-bottom:.8rem}
 .zeitfeld .wetter{margin-top:auto;width:100%}
 .plan,.brett .tafel{padding:1.4rem 1.8rem;overflow:hidden}
 .brett .tafel{border-left:2px solid var(--linie)}
@@ -155,7 +150,7 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .zeitfeld .wbild{--pi:#fff;--pw:#8fa2bd}
 
 .waesche{display:flex;align-items:center;gap:.7rem;text-align:left;border-radius:.5rem;padding:.7rem .8rem;background:var(--flaeche);line-height:1.2}
-.waesche b{display:block;font:700 1.35rem/1.15 Andika,sans-serif;margin-bottom:.15rem}.waesche span{display:block;font-size:1.15rem}.waesche small{display:block;font-size:1.02rem;opacity:.85;margin-top:.15rem}
+.waesche b{display:block;font:700 1.35rem/1.15 Figtree,sans-serif;margin-bottom:.15rem}.waesche span{display:block;font-size:1.15rem}.waesche small{display:block;font-size:1.02rem;opacity:.85;margin-top:.15rem}
 .waesche .leinenbild{width:4rem;height:4rem;flex:none}
 .waesche[data-art=ja]{background:var(--kal2);color:var(--pi)}.waesche[data-art=langsam]{background:var(--p3);color:var(--pi)}
 .zeitfeld .waesche{width:100%;margin-top:auto}.zeitfeld .waesche:not([hidden])+.wetter{margin-top:.9rem}
@@ -172,11 +167,11 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .kalender .alter{padding:0 1.6rem .8rem}
 .tage{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--linie);grid-row:3;overflow:auto}
 .tag{padding:1.2rem 1rem;border-left:2px solid var(--linie)}.tag:first-child{border-left:0}
-.tag h2{font-size:1.6rem;margin-bottom:1rem}.tag h2 small{display:block;font:500 1.15rem Barlow,sans-serif;color:var(--leise)}
+.tag h2{font-size:1.6rem;margin-bottom:1rem}.tag h2 small{display:block;font:500 1.15rem Figtree,sans-serif;color:var(--leise)}
 .tag.heute{background:var(--flaeche)}.tag.heute .termin{background:var(--grund)}
 .tag .termin{grid-template-columns:1fr}.tag .termin .zeit{grid-column:1;grid-row:auto;font-size:1.15rem}.tag .termin b{grid-row:auto;font-size:1.2rem}.tag .termin small{grid-column:1}
 .umschalter{padding:1.2rem 1.6rem;gap:0}
-.umschalter button{padding:.7rem 1.5rem;border:3px solid var(--tinte);font:700 1.25rem Andika,sans-serif;min-height:3.25rem}
+.umschalter button{padding:.7rem 1.5rem;border:3px solid var(--tinte);font:700 1.25rem Figtree,sans-serif;min-height:3.25rem}
 .umschalter button:first-child{border-radius:.5rem 0 0 .5rem}.umschalter button:last-child{border-radius:0 .5rem .5rem 0;border-left:0}
 .umschalter [aria-pressed=true]{background:var(--tinte);color:var(--grund)}
 .zwei{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--linie)}
@@ -187,16 +182,16 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .briefing h1{font-size:4.5rem;line-height:1.1;text-wrap:pretty;margin-bottom:.6rem}.datum{font-size:1.35rem}
 .felder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem;margin-top:auto;padding-top:1.8rem}
 .feld{border-top:.4rem solid var(--tinte);padding-top:1rem}.feld h2{font-size:1.7rem;margin-bottom:.9rem}
-.wetterfeld .wbild{width:7rem;height:7rem}.rat{font:400 1.35rem/1.4 Andika,sans-serif;margin-top:.9rem}
-.mitbringen li{font:400 1.35rem/1.35 Andika,sans-serif;padding:.35rem 0}.mit .mitbringen li{padding:.2rem 0}
+.wetterfeld .wbild{width:7rem;height:7rem}.rat{font:400 1.35rem/1.4 Figtree,sans-serif;margin-top:.9rem}
+.mitbringen li{font:400 1.35rem/1.35 Figtree,sans-serif;padding:.35rem 0}.mit .mitbringen li{padding:.2rem 0}
 .leerbild{padding:1.5rem 0;display:grid;gap:1rem;justify-items:start;font-size:1.35rem}
 .tage>.leerbild{grid-column:1/-1;padding:1.6rem}.briefing .leerbild{margin:auto}
-.knopf{background:var(--tinte);color:var(--grund);font:700 1.15rem Andika,sans-serif;padding:.75rem 1.3rem;border-radius:.5rem;min-height:3rem}
+.knopf{background:var(--tinte);color:var(--grund);font:700 1.15rem Figtree,sans-serif;padding:.75rem 1.3rem;border-radius:.5rem;min-height:3rem}
 .knopf.leise{background:none;color:var(--tinte);box-shadow:inset 0 0 0 3px var(--tinte)}.knopf.leise[aria-pressed=true]{background:var(--flaeche)}
 .rund{width:3.25rem;height:3.25rem;padding:.7rem;border-radius:50%;background:var(--flaeche);flex:none}
 
 /* Standby: nur die gedimmte Uhr, nachts noch dunkler */
-.nacht{position:fixed;inset:0;z-index:50;width:100%;height:100%;display:grid;place-items:center;touch-action:none;background:#000;font:500 9rem Barlow,sans-serif;font-variant-numeric:tabular-nums;color:#a07c4a}.nacht.tief{color:#6b4f2a}
+.nacht{position:fixed;inset:0;z-index:50;width:100%;height:100%;display:grid;place-items:center;touch-action:none;background:#000;font:500 9rem Figtree,sans-serif;font-variant-numeric:tabular-nums;color:#a07c4a}.nacht.tief{color:#6b4f2a}
 
 /* Elternbereich */
 .eltern{overflow:auto;user-select:text;-webkit-user-select:text}
@@ -217,11 +212,11 @@ input[type=number]{width:5.5rem}textarea{width:100%}
 .mini{width:3rem;height:3rem;flex:none;padding:.15rem}.dazu{flex-wrap:wrap}
 .erklaer{color:var(--leise)}.meldung{font-weight:700;min-height:1.4em}
 .tor{height:100%;display:grid;place-content:center;justify-items:center;gap:1rem}.tor h1{font-size:2.4rem}
-.anzeige{font:700 3rem Barlow,sans-serif;height:4rem;min-width:7rem;text-align:center;border-bottom:4px solid var(--tinte)}
-.tasten{display:grid;grid-template-columns:repeat(3,7rem);gap:.6rem}.tasten button{height:4.2rem;background:var(--flaeche);border-radius:.5rem;font:700 1.5rem Andika,sans-serif}.tasten button:nth-last-child(1),.tasten button:nth-last-child(3){font-size:1.15rem}
+.anzeige{font:700 3rem Figtree,sans-serif;height:4rem;min-width:7rem;text-align:center;border-bottom:4px solid var(--tinte)}
+.tasten{display:grid;grid-template-columns:repeat(3,7rem);gap:.6rem}.tasten button{height:4.2rem;background:var(--flaeche);border-radius:.5rem;font:700 1.5rem Figtree,sans-serif}.tasten button:nth-last-child(1),.tasten button:nth-last-child(3){font-size:1.15rem}
 
 /* Hochformat */
-@media(orientation:portrait){
+@media(max-aspect-ratio:13/10){
  .start,.start.busvorn{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto auto}.start>.seite{grid-column:1;grid-row:3}.start.abend{grid-template-rows:minmax(0,1fr) auto}.start.abend>.seite{grid-row:2}
  .seite{display:grid;grid-template-columns:14rem minmax(0,1fr);column-gap:1.8rem;border-top:3px solid var(--tinte)}.uhrblock{grid-row:1/4}
  .busvorn .uhrblock{grid-template-columns:1fr}.busvorn .zeigeruhr{width:14rem}
@@ -247,7 +242,7 @@ input[type=number]{width:5.5rem}textarea{width:100%}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.figur,.spur,.schritt{transition:none}}
 
 /* Zuhause: ein Raum mit Licht wird auch auf der Tafel hell */
-:root{--an:#ffe7a0}:root[data-licht=abend]{--an:#4d3a17}
+
 .haus{display:grid;grid-template-rows:auto minmax(0,1fr)}.hausflaeche{overflow:auto;grid-row:2}
 .hausmeldung{padding:.8rem 1.6rem;font-size:1.25rem;border-bottom:2px solid var(--linie)}.hausmeldung.gut{color:var(--tinte)}
 .haus .leerbild{padding:3rem 2.2rem;gap:1.4rem;max-width:60rem}.haus .leerbild h1{font-size:2.8rem}.haus a.knopf{text-decoration:none;display:inline-grid;align-items:center}
@@ -276,11 +271,180 @@ input[type=number]{width:5.5rem}textarea{width:100%}
 .wahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.wahl .knopf{padding:.75rem .3rem;min-height:4.2rem}.wahl .knopf[aria-pressed=true]{background:var(--tinte);color:var(--grund)}
 .teil .merk{margin:0;font-size:1.25rem}.teil .erklaer{font-size:1.25rem}
 .fuehler li{display:flex;gap:1rem;align-items:center;padding:.5rem 0;border-top:2px solid var(--linie);font-size:1.25rem}.fuehler span:first-child{flex:1}.fuehler b{font-size:1.5rem}
-.teil .lampe{align-self:start;text-align:left}.teil .lampe>span{width:6rem;height:6rem}.teil .lampe b{font:700 1.6rem Andika,sans-serif}
+.teil .lampe{align-self:start;text-align:left}.teil .lampe>span{width:6rem;height:6rem}.teil .lampe b{font:700 1.6rem Figtree,sans-serif}
 .schieber input{appearance:none;-webkit-appearance:none;width:100%;height:4.4rem;border-radius:.6rem;border:3px solid var(--tinte);background:linear-gradient(90deg,var(--p3) var(--weit),var(--grund) var(--weit));margin:0;touch-action:pan-y;display:block;overflow:hidden}
 .schieber input::-webkit-slider-thumb{-webkit-appearance:none;width:1rem;height:4rem;background:var(--tinte);border-radius:.2rem}
-.szenen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;overflow:auto}.szenen button{min-height:4.2rem;padding:.5rem .6rem;border:3px solid var(--tinte);border-radius:.5rem;background:var(--grund);font:700 1.15rem/1.2 Andika,sans-serif;overflow-wrap:anywhere;hyphens:auto}.szenen [aria-pressed=true]{background:var(--tinte);color:var(--grund)}
+.szenen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;overflow:auto}.szenen button{min-height:4.2rem;padding:.5rem .6rem;border:3px solid var(--tinte);border-radius:.5rem;background:var(--grund);font:700 1.15rem/1.2 Figtree,sans-serif;overflow-wrap:anywhere;hyphens:auto}.szenen [aria-pressed=true]{background:var(--tinte);color:var(--grund)}
 .hausliste{display:grid;gap:.6rem}.hausliste li b{font-weight:700;text-align:right}.hausliste select{font:inherit;color:inherit;background:var(--grund);border:2px solid var(--tinte);border-radius:.4rem;min-height:3rem;padding:0 .6rem;max-width:12rem}
 .hausliste .schrittliste li{display:flex;align-items:center;gap:.6rem}.hausliste .schrittliste span{flex:1}
-@media(orientation:portrait){.raeume{grid-template-columns:repeat(min(2,var(--spalten)),minmax(0,1fr))}.raumteile{grid-auto-flow:row;align-content:start}.teil+.teil{border-left:0;border-top:2px solid var(--linie)}}
+@media(max-aspect-ratio:13/10){.raeume{grid-template-columns:repeat(min(2,var(--spalten)),minmax(0,1fr))}.raumteile{grid-auto-flow:row;align-content:start}.teil+.teil{border-left:0;border-top:2px solid var(--linie)}}
 @media(max-width:560px){.raeume{grid-template-columns:1fr;grid-auto-rows:auto}.zimmer{min-height:15rem}.raum header{flex-wrap:wrap}.raum header .messwert{margin-left:0}.teil{padding:1.2rem 1.1rem}.teil .regler{grid-template-columns:5.5rem minmax(0,1fr) 5.5rem}.teil .taste{width:5.5rem;height:5.5rem;padding:1.5rem}.teil .soll b{font-size:4.2rem}.szenen{grid-template-columns:1fr 1fr}}
+
+.zeitfeld,[data-licht=abend] .zeitfeld{background:var(--x-zeitfeld);color:var(--x-zeittext)}
+.schritt{background:var(--x-kreis1)!important}.spur[data-kind="2"] .schritt{background:var(--x-kreis2)!important}.stein.dran{background:var(--x-dran)!important}
+.keil.k1{fill:var(--x-keil1)!important}.keil.k2{fill:var(--x-keil2)!important}
+.wetterband,.morgenwetter,.haus,[data-licht=abend] .wetterband,[data-licht=abend] .morgenwetter,[data-licht=abend] .haus{--pi:var(--x-wpi);--pw:var(--x-wpw);}
+.zeitfeld .wbild{--pi:var(--x-zpi)!important;--pw:var(--x-zpw)!important}
+.zeitfeld .waesche[data-art=nein],.zeitfeld .waesche[data-art=fehlt]{background:var(--x-wdrin)!important}
+.zeitfeld .waesche[data-art=nein] .leinenbild,.zeitfeld .waesche[data-art=fehlt] .leinenbild{--pi:var(--x-lpi)!important;--pw:var(--x-lpw)!important}
+.tube{--pi:var(--x-cpi)!important;--pw:var(--x-cpw)!important;--p1:var(--x-cp1)!important;--p3:var(--x-cp3)!important}.creme,.uv.schutz{color:var(--x-auffarbe)!important}
+.nacht{background:var(--x-nacht)!important;color:var(--x-uhr1)!important}.nacht.tief{color:var(--x-uhr2)!important}
+
+/* ===== Neuer Stil: Karten statt Linien, ein Raster, schwebende Leiste ===== */
+:root{--luft:.75rem;--rk:1.5rem;--rf:.75rem}
+body{background:var(--seite)}
+#app{display:block;position:relative}
+#buehne{height:100%;padding:var(--luft) var(--luft) 5.5rem}
+/* Leiste */
+nav{position:absolute;left:var(--luft);right:var(--luft);bottom:var(--luft);height:4rem;padding:.375rem;gap:.25rem;border-radius:2rem;box-shadow:0 .5rem 1.5rem rgba(15,20,32,.22)}
+nav button{height:100%;border-radius:1.625rem;gap:.65rem}
+nav button[aria-current]{background:var(--x-lan);color:var(--x-lantext)}nav button[aria-current] svg{color:var(--x-aktiv)}
+nav button:last-child{flex:0 0 5rem}nav button:last-child svg{width:2rem;height:2rem}
+/* Karten */
+.spur,.wetterband,.uhrblock,.sammel,.zeitfeld,.plan,.brett .tafel,.tag,.zwei .tafel,.zimmer,.raum header,.teil,.feld,.block{border-radius:var(--rk)}
+.wetterband,.uhrblock,.sammel,.plan,.brett .tafel,.tag,.zwei .tafel,.zimmer,.raum header,.teil,.feld,.block{background:var(--karte)}
+.start,.brett,.spuren,.tage,.zwei,.raeume,.raum,.raumteile,.felder,.bloecke{gap:var(--luft)}
+/* Kinder */
+.spur{padding:1.15rem 1.4rem .9rem}
+.vorlesen{top:1.15rem;right:1.15rem}
+.weg{padding-top:4.1rem}.gleis{position:absolute;left:0;right:0;top:4rem;height:.55rem;border-radius:.3rem;background:var(--x-offen1);overflow:hidden}.gleis::before{content:"";display:block;height:100%;width:calc(var(--ort)*100%);border-radius:.3rem;background:var(--x-weg1);transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+.spur[data-kind="2"] .gleis{background:var(--x-offen2)}.spur[data-kind="2"] .gleis::before{background:var(--x-weg2)}
+.figur{top:-.15rem}.steine{border-top:0;padding-top:.95rem}
+.kinder .spur{padding-top:1.15rem;padding-bottom:.9rem}.kinder .vorlesen{top:1.15rem}
+/* Umschalter und Knöpfe */
+.umschalter,.kinder .umschalter{display:flex;width:max-content;justify-self:start;padding:.25rem;border-radius:2rem;background:var(--karte);margin-bottom:var(--luft)}
+.umschalter button,.umschalter button:first-child,.umschalter button:last-child{border:0;border-radius:1.75rem;min-height:3rem;padding:.5rem 1.6rem}
+.knopf{border-radius:2rem;padding:.75rem 1.5rem}.knopf.leise,.knopf.leise[aria-pressed=true]{box-shadow:none;background:var(--karte)}
+.rund{background:var(--karte)}
+/* Wetter */
+.wetterband{border-top:0;padding:.6rem 1rem .55rem}.wetterband h2{padding:0 .35rem;margin:.1rem 0 .2rem}
+.stunden li+li{border-left:0}
+.uv{box-shadow:none;background:var(--feld);border-radius:.6rem;padding:.08rem .45rem}.creme{border-radius:1rem;padding:.3rem .7rem}
+/* Uhr */
+.blatt{stroke:none;fill:var(--feld)}.zeitfeld .blatt{fill:var(--grund)}.striche path{stroke:var(--leise)}.striche .fuenf{stroke:var(--tinte)}
+/* Seitenleiste */
+.seite{background:none;padding:0;gap:var(--luft)}.uhrblock{padding:.9rem 1rem .75rem;flex:none}
+.sammel{flex:1;min-height:0;display:flex;flex-direction:column;gap:1rem;padding:.9rem .75rem .75rem;overflow:hidden}
+.mit{border-top:0;padding-top:0}.sammel h2,.plan h2,.brett .tafel h2,.zwei .tafel h2,.tag h2{padding:0 .5rem}
+.mitbringen li{padding-left:.5rem!important;padding-right:.5rem!important}.sammel>.morgenwetter .wetter{padding:0 .5rem}
+/* Zeilen in Karten */
+.fahrten{display:flex;flex-direction:column;gap:.4rem}
+.fahrt,.brett .fahrt{border-top:0;border-radius:var(--rf);background:var(--feld);padding:.5rem .6rem}.fahrt.vorn{padding:.6rem}
+.linie{border-radius:.5rem}
+.fahrt.eilig .los{justify-self:end;border-radius:1rem;padding:.1rem .75rem}.fahrt.vorn .los{font-size:1.5rem;margin-top:.5rem}.fahrt.vorn.eilig .los{border-radius:1.5rem;padding:.15rem .9rem}
+.termin{position:relative;box-shadow:none;border-radius:var(--rf);background:var(--feld);padding:.55rem .8rem .55rem 1.55rem;margin-bottom:.4rem}
+.termin::before{content:"";position:absolute;left:.65rem;top:.65rem;bottom:.65rem;width:.4rem;border-radius:.2rem;background:var(--kal)}
+/* Tag */
+@media(min-aspect-ratio:1301/1000){.digital{font-size:2.8rem}.busvorn .digital{font-size:3.8rem}.zeitfeld .digital{font-size:5rem;margin-top:.35rem}}
+.zeitfeld{padding:1.1rem 1.3rem}.waesche{border-radius:1rem}
+.plan,.brett .tafel{padding:1rem .75rem .75rem;border-left:0}
+/* Kalender */
+.leiste{padding:.15rem .25rem var(--luft) .5rem}.kalender .leiste .rund{margin-top:-.1rem}
+.tage{border-top:0}.tag{border-left:0;padding:1rem .75rem}
+.tag.heute{background:var(--x-zeitfeld);color:var(--x-zeittext)}.tag.heute h2 small{color:var(--x-zeitleise)}.tag.heute .termin{background:var(--karte);color:var(--tinte)}
+/* Bus */
+.zwei{border-top:0}.zwei .tafel,.zwei .tafel+.tafel{border-left:0;padding:1rem .75rem .75rem}
+/* Briefing */
+.briefing{padding:1rem 0 0}.briefing h1,.briefing .datum{padding:0 .75rem}.felder{padding-top:1rem}.feld{border-top:0;padding:1.1rem .75rem .75rem}.feld h2{padding:0 .5rem}.feld .wetter,.feld .rat{padding:0 .5rem}
+/* Zuhause */
+.raeume{background:none;min-height:100%}.platz{box-shadow:none}.zimmer{padding:1rem}.zimmer .lampe{top:.8rem;right:.8rem}
+.lampe>span{background:var(--feld)}
+.raumbild{width:2.3rem;height:2.3rem}.zimmerkopf{min-height:3.6rem;column-gap:.7rem}.lampe>span{padding:1.05rem}.teil .lampe>span{padding:1.35rem}.feuchte .voll path{fill:var(--tinte)}
+.regler{background:var(--feld);border-radius:3rem;padding:.35rem}.taste{background:var(--x-taste);color:var(--tinte)}
+.hell .regler{background:var(--x-anfeld)}
+.hausmeldung{border-bottom:0;background:var(--karte);border-radius:1rem;padding:.7rem 1.2rem;margin-bottom:var(--luft)}
+.raum,.raum.hell{background:none}.raum header{padding:.9rem 1.3rem .9rem .9rem}.raum.hell header{background:var(--an)}
+.raum header .knopf.leise{background:var(--feld)}.raum.hell header .knopf.leise{background:var(--x-anfeld)}
+.raumteile{border-top:0}.teil,.teil+.teil{border-left:0;padding:1.3rem 1.4rem}
+.teil .regler{border-radius:4.5rem;padding:.6rem;margin:0;background:var(--feld)}.teil .lampe>span{background:var(--feld)}
+.wahl .knopf.leise,.szenen button{border:0;border-radius:1.25rem;background:var(--feld);box-shadow:none}.wahl .knopf.leise[aria-pressed=true],.szenen [aria-pressed=true]{background:var(--tinte);color:var(--karte)}
+.schieber{position:relative;height:4.4rem;border-radius:1.5rem;background:var(--feld);overflow:hidden;--ende:max(4rem,var(--weit))}
+.schieber::before,.schieber::after{content:"";position:absolute;pointer-events:none}.schieber::before{left:0;top:0;bottom:0;width:var(--ende);border-radius:1.5rem;background:var(--p3)}.schieber::after{top:1.1rem;bottom:1.1rem;left:calc(var(--ende) - 1.35rem);width:.45rem;border-radius:.25rem;background:var(--x-auffarbe)}
+.schieber.aus::before{display:none}.schieber.aus::after{background:var(--leise)}
+.schieber input{position:relative;height:100%;border:0;border-radius:0;background:none;cursor:pointer}.schieber input::-webkit-slider-thumb{width:2.7rem;height:4.4rem;background:none}
+.schieber:has(:focus-visible){outline:4px solid var(--p2);outline-offset:3px}.schieber input:focus-visible{outline:0}
+.fuehler li{border-top:0}
+.leerbild .knopf.leise{background:var(--karte)}
+/* Eltern */
+.eltern{margin:0}.eltern .leiste{border-bottom:0;background:var(--seite)}.bloecke>*,.bloecke>.block{border-left:0}.spalte{display:grid;gap:var(--luft)}.spalte .block+.block{border-top:0}
+.block{padding:1.3rem 1.3rem}.block .umschalter{background:var(--feld);margin:0}.block .knopf.leise,.block .rund{background:var(--feld)}
+input,textarea,.hausliste select{border:2px solid var(--x-feldrand);border-radius:.75rem;background:var(--karte)}
+.schrittliste li{border-top:0;padding:.2rem 0}.figuren button{border-radius:1rem}.figuren [aria-pressed=true]{background:var(--feld)}
+.anzeige{border-bottom:0;background:var(--karte);border-radius:1rem;width:22.2rem;height:4.6rem;line-height:4.6rem}.tasten button{background:var(--karte);border-radius:1rem}
+/* Feinschliff */
+.start .spur{padding-left:1.2rem;padding-right:1.2rem}.start .spur header{padding-right:4.1rem}.start .vorlesen{right:1rem}
+.briefing h1{text-wrap:balance}.tag .frei,.plan .frei,.plan .alter,.tafel .alter{padding-left:.5rem;padding-right:.5rem}
+.brett .wetterband h2{margin-bottom:.35rem}
+/* Überlauf: jede Karte behält ihre runden Ecken und scrollt für sich */
+.tage{overflow:hidden}.tag{overflow:auto;min-height:0}.raeume{grid-auto-rows:minmax(19rem,1fr)}
+.mehr{color:var(--leise);font-weight:700;padding:.1rem .5rem}
+/* Eltern */
+.schrittliste .knopf{text-decoration:none;font-size:1rem;padding:.4rem .9rem}.einstellung>input:not([type]),.einstellung>input[type=text],.block>input[type=password]{width:100%}
+
+/* Passungen für die neue Schrift */
+h1,h2,.gross,.digital,.messwert b,.soll b{letter-spacing:-.012em}
+.werte{gap:.2rem}.uv{padding:.08rem .35rem}.stunden li{padding:0}
+.fahrt.vorn{grid-template-columns:4.4rem minmax(0,1fr) auto;column-gap:.7rem}.fahrt.vorn .wann b{font-size:2.3rem}.fahrt.vorn .linie{font-size:2.2rem}
+.fahrt.vorn .wohin b,.fahrt.vorn .wohin small{white-space:normal}
+.seite .fahrt:not(.vorn){grid-template-columns:3.2rem minmax(0,1fr) auto;column-gap:.6rem}.seite .fahrt:not(.vorn) .wohin b{font-size:1.2rem}
+.start .spur.klein header{padding-right:0}textarea{min-height:8.5rem}
+.schrittliste li{gap:.3rem}.schrittliste .mini{width:2.6rem;height:2.6rem}.schrittliste .rund{width:2.75rem;height:2.75rem;padding:.6rem}.schrittliste .knopf{padding:.4rem .65rem}
+.zwei .los{white-space:nowrap}
+@media(min-aspect-ratio:1301/1000){.zwei .fahrt{grid-template-columns:3.8rem minmax(0,1fr) auto 13.4rem;column-gap:.7rem}.zeitfeld .waesche .leinenbild{width:3.3rem;height:3.3rem}.zeitfeld .waesche{gap:.6rem;padding:.7rem}}
+[data-licht=abend] .spur[data-kind="2"] .stein.dran{background:var(--x-kreis2)!important}
+
+/* ===== Hochformat: so hängt das Tablet. Die Uhr steht immer oben, die Leiste schwebt unten. ===== */
+@media(max-aspect-ratio:13/10) and (min-width:561px){
+#buehne{padding-bottom:6.75rem}
+/* Leiste: Symbol über dem Wort, sieben gleich breite Punkte */
+nav{height:5.25rem;border-radius:2.25rem;padding:.375rem;gap:.125rem}
+nav button,nav button:last-child{flex:1 1 0;flex-direction:column;gap:.1rem;font-size:1.1rem;line-height:1.2;border-radius:1.875rem}
+nav svg,nav button:last-child svg{width:2rem;height:2rem}
+/* Morgen und Abend: Uhr und Infos oben, darunter die Kinder, unten das Wetter */
+.start,.start.busvorn,.start.abend{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.start.abend{grid-template-rows:auto minmax(0,1fr)}
+.start>.seite,.start.abend>.seite{grid-column:1;grid-row:1}.start>.spuren{grid-row:2}.start>.wetterband{grid-row:3}
+.start.morgen>.seite{height:21.5rem}.start.morgen.busvorn>.seite{height:26rem}.seite{grid-template-columns:18rem minmax(0,1fr);gap:var(--luft);border-top:0;overflow:visible}
+.uhrblock,.busvorn .uhrblock{grid-row:1/5;grid-template-columns:1fr;align-content:center;padding:1rem;gap:.35rem}
+.zeigeruhr,.busvorn .zeigeruhr{width:15rem}.digital,.busvorn .digital{font-size:3.2rem}
+.seite:has(.sammel:not([hidden])){grid-template-rows:minmax(0,1fr)}.seite:has(.sammel:not([hidden])) .uhrblock{grid-row:1}.sammel{padding:1rem .75rem .75rem}
+.busvorn .fahrt.vorn{padding:.5rem .6rem}.seite .fahrt:not(.vorn) .wohin b{font-size:1.25rem}.busvorn .fahrt.vorn .linie{grid-row:1/3}.busvorn .fahrt.vorn .los{grid-column:2/4;margin-top:.15rem}
+.start .spur header{padding-right:0}.rest{margin-top:.35rem}.vorlesen,.start .vorlesen,.kinder .vorlesen{top:.9rem;right:.9rem;width:3.5rem;height:3.5rem;padding:.8rem}
+.start .schritt{height:min(18.5rem,42vw,100cqh - 9.25rem)}.start .szene{height:min(17rem,38vw,100cqh - 10rem)}
+.start .mitte{gap:.5rem}.start .spur{padding-left:1rem;padding-right:1rem}.start .spur:not(.klein) .gross{font-size:2.6rem}
+/* Wetter: sieben Stunden in 800 px */
+.wetterband{padding-left:.4rem;padding-right:.4rem}.wetterband h2{padding:0 .85rem}.regen{font-size:1.06rem;gap:.2rem}.uv{font-size:1rem;padding:.08rem .25rem}.wetterband .alter{padding-left:.85rem}.bandzeile:has(.creme){padding-left:.35rem}
+/* Tag: Uhr, Zeit, Wäsche und Wetter in einer Karte oben */
+.brett{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.zeitfeld{grid-template-columns:17.5rem minmax(0,1fr);grid-template-rows:auto auto auto auto;align-content:center;column-gap:1.75rem;row-gap:.2rem;padding:1.25rem}
+.zeitfeld .zeigeruhr{width:17.5rem;grid-row:1/5;align-self:center}
+.zeitfeld .digital{font-size:5rem;align-self:end}.zeitfeld .datum{margin:0}
+.zeitfeld .waesche{grid-column:2;margin:.9rem 0 0;width:100%}.zeitfeld .wetter,.zeitfeld .waesche:not([hidden])+.wetter{margin:.7rem 0 0 .8rem}
+/* Kinder: große Bilder */
+.kinder .spuren{grid-auto-flow:row;grid-auto-columns:auto;grid-auto-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.kinder .mitte{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:2.25rem;row-gap:.3rem;text-align:left;justify-items:start}
+.kinder .schritt,.kinder .szene{grid-row:1/3;height:min(14.75rem,30vw)}.kinder .gross{align-self:end;font-size:3.2rem}.kinder .hinweis{align-self:start;font-size:1.35rem}
+.kinder .stein,.kinder .ende{width:5.25rem}.kinder .spur{padding:1.4rem 1.6rem 1.2rem}
+/* Kalender: ein Tag pro Zeile */
+.tage{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(max-content,1fr);overflow:auto;border-radius:var(--rk)}
+.tag{display:grid;grid-template-columns:11rem minmax(0,1fr);align-content:start;column-gap:.75rem;padding:.75rem;overflow:visible;border-top:0}
+.tag h2{grid-row:1/9;margin:.35rem 0 0}.tag>ul,.tag>p{grid-column:2}
+.tag h2{font-size:1.8rem}.tag .termin{grid-template-columns:7.4rem minmax(0,1fr);padding-top:.65rem;padding-bottom:.65rem}.tag .termin:last-child{margin-bottom:0}
+.tag .termin .zeit{grid-column:1;grid-row:1/3;font-size:1.4rem}.tag .termin b{grid-column:2;grid-row:1;font-size:1.4rem}.tag .termin small{grid-column:2;grid-row:2}
+/* Bus: Haltestellen untereinander */
+.zwei{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,max-content) minmax(0,max-content)}
+.zwei .fahrt{grid-template-columns:4rem minmax(0,1fr) auto 14rem}.zwei .los{grid-column:4;justify-self:end;text-align:right}
+/* Zuhause */
+.raeume{grid-auto-rows:minmax(17rem,1fr)}
+.raumteile{align-content:start}.teil+.teil{border-top:0}
+/* Briefing */
+.briefing h1{font-size:4.2rem}.felder{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:auto}.feld:nth-child(3){grid-column:1/3}
+/* Eltern */
+.bloecke{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.block{padding:1.2rem 1.1rem}
+}
+/* Nichts neben der Uhr: Sie bekommt die ganze Breite */
+@media(max-aspect-ratio:13/10) and (min-width:561px){.start>.seite:has(.sammel[hidden]){grid-template-columns:minmax(0,1fr);height:auto}.seite:has(.sammel[hidden]) .uhrblock{grid-row:1;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:3rem}}
+/* Handy: Leiste so hoch, dass Symbol und Wort in die Markierung passen */
+@media(max-width:560px){nav{height:4.3rem;border-radius:1.9rem;gap:0}nav button,nav button:last-child{flex:1 1 0;min-width:0;height:100%;flex-direction:column;gap:.1rem;font-size:.7rem;line-height:1.2;border-radius:1.55rem}nav svg,nav button:last-child svg{width:1.6rem;height:1.6rem}
+ .ansicht,.fuell{height:auto;min-height:100%}.start>*+*,.brett>*+*,.zwei>*+*{margin-top:var(--luft)}
+ .seite,.start>.seite:has(.sammel){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto;border-top:0;padding:0}.seite .uhrblock,.busvorn .seite .uhrblock,.seite:has(.sammel) .uhrblock{grid-row:auto;grid-template-columns:9rem auto;justify-content:center;align-items:center;column-gap:2.5rem}.sammel{overflow:visible}}

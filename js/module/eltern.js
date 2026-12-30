@@ -83,24 +83,30 @@ export default {
   braucht: () => [],
   mount(ctx) {
     const el = h('div', { class: 'ansicht eltern' });
+    const flaeche = h('div', { class: 'bloecke' }), quer = matchMedia('(min-aspect-ratio:1301/1000)'); // wie in app.css, die Bildschirmtastatur ändert daran nichts
+    let ordneSpalten = null, lage = null; // hängt das Tablet hochkant, reichen zwei Spalten
+    const update = () => { if (!ordneSpalten || lage === quer.matches) return; lage = quer.matches; ordneSpalten(!lage); };
     const oeffne = () => {
       const probe = [['morgen', 'Morgen', '7:05'], ['kita', 'Kita-Weg', '7:42'], ['tag', 'Tag', '14:30'], ['abend', 'Abend', '18:25'], ['standby', 'Standby']];
       const naechsterSchultag = () => { const d = jetzt(); for (let i = 0; i < 60 && !konfig.kinder.every(k => hatDienst(k, d)); i++) d.setDate(d.getDate() + 1); return d; };
       const vollbild = document.fullscreenEnabled && !document.fullscreenElement && !matchMedia('(display-mode: fullscreen)').matches;
       el.replaceChildren(h('div', { class: 'leiste' }, h('h1', {}, 'Elternbereich'), h('button', { class: 'knopf', type: 'button', onclick: () => ctx.gehe('jetzt') }, 'Fertig')),
-        h('div', { class: 'bloecke' }, konfig.kinder.map(k => kindblock(k, ctx)),
-          h('div', { class: 'spalte' }, inHuelle && hausblock(ctx), kalenderblock(ctx),
-            block('Wege und Zeiten', zahlfeld('Fußweg zum S-Bahnhof Plauen', konfig.weg, 'plauen', 30, 'Minuten'), zahlfeld('Fußweg nach Altplauen', konfig.weg, 'altplauen', 30, 'Minuten'),
-              zeitfeld('Abendroutine ab', konfig.zeiten, 'abendAb'), zeitfeld('Nachtruhe ab', konfig.zeiten, 'nachtAb'), zeitfeld('Morgenroutine ab', konfig.zeiten, 'morgenAb'),
-              zahlfeld('Standby ohne Berührung nach', konfig, 'standby', 600, 'Sekunden'),
-              zahlfeld('Wartezeit, bis der nächste Schritt gemeldet werden kann', konfig, 'pause', 600, 'Sekunden')),
-            block('Ton und Bildschirm', h('div', { class: 'einstellung' }, h('span', {}, 'Vorlesen und Töne'), h('button', { class: 'knopf leise', type: 'button', 'aria-pressed': konfig.ton, onclick: e => { konfig.ton = !konfig.ton; setzeTon(konfig.ton); sichere(); e.currentTarget.textContent = konfig.ton ? 'An' : 'Aus'; e.currentTarget.setAttribute('aria-pressed', konfig.ton); sprich('Der Ton ist an.'); } }, konfig.ton ? 'An' : 'Aus')),
-              vollbild && h('button', { class: 'knopf leise', type: 'button', onclick: () => document.documentElement.requestFullscreen().catch(() => {}) }, 'Vollbild öffnen'),
-              h('button', { class: 'knopf leise', type: 'button', onclick: e => { routineNeu(); e.currentTarget.textContent = 'Routine von heute ist zurückgesetzt'; } }, 'Routine von heute zurücksetzen')),
-            block('Quellen', h('p', { class: 'erklaer' }, 'Wetter: Open-Meteo.com (CC BY 4.0). Abfahrten: VVO. Sonnenschutz ab UV-Index 3, wie von WHO und Bundesamt für Strahlenschutz empfohlen.')),
-            block('Probelauf', h('p', { class: 'erklaer' }, 'Zeigt den Startbildschirm, wie er am nächsten Schultag aussieht.'),
-              h('div', { class: 'proben' }, probe.map(([, n, z]) => h('button', { class: 'knopf leise', type: 'button', onclick: () => { if (!z) { ctx.schlafe(); return; } stelleUhr(um(naechsterSchultag(), z)); ctx.gehe('jetzt', true); } }, n)),
-                uhrVerstellt() && h('button', { class: 'knopf', type: 'button', onclick: () => { stelleUhr(null); ctx.gehe('jetzt', true); } }, 'Zurück zur echten Zeit'))))));
+        flaeche);
+      const [erstes, ...weitere] = konfig.kinder.map(k => kindblock(k, ctx)), haus = inHuelle && hausblock(ctx), kalender = kalenderblock(ctx);
+      const wege = block('Wege und Zeiten', zahlfeld('Fußweg zum S-Bahnhof Plauen', konfig.weg, 'plauen', 30, 'Minuten'), zahlfeld('Fußweg nach Altplauen', konfig.weg, 'altplauen', 30, 'Minuten'),
+        zeitfeld('Abendroutine ab', konfig.zeiten, 'abendAb'), zeitfeld('Nachtruhe ab', konfig.zeiten, 'nachtAb'), zeitfeld('Morgenroutine ab', konfig.zeiten, 'morgenAb'),
+        zahlfeld('Standby ohne Berührung nach', konfig, 'standby', 600, 'Sekunden'),
+        zahlfeld('Wartezeit, bis der nächste Schritt gemeldet werden kann', konfig, 'pause', 600, 'Sekunden'));
+      const ton = block('Ton und Bildschirm', h('div', { class: 'einstellung' }, h('span', {}, 'Vorlesen und Töne'), h('button', { class: 'knopf leise', type: 'button', 'aria-pressed': konfig.ton, onclick: e => { konfig.ton = !konfig.ton; setzeTon(konfig.ton); sichere(); e.currentTarget.textContent = konfig.ton ? 'An' : 'Aus'; e.currentTarget.setAttribute('aria-pressed', konfig.ton); sprich('Der Ton ist an.'); } }, konfig.ton ? 'An' : 'Aus')),
+        vollbild && h('button', { class: 'knopf leise', type: 'button', onclick: () => document.documentElement.requestFullscreen().catch(() => {}) }, 'Vollbild öffnen'),
+        h('button', { class: 'knopf leise', type: 'button', onclick: e => { routineNeu(); e.currentTarget.textContent = 'Routine von heute ist zurückgesetzt'; } }, 'Routine von heute zurücksetzen'));
+      const quellen = block('Quellen', h('p', { class: 'erklaer' }, 'Wetter: Open-Meteo.com (CC BY 4.0). Abfahrten: VVO. Sonnenschutz ab UV-Index 3, wie von WHO und Bundesamt für Strahlenschutz empfohlen.'));
+      const probelauf = block('Probelauf', h('p', { class: 'erklaer' }, 'Zeigt den Startbildschirm, wie er am nächsten Schultag aussieht.'),
+        h('div', { class: 'proben' }, probe.map(([, n, z]) => h('button', { class: 'knopf leise', type: 'button', onclick: () => { if (!z) { ctx.schlafe(); return; } stelleUhr(um(naechsterSchultag(), z)); ctx.gehe('jetzt', true); } }, n)),
+          uhrVerstellt() && h('button', { class: 'knopf', type: 'button', onclick: () => { stelleUhr(null); ctx.gehe('jetzt', true); } }, 'Zurück zur echten Zeit')));
+      ordneSpalten = hoch => flaeche.replaceChildren(...(hoch ? [[erstes, kalender, wege, ton, quellen], [...weitere, haus, probelauf]] : [[erstes, kalender, quellen], [...weitere, wege, probelauf], [haus, ton]])
+        .map(l => h('div', { class: 'spalte' }, l)));
+      lage = null; update();
     };
     const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4), hinweis = h('p', { class: 'meldung', role: 'status' });
     let ein = '';
@@ -108,6 +114,6 @@ export default {
     const tippe = z => { ein = z === 'weg' ? ein.slice(0, -1) : (ein + z).slice(0, 2); anz.textContent = ein; hinweis.textContent = ''; if (ein.length === 2) { if (+ein === a * b) oeffne(); else { hinweis.textContent = 'Das stimmt noch nicht.'; ein = ''; anz.textContent = ''; } } };
     el.append(h('div', { class: 'tor' }, h('h1', {}, `Wie viel ist ${a} mal ${b}?`), anz, h('div', { class: 'tasten' }, [1, 2, 3, 4, 5, 6, 7, 8, 9].map(z => h('button', { type: 'button', onclick: () => tippe(String(z)) }, z)),
       h('button', { type: 'button', onclick: () => ctx.gehe('jetzt') }, 'Zurück'), h('button', { type: 'button', onclick: () => tippe('0') }, 0), h('button', { type: 'button', onclick: () => tippe('weg') }, 'Löschen')), hinweis));
-    return { el, update() {} };
+    return { el, update };
   },
 };

@@ -95,7 +95,8 @@ export function spur(kind, nr, teil, ctx) {
       else b.addEventListener('click', () => { if (art === 'offen') { l.z.dran = s; merke(); ctx.neu(); } sprich(SCHRITTE[s].sag); });
       return b;
     };
-    return [h('div', { class: 'figur', bild: FIGUR[kind.figur].bild, stil: { '--ort': (l.fertig.length + 0.5) / (n + 1) } }),
+    weg.style.setProperty('--ort', (l.fertig.length + 0.5) / (n + 1));
+    return [h('div', { class: 'gleis' }), h('div', { class: 'figur', bild: FIGUR[kind.figur].bild }),
       h('div', { class: 'steine', stil: { '--n': n + 1 } }, l.fertig.map(s => stein(s, 'fertig')), l.dran && stein(l.dran, 'dran'), l.rest.map(s => stein(s, 'offen')),
         h('span', { class: `ende ${l.dran ? '' : 'da'}`, bild: teil === 'abend' ? SZENE.bett : SZENE.tuer }))];
   }
@@ -107,10 +108,10 @@ export function spur(kind, nr, teil, ctx) {
     wennNeu(kopf.lastChild, zeig ? r.min + r.text : r.satz || '', () => zeig ? ['noch ', h('b', {}, nMinuten(r.min)), ' ' + r.text] : r.satz ? [h('b', {}, r.satz)] : []);
     wennNeu(mitte, [l.dran, r.unterwegs, l.dran ? 0 : r.min > 0, kind.name], () => baueMitte(l, r));
     weg.hidden = !!r.unterwegs;
-    const vorher = weg.querySelector('.figur')?.style.getPropertyValue('--ort');
-    if (wennNeu(weg, [l.fertig, l.dran, l.rest, kind.figur], () => baueWeg(l)) && vorher) { // Figur fährt vom alten zum neuen Ort
-      const fig = weg.querySelector('.figur'), ziel = fig.style.getPropertyValue('--ort');
-      fig.style.setProperty('--ort', vorher); fig.getBoundingClientRect(); fig.style.setProperty('--ort', ziel);
+    const vorher = weg.style.getPropertyValue('--ort');
+    if (wennNeu(weg, [l.fertig, l.dran, l.rest, kind.figur], () => baueWeg(l)) && vorher) { // Figur und Gleis fahren vom alten zum neuen Ort
+      const ziel = weg.style.getPropertyValue('--ort');
+      weg.style.setProperty('--ort', vorher); weg.querySelector('.figur').getBoundingClientRect(); weg.style.setProperty('--ort', ziel);
     }
     const w = wartet() > 0, hin = l.dran && mitte.querySelector('.hinweis');
     mitte.querySelector('.schritt')?.classList.toggle('wartet', w);

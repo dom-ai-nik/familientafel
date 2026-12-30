@@ -32,15 +32,18 @@ export function uhr() {
   } };
 }
 
+const laeuftUeber = e => !e.hidden && e.scrollHeight > e.clientHeight + 2;
+
 // --- Morgen und Abend: Kinderspuren mit Uhr -------------------------------------------------
 function routine(teil, ctx) {
   const s = spuren(teil, ctx), u = uhr(), digital = h('p', { class: 'digital' }), bus = tafel('Zur Kita');
   const tasche = h('section', { class: 'mit' });
-  const seite = h('aside', { class: 'seite' }, h('div', { class: 'uhrblock' }, u.el, digital), bus.el, tasche);
+  const sammel = h('div', { class: 'sammel' }, bus.el, tasche); // alles neben der Uhr in einer Karte
+  const seite = h('aside', { class: 'seite' }, h('div', { class: 'uhrblock' }, u.el, digital), sammel);
   // Morgens das Wetter von heute unter den Spuren, abends ein kurzer Blick auf morgen in der Seitenleiste.
   const band = teil === 'morgen' ? wetterband() : null, morgen = teil === 'abend' ? morgenWetter() : null;
   const waesche = waeschekachel();
-  if (morgen) seite.append(morgen.el); seite.append(waesche.el);
+  if (morgen) sammel.append(morgen.el); sammel.append(waesche.el);
   const el = h('div', { class: `ansicht start ${teil}` }, s.el, band?.el, seite);
   return { el, update() {
     const plan = teil === 'morgen' ? kitaPlan(ctx) : null;
@@ -57,9 +60,21 @@ function routine(teil, ctx) {
     tasche.hidden = !l.length;
     wennNeu(tasche, l, () => morgens ? [h('h2', {}, 'Mitnehmen'), mitbringen(l)] : [h('h2', {}, 'Morgen'), h('ul', {}, l.map(x => termin(x, tag, ctx)))]);
     // Bus, Mitnehmen und Termine gehen vor: Die Wäsche weicht, wenn der Platz fehlt.
-    waesche.update(ctx);
-    if ([seite, tasche, bus.el].some(e => e.scrollHeight > e.clientHeight + 2)) waesche.el.hidden = true;
+    waesche.update(ctx); sammel.hidden = false;
+    if ([sammel, tasche, bus.el, morgen?.el].some(e => e && laeuftUeber(e))) waesche.el.hidden = true;
+    sammel.hidden = [...sammel.children].every(e => e.hidden);
   } };
+}
+
+/** Zu viele Termine: ganze Zeilen zeigen und den Rest zählen, statt eine Zeile anzuschneiden. */
+function kuerze(plan) {
+  const mehr = h('p', { class: 'mehr' }); let n = 0;
+  while (plan.scrollHeight > plan.clientHeight + 1) {
+    const l = [...plan.querySelectorAll('li')].at(-1); if (!l) break;
+    l.remove(); n++; mehr.textContent = n === 1 ? 'und 1 weiterer Termin' : `und ${n} weitere Termine`; plan.append(mehr);
+  }
+  const letzte = [...plan.querySelectorAll('ul')].at(-1);
+  if (n && letzte && !letzte.children.length) mehr.textContent = `${n} ${n === 1 ? 'Termin' : 'Termine'}, alle im Kalender`;
 }
 
 // --- Tag und später Abend: Uhr, Termine, Bus ---------------------------------------------------
@@ -72,14 +87,14 @@ function brett(ctx, spaet) {
     // Spät am Abend zählt der nächste Tag. Nach Mitternacht heißt er schon „heute“.
     const vor = spaet && d.getHours() >= 12;
     draussen.update(ctx.daten.wetter); waesche.update(ctx); band.update(ctx.daten.wetter, vor ? plusTage(d, 1) : d, vor ? 7 : d.getHours(), vor ? 'Wetter morgen' : 'Wetter heute');
-    wennNeu(plan, [tagKey(d), Math.floor(d / 300000), q?.stand, vor, !!konfig.quelle], () => {
+    if (wennNeu(plan, [tagKey(d), Math.floor(d / 300000), q?.stand, vor, !!konfig.quelle, plan.clientHeight, plan.clientWidth, document.fonts?.status], () => {
       if (!t) return [h('h2', {}, 'Heute'), konfig.quelle ? h('p', { class: 'frei' }, 'Kalender wird geladen.') : nichtVerbunden(ctx)];
       const block = (name, tag) => {
         const l = termineAm(t, tag).filter(x => !istElternsache(x) && (x.ganz || new Date(x.bis) > d));
         return [h('h2', {}, name), l.length ? h('ul', { class: 'liste' }, l.slice(0, 3).map(x => termin(x, tag, ctx))) : h('p', { class: 'frei' }, name === 'Heute' ? 'Heute steht nichts mehr an.' : 'Nichts eingetragen')];
       };
       return [vor ? [] : block('Heute', d), block('Morgen', plusTage(d, 1)), vor ? block('Übermorgen', plusTage(d, 2)) : [], standFamilie(q) && h('p', { class: 'alter' }, standFamilie(q))];
-    });
+    })) kuerze(plan);
     const alle = [...(ctx.daten.altplauen?.wert || []), ...(ctx.daten.plauen?.wert || []).filter(a => a.linie === '63')].filter(nachLoebtau);
     // Die 63 fährt beide Haltestellen an. Gezeigt wird sie dort, wo ihr einsteigt: S-Bahnhof Plauen.
     const eigene = erreichbar(alle.filter(a => a.linie !== '63' || a.halt === 'plauen'), konfig.weg).sort((x, y) => x.ab - y.ab);
