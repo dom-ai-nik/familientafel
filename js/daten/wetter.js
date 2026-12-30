@@ -2,7 +2,7 @@
 import { tagKey } from '../kern.js';
 
 const ORT = 'latitude=51.03&longitude=13.70'; // Stadtteil, nicht die Wohnung
-const URL_WETTER = `https://api.open-meteo.com/v1/forecast?${ORT}&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,uv_index,weather_code,is_day&daily=sunset&current=temperature_2m,weather_code,is_day&timezone=Europe%2FBerlin&forecast_days=8`;
+const URL_WETTER = `https://api.open-meteo.com/v1/forecast?${ORT}&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,uv_index,weather_code,is_day&current=temperature_2m,weather_code,is_day&timezone=Europe%2FBerlin&forecast_days=8`;
 
 export async function holeWetter() {
   const stopp = new AbortController(), wecker = setTimeout(() => stopp.abort(), 15000);
@@ -12,8 +12,7 @@ export async function holeWetter() {
     if (!r.ok || !d.hourly) throw new Error('Wetterdienst antwortet mit ' + r.status);
     const s = d.hourly;
     return { jetzt: { um: d.current.time, grad: d.current.temperature_2m, code: d.current.weather_code, hell: !!d.current.is_day },
-      stunden: s.time.map((um, i) => ({ um, grad: s.temperature_2m[i], regen: s.precipitation_probability[i] ?? 0, uv: s.uv_index[i] ?? 0, code: s.weather_code[i] ?? 3, hell: !!s.is_day[i], feuchte: s.relative_humidity_2m?.[i] ?? null, menge: s.precipitation?.[i] ?? 0, wind: s.wind_speed_10m?.[i] ?? null })),
-      untergang: Object.fromEntries((d.daily?.time || []).map((t, i) => [t, d.daily.sunset[i]])) };
+      stunden: s.time.map((um, i) => ({ um, grad: s.temperature_2m[i], regen: s.precipitation_probability[i] ?? 0, uv: s.uv_index[i] ?? 0, code: s.weather_code[i] ?? 3, hell: !!s.is_day[i], feuchte: s.relative_humidity_2m?.[i] ?? null, menge: s.precipitation?.[i] ?? 0 })) };
   } finally { clearTimeout(wecker); }
 }
 
