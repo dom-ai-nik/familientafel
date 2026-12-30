@@ -88,15 +88,9 @@ function brett(ctx, spaet) {
   } };
 }
 
-function nacht(ctx) {
-  const p = h('p');
-  return { el: h('button', { class: 'nacht', type: 'button', 'aria-label': 'Bildschirm aufwecken', onclick: () => ctx.wecke() }, p), update() { p.textContent = uhrzeit(jetzt()); } };
-}
-
 export default {
   id: 'jetzt', name: 'Jetzt', zeichen: 'jetzt',
   braucht(ctx) {
-    if (ctx.phase === 'nacht') return [];
     const immer = ['familie', 'wetter', ...(inHuelle ? ['switchbot'] : [])]; // der Balkonsensor für die Wäsche
     if (ctx.phase === 'morgen') return [...immer, ...(konfig.kinder.some(k => k.ziel === 'kita' && hatDienst(k)) ? ['kita'] : [])];
     return ctx.phase === 'abend' ? immer : [...immer, 'altplauen', 'plauen'];
@@ -107,7 +101,7 @@ export default {
     return { el, update() {
       if (p !== ctx.phase) {
         p = ctx.phase;
-        teil = p === 'morgen' || p === 'abend' ? routine(p, ctx) : p === 'nacht' ? nacht(ctx) : brett(ctx, p === 'spaet');
+        teil = p === 'morgen' || p === 'abend' ? routine(p, ctx) : brett(ctx, p === 'spaet');
         el.replaceChildren(teil.el);
       }
       teil.update();
