@@ -89,14 +89,15 @@ export const TROPFEN = '<svg viewBox="0 0 24 30" aria-hidden="true" focusable="f
 export const SONNENCREME = svg(`<path d="M52 18h96l-12 122H64L52 18Z" ${f(3)}/><path d="M52 18h96" ${L}/><path d="M62 140h76v38c0 6-4 8-8 8H70c-4 0-8-2-8-8v-38Z" ${f('w')}/>
   <circle cx="100" cy="78" r="17" ${f(1)}/><path d="M100 44v6M100 106v6M66 78h6M128 78h6M76 54l4 4M120 98l4 4M124 54l-4 4M80 98l-4 4" ${L}/><path d="M82 152v22M100 152v22M118 152v22" ${L}/>`);
 
-// Wäsche: raus auf die Leine, nur vortrocknen (es tropft noch) oder unters Dach.
+// Wäsche: raus auf die Leine, trocknet langsam (es tropft noch) oder unters Dach.
 const HEMD = (x, y, g) => `<g transform="translate(${x} ${y}) scale(${g})"><path d="M-22-50-62-26-46 8l14-8v62h64V0l14 8 16-34-40-24c-10 12-34 12-44 0Z" ${f(1)}/><path d="M-30 26h60M-30 42h60" fill="none" stroke="var(--pw)" stroke-width="9"/><path d="M-32 0v62h64V0" ${L}/></g>`;
 const KLAMMER = (x, y) => `<path d="M${x} ${y - 14}v28" fill="none" stroke="var(--pi)" stroke-width="20" stroke-linecap="round"/><path d="M${x} ${y - 14}v28" fill="none" stroke="var(--p3)" stroke-width="8" stroke-linecap="round"/>`;
 export const WAESCHE = {
-  raus: svg(`<path d="M4 44q96 18 192 0" ${L}/>${HEMD(84, 108, 1.15)}${KLAMMER(56, 50)}${KLAMMER(112, 50)}<path d="M150 98h28c16 0 16-22 2-22M154 122h36M150 146h22c14 0 14 20 2 20" ${L}/>`),
-  vor: svg(`<path d="M4 34q96 18 192 0" ${L}/>${HEMD(100, 94, 1.1)}${KLAMMER(74, 41)}${KLAMMER(126, 41)}<path d="M70 176v14M100 180v14M130 176v14" fill="none" stroke="var(--p2)" stroke-width="12" stroke-linecap="round"/>`),
-  drin: svg(`<path d="M30 92v92h140V92" ${f('w')}/><path d="M10 100 100 22l90 78" ${L}/><path d="M46 104h108" ${L}/>${HEMD(100, 138, .64)}`),
+  ja: svg(`<path d="M4 44q96 18 192 0" ${L}/>${HEMD(84, 108, 1.15)}${KLAMMER(56, 50)}${KLAMMER(112, 50)}<path d="M150 98h28c16 0 16-22 2-22M154 122h36M150 146h22c14 0 14 20 2 20" ${L}/>`),
+  langsam: svg(`<path d="M4 34q96 18 192 0" ${L}/>${HEMD(100, 94, 1.1)}${KLAMMER(74, 41)}${KLAMMER(126, 41)}<path d="M70 176v14M100 180v14M130 176v14" fill="none" stroke="var(--p2)" stroke-width="12" stroke-linecap="round"/>`),
+  nein: svg(`<path d="M30 92v92h140V92" ${f('w')}/><path d="M10 100 100 22l90 78" ${L}/><path d="M46 104h108" ${L}/>${HEMD(100, 138, .64)}`),
 };
+WAESCHE.fehlt = WAESCHE.nein;
 
 const N = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const zeichen = d => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${N}>${d}</svg>`;
