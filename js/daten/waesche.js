@@ -23,11 +23,14 @@ export const luftnimmt = ({ grad, feuchte }) => 6.112 * Math.exp(17.62 * grad / 
 export function dazwischen(q, d) {
   const l = q?.wert?.stunden, i = l ? l.findIndex(x => x.um === `${tagKey(d)}T${String(d.getHours()).padStart(2, '0')}:00`) : -1;
   if (i < 0 || !(Date.now() - q.stand < 6 * 3600000)) return undefined;
+  const schneit = c => (c >= 71 && c <= 77) || c === 85 || c === 86, akut = q.wert.jetzt?.code;
+  // Dasselbe Wetter, das neben der Uhr steht.
+  if (akut >= 51 && Date.now() - q.stand < 2 * 3600000) return { was: schneit(akut) ? 'Schnee' : 'Regen', in: 0, um: d.getHours() };
   for (let n = 0; n <= BLICK && l[i + n]; n++) {
     const x = l[i + n], danach = l[i + n + 1], um = +x.um.slice(11, 13), dauer = Math.max(0, n - d.getMinutes() / 60);
     // Menge und Risiko nennt der Wetterdienst für die Stunde davor, deshalb zählt der nächste Eintrag.
     if (x.code >= 51 || danach?.regen > REGEN_AB || danach?.menge >= 0.1) {
-      const schnee = [x, danach].some(y => y && ((y.code >= 71 && y.code <= 77) || y.code === 85 || y.code === 86));
+      const schnee = [x, danach].some(y => y && schneit(y.code));
       return { was: schnee ? 'Schnee' : 'Regen', in: dauer, um };
     }
     if (n && x.feuchte > ZU_FEUCHT) return { was: 'zu feucht', in: dauer, um };
