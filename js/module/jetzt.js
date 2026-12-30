@@ -56,9 +56,9 @@ function routine(teil, ctx) {
     const l = morgens ? heutigesBriefing(ctx)?.mitbringen || [] : termineAm(ctx.daten.familie?.wert?.termine, tag).filter(x => !istElternsache(x)).slice(0, 3);
     tasche.hidden = !l.length;
     wennNeu(tasche, l, () => morgens ? [h('h2', {}, 'Mitnehmen'), mitbringen(l)] : [h('h2', {}, 'Morgen'), h('ul', {}, l.map(x => termin(x, tag, ctx)))]);
-    // Vor Schule und Kita gehört die Spalte dem Bus und dem Mitnehmen. Auch sonst weicht die Wäsche, wenn der Platz fehlt.
-    waesche.update(ctx, !plan);
-    if (seite.scrollHeight > seite.clientHeight + 2) waesche.el.hidden = true;
+    // Bus, Mitnehmen und Termine gehen vor: Die Wäsche weicht, wenn der Platz fehlt.
+    waesche.update(ctx);
+    if ([seite, tasche, bus.el].some(e => e.scrollHeight > e.clientHeight + 2)) waesche.el.hidden = true;
   } };
 }
 
