@@ -8,6 +8,8 @@ import { kitaPlan, tafel } from './abfahrten.js';
 import { termin, nichtVerbunden, standFamilie } from './kalender.js';
 import { heutigesBriefing, mitbringen } from './briefing.js';
 import { wetterband, jetztWetter, morgenWetter } from './wetter.js';
+import { waeschekachel } from './waesche.js';
+import { inHuelle } from '../huelle.js';
 
 // --- Zeigeruhr. Der farbige Keil läuft vom Minutenzeiger bis zum Losgehen. ----------------
 const P = (w, r) => [100 + r * Math.sin(w), 100 - r * Math.cos(w)].map(n => n.toFixed(2)).join(' ');
@@ -37,7 +39,8 @@ function routine(teil, ctx) {
   const seite = h('aside', { class: 'seite' }, h('div', { class: 'uhrblock' }, u.el, digital), bus.el, tasche);
   // Morgens das Wetter von heute unter den Spuren, abends ein kurzer Blick auf morgen in der Seitenleiste.
   const band = teil === 'morgen' ? wetterband() : null, morgen = teil === 'abend' ? morgenWetter() : null;
-  if (morgen) seite.append(morgen.el);
+  const waesche = waeschekachel();
+  if (morgen) seite.append(morgen.el); seite.append(waesche.el);
   const el = h('div', { class: `ansicht start ${teil}` }, s.el, band?.el, seite);
   return { el, update() {
     const plan = teil === 'morgen' ? kitaPlan(ctx) : null;
@@ -53,19 +56,22 @@ function routine(teil, ctx) {
     const l = morgens ? heutigesBriefing(ctx)?.mitbringen || [] : termineAm(ctx.daten.familie?.wert?.termine, tag).filter(x => !istElternsache(x)).slice(0, 3);
     tasche.hidden = !l.length;
     wennNeu(tasche, l, () => morgens ? [h('h2', {}, 'Mitnehmen'), mitbringen(l)] : [h('h2', {}, 'Morgen'), h('ul', {}, l.map(x => termin(x, tag, ctx)))]);
+    // Vor Schule und Kita gehört die Spalte dem Bus und dem Mitnehmen. Auch sonst weicht die Wäsche, wenn der Platz fehlt.
+    waesche.update(ctx, !plan);
+    if (seite.scrollHeight > seite.clientHeight + 2) waesche.el.hidden = true;
   } };
 }
 
 // --- Tag und später Abend: Uhr, Termine, Bus ---------------------------------------------------
 function brett(ctx, spaet) {
-  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), band = wetterband({ titel: 'Wetter heute' });
+  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), waesche = waeschekachel(), band = wetterband({ titel: 'Wetter heute' });
   const plan = h('section', { class: 'plan' }), bus = tafel('Nach Löbtau');
-  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, u.el, digital, datum, draussen.el), plan, bus.el, band.el), update() {
+  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, u.el, digital, datum, waesche.el, draussen.el), plan, bus.el, band.el), update() {
     const d = jetzt(), q = ctx.daten.familie, t = q?.wert?.termine;
     u.update(); digital.textContent = uhrzeit(d); datum.textContent = datumLang(d);
     // Spät am Abend zählt der nächste Tag. Nach Mitternacht heißt er schon „heute“.
     const vor = spaet && d.getHours() >= 12;
-    draussen.update(ctx.daten.wetter); band.update(ctx.daten.wetter, vor ? plusTage(d, 1) : d, vor ? 7 : d.getHours(), vor ? 'Wetter morgen' : 'Wetter heute');
+    draussen.update(ctx.daten.wetter); waesche.update(ctx); band.update(ctx.daten.wetter, vor ? plusTage(d, 1) : d, vor ? 7 : d.getHours(), vor ? 'Wetter morgen' : 'Wetter heute');
     wennNeu(plan, [tagKey(d), Math.floor(d / 300000), q?.stand, vor, !!konfig.quelle], () => {
       if (!t) return [h('h2', {}, 'Heute'), konfig.quelle ? h('p', { class: 'frei' }, 'Kalender wird geladen.') : nichtVerbunden(ctx)];
       const block = (name, tag) => {
@@ -89,8 +95,12 @@ function nacht(ctx) {
 
 export default {
   id: 'jetzt', name: 'Jetzt', zeichen: 'jetzt',
-  braucht: ctx => ctx.phase === 'morgen' ? ['familie', 'wetter', ...(konfig.kinder.some(k => k.ziel === 'kita' && hatDienst(k)) ? ['kita'] : [])]
-    : ctx.phase === 'nacht' ? [] : ctx.phase === 'abend' ? ['familie', 'wetter'] : ['familie', 'wetter', 'altplauen', 'plauen'],
+  braucht(ctx) {
+    if (ctx.phase === 'nacht') return [];
+    const immer = ['familie', 'wetter', ...(inHuelle ? ['switchbot'] : [])]; // der Balkonsensor für die Wäsche
+    if (ctx.phase === 'morgen') return [...immer, ...(konfig.kinder.some(k => k.ziel === 'kita' && hatDienst(k)) ? ['kita'] : [])];
+    return ctx.phase === 'abend' ? immer : [...immer, 'altplauen', 'plauen'];
+  },
   mount(ctx) {
     const el = h('div', { class: 'fuell' });
     let p, teil;
