@@ -1,12 +1,12 @@
 // Rahmen der App: Leiste, Tageszeit, Daten holen. Funktionen stecken in js/module.
-import { h, jetzt, setzeTon, speicher, stelleUhr, stille, uhrVerstellt, uhrzeit, um } from './kern.js';
+import { h, jetzt, setzeTon, minuten, speicher, stelleUhr, stille, uhrVerstellt, um } from './kern.js';
 import { konfig, phase, verbinde } from './konfig.js';
 import { ZEICHEN } from './bilder.js';
 import { holeAbfahrten } from './daten/abfahrten.js';
 import { holeFamilie, liesCode } from './daten/familie.js';
 import { holeWetter } from './daten/wetter.js';
 import { holeFritz, holeHue, holeKlima } from './daten/haus.js';
-import { beiEreignis, inHuelle } from './huelle.js';
+import { beiEreignis, inHuelle, sag } from './huelle.js';
 import jetztM from './module/jetzt.js';
 import kinderM from './module/kinder.js';
 import kalenderM from './module/kalender.js';
@@ -37,13 +37,10 @@ export const QUELLEN = {
 const daten = {};
 for (const k in QUELLEN) daten[k] = QUELLEN[k].merken ? { ...speicher.lies('daten.' + k, {}), naechste: 0 } : { naechste: 0 };
 
-let modul, sicht, zuletzt = performance.now(), ruht = false, spaeter = 0;
-/** Sekunden seit der letzten Berührung. Unabhängig von der Uhrzeit, damit eine gestellte Uhr nichts durcheinanderbringt. */
-const seitTipp = () => (performance.now() - zuletzt) / 1000;
+let modul, sicht, zuletzt = Date.now(), dunkelSeit = 0;
+/** Sekunden seit der letzten Berührung. Echte Zeit, denn performance.now() steht still, während das Tablet schläft. */
+const seitTipp = () => (Date.now() - zuletzt) / 1000;
 const buehne = h('main', { id: 'buehne' }), leiste = h('nav', { 'aria-label': 'Ansichten' });
-/** Standby: liegt über jeder Seite und fängt den Tipp zum Aufwecken ab, damit darunter nichts ausgelöst wird. */
-const ruheuhr = h('p'), decke = h('button', { class: 'nacht', type: 'button', hidden: true, 'aria-label': 'Bildschirm aufwecken', onclick: () => ctx.wecke(),
-  oncontextmenu: e => e.preventDefault(), onpointerup: () => { spaeter = setTimeout(() => ctx.wecke(), 300); } }, ruheuhr); // auch nach Wischen oder langem Druck
 
 const ctx = {
   daten, phase: 'tag',
@@ -57,11 +54,6 @@ const ctx = {
     takt();
   },
   neu() { sicht?.update(); },
-  wecke() { clearTimeout(spaeter); ruht = false; zuletzt = performance.now(); takt(); },
-  schlafe() {
-    ruht = true;
-    if (uhrVerstellt()) { stelleUhr(null); ctx.gehe('jetzt', true); } else takt(); // ein Probelauf endet hier
-  },
   async lade(k) {
     const q = daten[k]; if (q.laeuft) return false;
     q.laeuft = true; q.naechste = Date.now() + QUELLEN[k].alle * 1000;
@@ -72,7 +64,7 @@ const ctx = {
       return !!wert;
     } catch (e) {
       q.fehler = e.message || 'Fehler'; q.versuche = (q.versuche || 0) + 1;
-      q.naechste = Date.now() + Math.min(60, 5 * q.versuche) * 1000;
+      q.naechste = Date.now() + ([2, 3, 5][q.versuche - 1] || Math.min(60, 5 * q.versuche)) * 1000; // nach dem Aufwecken ist das WLAN oft erst nach ein, zwei Sekunden da
       return false;
     } finally { q.laeuft = false; ctx.neu(); }
   },
@@ -86,34 +78,46 @@ function uebernimmNamen(namen) {
 }
 
 function takt() {
-  // Der Standby steht vorn: Ein Fehler auf einer Seite darf ihn nicht aufhalten.
-  if (!ruht && seitTipp() >= Math.max(15, konfig.standby)) { ctx.schlafe(); return; }
+  if (document.visibilityState !== 'visible') return; // Bildschirm aus: nichts zeichnen, nichts laden
+  meldeWach();
+  if (uhrVerstellt() && seitTipp() > 300) { beendeProbe(); return; }
   if (modul && modul.id !== 'jetzt' && seitTipp() > (modul.id === 'eltern' ? 300 : 90)) { ctx.gehe('jetzt'); return; }
-  const p = phase(), nachts = p === 'nacht';
-  ctx.phase = nachts ? 'spaet' : p;
-  const licht = ruht ? 'nacht' : ctx.phase === 'abend' || ctx.phase === 'spaet' ? 'abend' : 'tag';
+  const p = phase();
+  ctx.phase = p === 'nacht' ? 'spaet' : p;
+  const licht = ctx.phase === 'abend' || ctx.phase === 'spaet' ? 'abend' : 'tag';
   if (document.documentElement.dataset.licht !== licht) document.documentElement.dataset.licht = licht;
-  if (decke.hidden === ruht) { decke.hidden = !ruht; buehne.inert = leiste.inert = ruht; }
-  decke.classList.toggle('tief', nachts);
-  ruheuhr.textContent = uhrzeit(jetzt());
   try { sicht?.update(); } catch (e) { console.error(e); }
-  if (document.visibilityState === 'visible' && !(ruht && nachts)) for (const k of modul?.braucht(ctx) || []) if (Date.now() >= daten[k].naechste && !daten[k].laeuft) ctx.lade(k);
+  for (const k of modul?.braucht(ctx) || []) if (Date.now() >= daten[k].naechste && !daten[k].laeuft) ctx.lade(k);
 }
 
-// --- Bildschirm wach halten ---------------------------------------------------------------
-let wach = null;
-async function bleibWach() {
-  if (wach || document.visibilityState !== 'visible' || !navigator.wakeLock) return;
-  try { wach = await navigator.wakeLock.request('screen'); wach.addEventListener('release', () => { wach = null; }); } catch { wach = null; }
+// --- Der Bildschirm geht nach der in Android eingestellten Zeit aus ---------------------------
+/** Ein Probelauf endet, sobald niemand mehr hinschaut. */
+function beendeProbe() { stelleUhr(null); ctx.gehe('jetzt', true); }
+
+/** Bildschirm wieder an: Alles gilt als veraltet. Abfragen, die beim Einschlafen hängen blieben, zählen nicht mehr. */
+function wacheAuf() {
+  const weg = dunkelSeit ? (Date.now() - dunkelSeit) / 1000 : 0; dunkelSeit = 0; zuletzt = Date.now();
+  if (weg > 15) for (const k in daten) daten[k] = { ...daten[k], laeuft: false, versuche: 0, naechste: 0 };
+  if (uhrVerstellt()) beendeProbe();
+  else if (weg > (modul.id === 'eltern' ? 300 : 90) && modul.id !== 'jetzt') ctx.gehe('jetzt');
+  else takt();
+  if (weg > 15) pruefeFassung(true);
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-const FASSUNG = '1.6.2'; // muss zu version.json passen
-async function pruefeFassung() {
+const FASSUNG = '1.7.0'; // muss zu version.json passen
+async function pruefeFassung(sofort = false) {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;
-    if (v !== FASSUNG && seitTipp() > 120 && modul.id === 'jetzt') { try { sessionStorage.setItem('ft.ruht', '1'); } catch { /* gesperrt */ } location.reload(); }
+    if (v !== FASSUNG && (sofort || seitTipp() > 120) && modul.id === 'jetzt') location.reload();
   } catch { /* offline */ }
+}
+
+/** Sagt der App, wann der Bildschirm morgens an sein soll. */
+let gemeldet = '';
+function meldeWach() {
+  const w = konfig.wach, neu = w.von + w.bis; if (!inHuelle || neu === gemeldet) return;
+  gemeldet = neu; sag('wachzeit', { von: minuten(w.von), bis: minuten(w.bis) });
 }
 
 export { ctx };
@@ -122,18 +126,15 @@ export function starte() {
   if (code) { verbinde(code); daten.familie = { naechste: 0 }; try { history.replaceState(null, '', location.pathname); } catch { /* Vorschau */ } }
   setzeTon(konfig.ton);
   for (const m of MODULE) leiste.append(h('button', { type: 'button', 'data-id': m.id, bild: ZEICHEN[m.zeichen], onclick: () => ctx.gehe(m.id) }, h('span', {}, m.name)));
-  document.getElementById('app').replaceChildren(buehne, leiste, decke);
-  for (const n of ['pointerdown', 'keydown', 'input']) addEventListener(n, () => { zuletzt = performance.now(); if (ruht && n === 'keydown') ctx.wecke(); bleibWach(); }, { capture: true, passive: true });
-  // Wer die App öffnet oder von der Geräte-Einrichtung zurückkommt, sieht sie hell. Nachts bleibt es dunkel bis zum Tipp.
-  document.addEventListener('visibilitychange', () => { bleibWach(); if (document.visibilityState === 'visible') { zuletzt = performance.now(); if (ruht && phase() !== 'nacht') ruht = false; } takt(); });
+  document.getElementById('app').replaceChildren(buehne, leiste);
+  for (const n of ['pointerdown', 'keydown', 'input']) addEventListener(n, () => { zuletzt = Date.now(); }, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wacheAuf(); else { dunkelSeit = Date.now(); stille(); } });
   beiEreignis(e => { if (e === 'eingerichtet') for (const k of ['fritz', 'hue', 'switchbot']) { daten[k] = { naechste: 0 }; ctx.lade(k); } });
-  ruht = phase() === 'nacht';
-  try { if (sessionStorage.getItem('ft.ruht')) { sessionStorage.removeItem('ft.ruht'); ruht = true; } } catch { /* gesperrt */ } // nach einer neuen Fassung weiterschlafen
-  ctx.gehe('jetzt'); bleibWach();
+  ctx.gehe('jetzt');
   setInterval(takt, 1000);
   if (!document.documentElement.hasAttribute('data-vorschau')) {
     if (!inHuelle && 'serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
     navigator.storage?.persist?.().catch(() => {});
-    pruefeFassung(); setInterval(pruefeFassung, 900000);
+    pruefeFassung(); setInterval(() => pruefeFassung(), 900000);
   }
 }

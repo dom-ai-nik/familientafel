@@ -28,7 +28,7 @@ export const VORGABE = {
   // Fußweg in Minuten bis zur Haltestelle
   weg: { plauen: 5, altplauen: 3 },
   pause: 20,          // Sekunden, bis der nächste Schritt gemeldet werden kann
-  standby: 60,        // Sekunden ohne Berührung, bis nur noch die gedimmte Uhr zu sehen ist
+  wach: { von: '6:30', bis: '8:30' }, // Montag bis Freitag geht der Bildschirm von selbst an und bleibt an, siehe Wecker in der App
   ton: true,
   versteckt: ['to do', 'todo', 'gutschein', 'prüfen', 'rechnung', 'anmelden', 'abmelden', 'bezahlen', 'überweisen', 'kündig', 'frist', 'antrag', 'steuer'],
   quelle: null,       // { url, key } des Google-Skripts
