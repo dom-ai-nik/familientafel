@@ -81,7 +81,7 @@ function kuerze(plan) {
 function brett(ctx, spaet) {
   const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), waesche = waeschekachel(), band = wetterband({ titel: 'Wetter heute' });
   const plan = h('section', { class: 'plan' }), bus = tafel('Nach Löbtau');
-  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, u.el, digital, datum, waesche.el, draussen.el), plan, bus.el, band.el), update() {
+  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, u.el, digital, datum, draussen.el, waesche.el), plan, bus.el, band.el), update() {
     const d = jetzt(), q = ctx.daten.familie, t = q?.wert?.termine;
     u.update(); digital.textContent = uhrzeit(d); datum.textContent = datumLang(d);
     // Spät am Abend zählt der nächste Tag. Nach Mitternacht heißt er schon „heute“.

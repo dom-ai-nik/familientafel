@@ -108,7 +108,7 @@ async function bleibWach() {
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-const FASSUNG = '1.6.1'; // muss zu version.json passen
+const FASSUNG = '1.6.2'; // muss zu version.json passen
 async function pruefeFassung() {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;
