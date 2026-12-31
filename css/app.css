@@ -321,7 +321,7 @@ nav button:last-child{flex:0 0 5rem}nav button:last-child svg{width:2rem;height:
 .stunden li+li{border-left:0}
 .uv{box-shadow:none;background:var(--feld);border-radius:.6rem;padding:.08rem .45rem}.creme{border-radius:1rem;padding:.3rem .7rem}
 /* Uhr */
-.blatt{stroke:none;fill:var(--feld)}.zeitfeld .blatt{fill:var(--grund)}.striche path{stroke:var(--leise)}.striche .fuenf{stroke:var(--tinte)}
+.blatt{stroke:none;fill:none}.zeitfeld .zeigeruhr{--tinte:var(--x-zeittext);--leise:var(--x-zeitleise)}.striche path{stroke:var(--leise)}.striche .fuenf{stroke:var(--tinte)}
 /* Seitenleiste */
 .seite{background:none;padding:0;gap:var(--luft)}.uhrblock{padding:.9rem 1rem .75rem;flex:none}
 .sammel{flex:1;min-height:0;display:flex;flex-direction:column;gap:1rem;padding:.9rem .75rem .75rem;overflow:hidden}
