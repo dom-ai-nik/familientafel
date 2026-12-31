@@ -6,7 +6,7 @@ import { termineAm, istElternsache } from '../daten/familie.js';
 import { spuren, restzeit } from './kinder.js';
 import { kitaPlan, tafel } from './abfahrten.js';
 import { termin, nichtVerbunden, standFamilie } from './kalender.js';
-import { heutigesBriefing, mitbringen } from './briefing.js';
+import { heutigesBriefing, mitbringen, wichtig } from './briefing.js';
 import { wetterband, jetztWetter, morgenWetter } from './wetter.js';
 import { waeschekachel } from './waesche.js';
 import { inHuelle } from '../huelle.js';
@@ -42,12 +42,12 @@ function routine(teil, ctx) {
   const seite = h('aside', { class: 'seite' }, h('div', { class: 'uhrblock' }, u.el, digital), sammel);
   // Morgens das Wetter von heute unter den Spuren, abends ein kurzer Blick auf morgen in der Seitenleiste.
   const band = teil === 'morgen' ? wetterband() : null, morgen = teil === 'abend' ? morgenWetter() : null;
-  const waesche = waeschekachel();
+  const waesche = waeschekachel(), heute = teil === 'morgen' ? wichtig(ctx) : null;
   if (morgen) sammel.append(morgen.el); sammel.append(waesche.el);
-  const el = h('div', { class: `ansicht start ${teil}` }, s.el, band?.el, seite);
+  const el = h('div', { class: `ansicht start ${teil}` }, s.el, heute?.el, band?.el, seite);
   return { el, update() {
     const plan = teil === 'morgen' ? kitaPlan(ctx) : null;
-    s.update(plan);
+    s.update(plan); heute?.update();
     band?.update(ctx.daten.wetter, jetzt(), jetzt().getHours()); morgen?.update(ctx.daten.wetter, plusTage(jetzt(), 1));
     const r = konfig.kinder.map(k => restzeit(k, teil, plan));
     u.update(r.map(x => x.bis)); digital.textContent = uhrzeit(jetzt());
@@ -80,12 +80,13 @@ function kuerze(plan) {
 // --- Tag und später Abend: Uhr, Termine, Bus ---------------------------------------------------
 function brett(ctx, spaet) {
   const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), waesche = waeschekachel(), band = wetterband({ titel: 'Wetter heute' });
-  const plan = h('section', { class: 'plan' }), bus = tafel('Nach Löbtau');
-  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, u.el, digital, datum, draussen.el, waesche.el), plan, bus.el, band.el), update() {
+  const plan = h('section', { class: 'plan' }), bus = tafel('Nach Löbtau'), heute = wichtig(ctx);
+  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, h('div', { class: 'uhrteil' }, u.el, digital), h('div', { class: 'infoteil' }, datum, draussen.el, waesche.el)), heute.el, plan, bus.el, band.el), update() {
     const d = jetzt(), q = ctx.daten.familie, t = q?.wert?.termine;
-    u.update(); digital.textContent = uhrzeit(d); datum.textContent = datumLang(d);
+    u.update(); digital.textContent = uhrzeit(d); wennNeu(datum, tagKey(d), () => { const [tag, rest] = datumLang(d).split(', '); return [h('b', {}, tag), h('span', { class: 'komma' }, ', '), h('span', {}, rest)]; });
     // Spät am Abend zählt der nächste Tag. Nach Mitternacht heißt er schon „heute“.
     const vor = spaet && d.getHours() >= 12;
+    heute.update({ hinweise: !vor });
     draussen.update(ctx.daten.wetter); waesche.update(ctx); band.update(ctx.daten.wetter, vor ? plusTage(d, 1) : d, vor ? 7 : d.getHours(), vor ? 'Wetter morgen' : 'Wetter heute');
     if (wennNeu(plan, [tagKey(d), Math.floor(d / 300000), q?.stand, vor, !!konfig.quelle, plan.clientHeight, plan.clientWidth, document.fonts?.status], () => {
       if (!t) return [h('h2', {}, 'Heute'), konfig.quelle ? h('p', { class: 'frei' }, 'Kalender wird geladen.') : nichtVerbunden(ctx)];
@@ -99,7 +100,7 @@ function brett(ctx, spaet) {
     // Die 63 fährt beide Haltestellen an. Gezeigt wird sie dort, wo ihr einsteigt: S-Bahnhof Plauen.
     const eigene = erreichbar(alle.filter(a => a.linie !== '63' || a.halt === 'plauen'), konfig.weg).sort((x, y) => x.ab - y.ab);
     const a = ctx.daten.altplauen, p = ctx.daten.plauen;
-    bus.update(eigene.slice(0, 4), !a?.stand || !p?.stand ? a : a.stand < p.stand ? a : p, { gross: 1 });
+    bus.update(eigene.slice(0, heute.el.hidden ? 4 : innerWidth > innerHeight * 1.3 ? 2 : 3), !a?.stand || !p?.stand ? a : a.stand < p.stand ? a : p, { gross: 1 });
   } };
 }
 
