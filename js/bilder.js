@@ -89,12 +89,11 @@ export const TROPFEN = '<svg viewBox="0 0 24 30" aria-hidden="true" focusable="f
 export const SONNENCREME = svg(`<path d="M52 18h96l-12 122H64L52 18Z" ${f(3)}/><path d="M52 18h96" ${L}/><path d="M62 140h76v38c0 6-4 8-8 8H70c-4 0-8-2-8-8v-38Z" ${f('w')}/>
   <circle cx="100" cy="78" r="17" ${f(1)}/><path d="M100 44v6M100 106v6M66 78h6M128 78h6M76 54l4 4M120 98l4 4M124 54l-4 4M80 98l-4 4" ${L}/><path d="M82 152v22M100 152v22M118 152v22" ${L}/>`);
 
-// Wäsche: ein Hemd unterm Dach, an der Leine oder an der Leine und noch tropfend.
+// Wäsche: ein Hemd unterm Dach oder an der Leine.
 const HEMD = (y, g) => `<g transform="translate(100 ${y}) scale(${g})"><path d="M-20-50-60-28-47 6l16-8v52h62V-2l16 8 13-34-40-22c-9 15-31 15-40 0Z" ${f(1)}/></g>`;
 const STRICH = d => `<path d="${d}" fill="none" stroke="var(--pi)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
 export const WAESCHE = {
   ja: svg(STRICH('M10 38h180') + HEMD(112, 1.35)),
-  langsam: svg(STRICH('M10 26h180') + HEMD(88, 1.15) + `<path d="M68 172v14M100 178v14M132 172v14" fill="none" stroke="var(--p2)" stroke-width="12" stroke-linecap="round"/>`),
   nein: svg(STRICH('M12 80 100 14l88 66') + HEMD(138, 1.02)),
 };
 WAESCHE.fehlt = WAESCHE.nein;

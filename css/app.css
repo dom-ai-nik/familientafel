@@ -152,11 +152,11 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .waesche{display:flex;align-items:center;gap:1rem;text-align:left;border-radius:1rem;padding:0 .5rem;line-height:1.2}
 .waesche b{display:block;font:700 1.35rem/1.15 Figtree,sans-serif;margin-bottom:.15rem}.waesche span{display:block;font-size:1.15rem}.waesche small{display:block;font-size:1.02rem;opacity:.85;margin-top:.15rem}
 .waesche .leinenbild{width:4.4rem;height:4.4rem;flex:none}
-.waesche[data-art=ja]{background:var(--kal2);color:var(--pi)}.waesche[data-art=langsam]{background:var(--p3);color:var(--pi)}.waesche[data-art=ja],.waesche[data-art=langsam]{padding-top:.6rem;padding-bottom:.6rem}
+.waesche[data-art=ja]{background:var(--kal2);color:var(--pi)}.waesche[data-art=ja]{padding-top:.6rem;padding-bottom:.6rem}
 /* Wetter und Wäsche untereinander: Symbole und Texte beginnen auf derselben Linie. Farbig unterlegt ist nur Wäsche, die raus kann. */
 .zeitfeld .waesche{width:100%;margin-top:auto;padding:0}.zeitfeld .wetter:not([hidden])+.waesche{margin-top:.9rem}
 .zeitfeld .wbild,.zeitfeld .waesche .leinenbild{width:4.4rem;height:4.4rem}.zeitfeld .wetter b,.zeitfeld .waesche b{font-size:1.45rem}.zeitfeld .wetter{line-height:1.2}
-.zeitfeld .waesche[data-art=ja],.zeitfeld .waesche[data-art=langsam]{width:calc(100% + 1.4rem);margin-left:-.7rem;margin-right:-.7rem;padding:.6rem .7rem}
+.zeitfeld .waesche[data-art=ja]{width:calc(100% + 1.4rem);margin-left:-.7rem;margin-right:-.7rem;padding:.6rem .7rem}
 .zeitfeld .waesche[data-art=nein] .leinenbild,.zeitfeld .waesche[data-art=fehlt] .leinenbild{--pi:#fff;--pw:#1b2a41}
 [data-licht=abend] .waesche[data-art=nein] .leinenbild,[data-licht=abend] .waesche[data-art=fehlt] .leinenbild{--pi:#f3dfc1!important;--pw:#6b5a49!important}
 
@@ -421,7 +421,7 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 .zeitfeld .digital{font-size:3.2rem;line-height:1}.zeitfeld .datum{font-size:1.5rem;font-weight:500;line-height:1.2;margin:0;white-space:nowrap}.zeitfeld .datum b{display:block;font-size:2.6rem;line-height:1.05;letter-spacing:-.012em}.zeitfeld .datum .komma{display:none}
 .infoteil{display:flex;flex-direction:column;gap:1.25rem;justify-self:stretch;padding:0 1.25rem;text-align:left}
 .zeitfeld .wetter,.zeitfeld .waesche,.zeitfeld .wetter:not([hidden])+.waesche{margin:0;width:auto;padding:0;align-items:center}
-.zeitfeld .waesche[data-art=ja],.zeitfeld .waesche[data-art=langsam]{width:auto;margin:0 -.7rem!important;padding:.7rem!important}
+.zeitfeld .waesche[data-art=ja]{width:auto;margin:0 -.7rem!important;padding:.7rem!important}
 /* Kinder: große Bilder */
 .kinder .spuren{grid-auto-flow:row;grid-auto-columns:auto;grid-auto-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 .kinder .mitte{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:2.25rem;row-gap:.3rem;text-align:left;justify-items:start}

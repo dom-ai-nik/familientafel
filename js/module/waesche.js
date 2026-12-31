@@ -1,4 +1,4 @@
-// Kachel für den Startbildschirm: Kann die Wäsche jetzt auf den Balkon?
+// Kachel für den Startbildschirm: Lohnt sich die Wäsche jetzt auf dem Balkon?
 import { h, wennNeu, jetzt } from '../kern.js';
 import { WAESCHE } from '../bilder.js';
 import { waesche } from '../daten/waesche.js';
