@@ -4,7 +4,7 @@ const DATEIEN = ['./', 'index.html', 'manifest.webmanifest', 'version.json', 'cs
   'fonts/figtree-wght.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maske-512.png',
   'js/start.js', 'js/app.js', 'js/kern.js', 'js/konfig.js', 'js/bilder.js', 'js/daten/abfahrten.js', 'js/daten/familie.js', 'js/daten/wetter.js', 'js/daten/waesche.js', 'js/daten/haus.js', 'js/huelle.js',
-  'js/module/jetzt.js', 'js/module/kinder.js', 'js/module/kalender.js', 'js/module/abfahrten.js', 'js/module/briefing.js', 'js/module/eltern.js', 'js/module/wetter.js', 'js/module/waesche.js', 'js/module/haus.js'];
+  'js/module/jetzt.js', 'js/module/kinder.js', 'js/module/kalender.js', 'js/module/abfahrten.js', 'js/module/briefing.js', 'js/module/eltern.js', 'js/module/wetter.js', 'js/module/waesche.js', 'js/module/haus.js', 'js/module/vorhersage.js'];
 
 // Auch der Arbeitsspeicher des Browsers soll nach jedem Neuladen nachfragen statt eine alte Datei zu nehmen.
 const pruefpflichtig = r => { const kopf = new Headers(r.headers); kopf.set('cache-control', 'no-store'); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: kopf }); };

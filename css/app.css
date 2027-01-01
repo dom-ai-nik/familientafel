@@ -477,3 +477,16 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 .waesche[data-art=haengt] .leinenbild{--pi:currentColor!important}
 .aushaengen{grid-row:2;margin-bottom:var(--luft)}.aushaengen button{width:100%;min-height:4rem;display:flex;align-items:center;justify-content:center;gap:.8rem;border:0;border-radius:var(--rk);padding:.5rem 1.2rem;font:700 1.35rem/1.15 Figtree,sans-serif;color:inherit;background:var(--karte)}
 .aushaengen button:disabled{opacity:.5}.aushaengen .leinenbild{width:2.6rem;height:2.6rem}.aushaengen .fehler{margin:.4rem .6rem 0;font-size:1.15rem;line-height:1.25}
+/* Wetter für fünf Tage */
+.tippbar{cursor:pointer}.tippbar:active{opacity:.75}
+.vorhersage{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--luft);--pi:var(--x-wpi);--pw:var(--x-wpw)}
+.vorhersage header{display:flex;align-items:center;gap:1.1rem}.vorhersage h1{font-size:2rem}.vorhersage header .alter{margin-left:auto;padding-right:.5rem}
+.wettertage{display:grid;grid-auto-rows:minmax(0,1fr);gap:var(--luft);min-height:0}
+.wettertag{background:var(--karte);border-radius:var(--rk);padding:.6rem .6rem .7rem;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.3rem;min-height:0}
+.tagkopf{display:flex;align-items:center;gap:.9rem;background:var(--feld);border-radius:1rem;padding:.35rem 1rem .35rem .7rem}.tagkopf>div{flex:1;min-width:0}
+.tagkopf .wbild{width:3.6rem;height:3.6rem;flex:none}.tagkopf h2{font-size:1.6rem;line-height:1.15;display:flex;gap:.8rem;white-space:nowrap}.tagkopf p{margin:0;font-size:1.1rem;line-height:1.25;color:var(--leise)}
+.tagkopf .schutzzeit{text-align:right;color:inherit}.schutzzeit>*{display:block}
+.vorhersage .stunden{grid-auto-flow:row;grid-template-columns:repeat(8,minmax(0,1fr));align-content:center;margin:0}.vorhersage .stunden li{column-gap:.1rem}.vorhersage .stunden .wbild{width:2.2rem;height:2.2rem}.vorhersage .stunden b{font-size:1.35rem}.vorhersage .vorbei{opacity:.38}
+@media(min-aspect-ratio:1301/1000){.wettertage{grid-template-columns:repeat(5,minmax(0,1fr))}.wettertag{align-content:start;grid-template-rows:auto minmax(0,1fr);padding:.6rem}.vorhersage .stunden{padding:0 .5rem}
+.tagkopf{flex-direction:column;align-items:stretch;gap:.1rem;padding:.6rem .7rem}.tagkopf .wbild{width:3rem;height:3rem}.tagkopf>div{flex:none}.tagkopf h2{flex-direction:column;gap:0;font-size:1.45rem}.tagkopf p>span{display:block;font-size:1rem}.tagkopf .trenner{display:none}.tagkopf .schutzzeit{text-align:left}.schutzzeit b{font-size:1rem}
+.vorhersage .stunden{grid-template-columns:1fr;align-content:space-evenly;margin:0}.vorhersage .stunden li{grid-template-columns:3.9rem 2.2rem 2.7rem 1fr;column-gap:.15rem;justify-content:stretch;justify-items:start}.vorhersage .stunden .um{grid-column:auto;font-size:1rem}.vorhersage .stunden .wbild{width:2rem;height:2rem}.vorhersage .stunden b{font-size:1.3rem}.vorhersage .stunden .werte{grid-column:auto;margin:0}.vorhersage .regen{font-size:1rem}.vorhersage .stunden .tropfen{display:none}}

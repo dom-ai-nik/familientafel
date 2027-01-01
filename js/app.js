@@ -16,9 +16,10 @@ import busM from './module/abfahrten.js';
 import hausM from './module/haus.js';
 import briefingM from './module/briefing.js';
 import elternM from './module/eltern.js';
+import vorhersageM from './module/vorhersage.js';
 
 /** Neue Funktion? Modul schreiben, oben importieren, hier eintragen. */
-const MODULE = [jetztM, kinderM, kalenderM, busM, hausM, briefingM, elternM];
+const MODULE = [jetztM, kinderM, kalenderM, busM, hausM, briefingM, elternM, vorhersageM];
 
 const ab = () => (uhrVerstellt() ? jetzt() : null);
 /** Datenquellen: alle = Sekunden zwischen zwei Abfragen. */
@@ -53,7 +54,7 @@ const ctx = {
     if (m === modul && !neuLaden) { takt(); return; }
     stille(); modul = m; sicht = m.mount(ctx);
     buehne.replaceChildren(sicht.el); buehne.dataset.modul = m.id; buehne.scrollTop = 0;
-    leiste.querySelectorAll('button').forEach(b => b.dataset.id === m.id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    leiste.querySelectorAll('button').forEach(b => b.dataset.id === (m.unter || m.id) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     takt();
   },
   neu() { sicht?.update(); ruf.update(ctx); },
@@ -108,7 +109,7 @@ function wacheAuf() {
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-const FASSUNG = '1.9.1'; // muss zu version.json passen
+const FASSUNG = '1.10.0'; // muss zu version.json passen
 async function pruefeFassung(sofort = false) {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;
@@ -128,7 +129,7 @@ export function starte() {
   const code = location.hash.length > 5 && liesCode(location.hash);
   if (code) { verbinde(code); daten.familie = { naechste: 0 }; try { history.replaceState(null, '', location.pathname); } catch { /* Vorschau */ } }
   setzeTon(konfig.ton);
-  for (const m of MODULE) leiste.append(h('button', { type: 'button', 'data-id': m.id, bild: ZEICHEN[m.zeichen], onclick: () => ctx.gehe(m.id) }, h('span', {}, m.name)));
+  for (const m of MODULE) if (!m.unter) leiste.append(h('button', { type: 'button', 'data-id': m.id, bild: ZEICHEN[m.zeichen], onclick: () => ctx.gehe(m.id) }, h('span', {}, m.name)));
   document.getElementById('app').replaceChildren(buehne, leiste, ruf.el);
   for (const n of ['pointerdown', 'keydown', 'input']) addEventListener(n, () => { zuletzt = Date.now(); }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wacheAuf(); else { dunkelSeit = Date.now(); stille(); } });

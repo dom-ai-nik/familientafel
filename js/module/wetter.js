@@ -3,8 +3,8 @@ import { h, wennNeu, jetzt, tagKey, uhrzeit, uhrVerstellt } from '../kern.js';
 import { WETTER, TROPFEN, SONNENCREME } from '../bilder.js';
 import { verlauf, sonnenschutz, tagesblick, deute, uvWert, zeigtUV, brauchtSchutz } from '../daten/wetter.js';
 
-const grad = n => `${Math.round(n)}°`.replace('-0°', '0°').replace('-', '−');
-const tropfen = p => h('span', { class: 'regen', 'aria-label': `Regenwahrscheinlichkeit ${p} Prozent` },
+export const grad = n => `${Math.round(n)}°`.replace('-0°', '0°').replace('-', '−');
+export const tropfen = p => h('span', { class: 'regen', 'aria-label': `Regenwahrscheinlichkeit ${p} Prozent` },
   h('span', { class: 'tropfen', bild: TROPFEN, stil: { '--leer': `${100 - p}%` } }, h('span', { class: 'voll', bild: TROPFEN })), `${p} %`);
 const uv = x => h('span', { class: `uv${brauchtSchutz(x) ? ' schutz' : ''}` }, `UV ${uvWert(x)}`);
 
@@ -12,12 +12,19 @@ const uv = x => h('span', { class: `uv${brauchtSchutz(x) ? ' schutz' : ''}` }, `
 export const schutzhinweis = s => h('div', { class: 'creme', role: 'note', 'aria-label': `Sonnencreme auftragen. Schutz nötig von ${s.von} bis ${s.bis} Uhr, UV-Index bis ${s.uv}.${s.schatten ? ' Mittags in den Schatten.' : ''}` },
   h('span', { class: 'tube', bild: SONNENCREME }), h('p', {}, h('b', {}, 'Sonnencreme'), h('span', {}, `${s.von} bis ${s.bis} Uhr`), s.schatten && h('span', {}, 'mittags Schatten')));
 
+/** Ein Tipp auf die Karte öffnet die Vorhersage für fünf Tage. */
+function oeffnet(el, auf) {
+  if (!auf) return;
+  el.classList.add('tippbar'); el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Wetter für fünf Tage öffnen');
+  el.addEventListener('click', auf); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); auf(); } });
+}
+
 /** Das Wetterband: Temperatur, Regen und UV über den Tag. */
-export function wetterband({ titel = '' } = {}) {
+export function wetterband({ titel = '', auf } = {}) {
   const kopf = h('h2', {}, titel), schutz = h('div', { class: 'schutzplatz' }), felder = h('ol', { class: 'stunden' }), notiz = h('p', { class: 'alter' });
   const zeile = h('div', { class: 'bandzeile' }, schutz, felder);
   const el = h('section', { class: 'wetterband', 'aria-label': 'Wetter im Tagesverlauf' }, kopf, zeile, notiz);
-  kopf.hidden = !titel;
+  kopf.hidden = !titel; oeffnet(el, auf);
   /** So viele Felder, wie nebeneinander lesbar bleiben. */
   const platz = s => {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), breite = zeile.clientWidth / rem - (s && innerWidth > 560 ? 13.9 : 0);
@@ -50,8 +57,8 @@ export function jetztWetter() {
 }
 
 /** Kurzer Blick auf morgen, für den Abend. */
-export function morgenWetter() {
-  const el = h('section', { class: 'mit morgenwetter' });
+export function morgenWetter({ auf } = {}) {
+  const el = h('section', { class: 'mit morgenwetter' }); oeffnet(el, auf);
   return { el, update(q, tag) {
     const t = tagesblick(q?.wert, tag), s = sonnenschutz(q?.wert, tag);
     el.hidden = !t;

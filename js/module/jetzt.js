@@ -41,7 +41,7 @@ function routine(teil, ctx) {
   const sammel = h('div', { class: 'sammel' }, bus.el, tasche); // alles neben der Uhr in einer Karte
   const seite = h('aside', { class: 'seite' }, h('div', { class: 'uhrblock' }, u.el, digital), sammel);
   // Morgens das Wetter von heute unter den Spuren, abends ein kurzer Blick auf morgen in der Seitenleiste.
-  const band = teil === 'morgen' ? wetterband() : null, morgen = teil === 'abend' ? morgenWetter() : null;
+  const band = teil === 'morgen' ? wetterband({ auf: () => ctx.gehe('vorhersage') }) : null, morgen = teil === 'abend' ? morgenWetter({ auf: () => ctx.gehe('vorhersage') }) : null;
   const waesche = waeschekachel(), heute = teil === 'morgen' ? wichtig(ctx) : null;
   if (morgen) sammel.append(morgen.el); sammel.append(waesche.el);
   const el = h('div', { class: `ansicht start ${teil}` }, s.el, heute?.el, band?.el, seite);
@@ -79,7 +79,7 @@ function kuerze(plan) {
 
 // --- Tag und später Abend: Uhr, Termine, Bus ---------------------------------------------------
 function brett(ctx, spaet) {
-  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), waesche = waeschekachel(), band = wetterband({ titel: 'Wetter heute' });
+  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), waesche = waeschekachel(), band = wetterband({ titel: 'Wetter heute', auf: () => ctx.gehe('vorhersage') });
   const plan = h('section', { class: 'plan' }), bus = tafel('Nach Löbtau'), heute = wichtig(ctx);
   return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, h('div', { class: 'uhrteil' }, u.el, digital), h('div', { class: 'infoteil' }, datum, draussen.el, waesche.el)), heute.el, plan, bus.el, band.el), update() {
     const d = jetzt(), q = ctx.daten.familie, t = q?.wert?.termine;

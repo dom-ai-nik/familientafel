@@ -55,6 +55,22 @@ export function tagesblick(w, tag) {
   return { min: Math.min(...g), max: Math.max(...g), regen: Math.max(...l.map(x => x.regen)), code: Math.max(...l.map(x => x.code)), hell: true };
 }
 
+/** Der ganze Tag von 0 bis 24 Uhr in Feldern zu je drei Stunden. Es zählen höchster Regen- und Wetterwert. */
+export function rundUmDieUhr(w, tag, schritt = 3) {
+  const felder = [];
+  for (let u = 0; u < 24; u += schritt) {
+    const teil = vonTag(w, tag).filter(x => stunde(x) >= u && stunde(x) < u + schritt); if (!teil.length) continue;
+    felder.push({ ...teil[0], stunde: u, ende: u + schritt, regen: Math.max(...teil.map(x => x.regen)), code: Math.max(...teil.map(x => x.code)) });
+  }
+  return felder;
+}
+
+/** Kältester und wärmster Wert des ganzen Tages, auch nachts. */
+export function spanne(w, tag) {
+  const g = vonTag(w, tag).map(x => x.grad);
+  return g.length ? { min: Math.min(...g), max: Math.max(...g) } : null;
+}
+
 /** Bild und Wort zum Wettercode der WMO. */
 export function deute({ code, hell }) {
   if (code === 0) return hell ? ['sonne', 'sonnig'] : ['mond', 'klar'];
