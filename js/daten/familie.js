@@ -52,7 +52,7 @@ export const montag = d => { const x = plusTage(d, -((d.getDay() + 6) % 7)); x.s
 export function mitGewesen(neu, alt, altStand) {
   if (!neu?.termine) return neu;
   const d = jetzt(), heute = new Date(d); heute.setHours(0, 0, 0, 0); const ab = montag(d), da = new Set();
-  neu.gewesen = [...(alt?.gewesen || []), ...(alt?.termine || [])].filter(t => { const k = [t.k, t.titel, t.von].join(), b = new Date(t.bis); return b <= heute && b > ab && !da.has(k) && da.add(k); });
+  neu.gewesen = [...(alt?.gewesen || []), ...(alt?.termine || []), ...(alt?.moeglich || [])].filter(t => { const k = [t.k, t.titel, t.von].join(), b = new Date(t.bis); return b <= heute && b > ab && !da.has(k) && da.add(k); });
   neu.seit = alt?.seit || tagKey(alt && altStand ? new Date(altStand) : d);
   return neu;
 }

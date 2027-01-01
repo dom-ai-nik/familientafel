@@ -577,3 +577,6 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 .kalender .tage.einzeln{grid-template-columns:minmax(0,1fr);overflow:auto}.tage.einzeln .tag{overflow:auto}
 @media(max-width:560px){.kalender .tage{grid-template-columns:minmax(0,1fr)}.kalender .leiste h1{white-space:normal}}
 :root:not([data-licht=abend]) .kalender .tag.heute{background:#d3dff0;color:var(--tinte)}:root:not([data-licht=abend]) .kalender .tag.heute h2 small{color:var(--leise)}.tage:not(.einzeln) .tag{cursor:pointer}
+/* Familienmöglichkeiten: nur Ideen, daher schlicht ohne Farbstrich und Hintergrund, dünner und nicht ganz so hell. */
+.kalender .tag .termin.moeglich{background:none;color:#46566f}.kalender .termin.moeglich::before{content:none}[data-licht=abend] .kalender .tag .termin.moeglich{color:#cdc3b3}
+.kalender .termin.moeglich b,.kalender .termin.moeglich .zeit{font-weight:400}.kalender .termin.moeglich small{color:inherit;font-weight:400}.kalender .termin small{overflow-wrap:anywhere;hyphens:auto}.kalender .termin.moeglich small:empty{display:none}
