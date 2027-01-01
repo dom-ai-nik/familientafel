@@ -48,9 +48,9 @@ export function sonnenschutz(w, tag, ab = 0) {
   return l.length ? { von: stunde(l[0]), bis: stunde(l.at(-1)) + 1, uv: Math.max(...l.map(uvWert)), schatten: l.some(x => uvWert(x) >= UV_SCHATTEN) } : null;
 }
 
-/** Ein ganzer Tag in einem Satz: von 7 bis 19 Uhr. */
+/** Ein ganzer Tag in einem Satz, von 0 bis 24 Uhr. Alle Ansichten nehmen diese Werte, damit sie sich nicht widersprechen. */
 export function tagesblick(w, tag) {
-  const l = vonTag(w, tag).filter(x => stunde(x) >= 7 && stunde(x) <= 19);
+  const l = vonTag(w, tag);
   if (!l.length) return null;
   const g = l.map(x => Math.round(x.grad));
   return { min: Math.min(...g), max: Math.max(...g), regen: Math.max(...l.map(x => x.regen)), code: Math.max(...l.map(x => x.code)), hell: true };
@@ -64,12 +64,6 @@ export function rundUmDieUhr(w, tag, schritt = 3) {
     felder.push({ ...teil[0], stunde: u, ende: u + schritt, regen: Math.max(...teil.map(x => x.regen)), code: Math.max(...teil.map(x => x.code)) });
   }
   return felder;
-}
-
-/** Kältester und wärmster Wert des ganzen Tages, auch nachts. */
-export function spanne(w, tag) {
-  const g = vonTag(w, tag).map(x => x.grad);
-  return g.length ? { min: Math.min(...g), max: Math.max(...g) } : null;
 }
 
 /** Bild und Wort zum Wettercode der WMO. */

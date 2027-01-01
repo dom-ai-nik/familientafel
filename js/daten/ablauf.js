@@ -28,7 +28,7 @@ export function wechsle() {
   if (!a.teil) return;
   const w = z[a.teil]; let spaeter = w?.spaeter || 0;
   // Fängt der Abend später an, rückt die Bettzeit mit. Ein kurzer Blick auf die Standardansicht ändert nichts.
-  if (a.teil === 'abend' && !a.routine && !begonnen('abend', d) && m - (w && !w.routine ? w.um : ab) >= 10) spaeter = Math.max(0, Math.round((m - ab) / 5) * 5);
+  if (a.teil === 'abend' && !a.routine && (!w || !begonnen('abend', d)) && m - (w && !w.routine ? w.um : ab) >= 10) spaeter = Math.max(0, Math.round((m - ab) / 5) * 5);
   z[a.teil] = { routine: !a.routine, um: m, spaeter };
   if (uhrVerstellt()) probe = z; else speicher.schreib('ablauf', z);
 }

@@ -1,7 +1,7 @@
 // Wetter für fünf Tage. Öffnet sich über die Wetterkarte auf „Jetzt“ und steht nicht in der Leiste.
 import { h, wennNeu, jetzt, tagKey, plusTage, uhrzeit, WOCHENTAG, MONAT } from '../kern.js';
 import { WETTER } from '../bilder.js';
-import { rundUmDieUhr, sonnenschutz, tagesblick, spanne, deute } from '../daten/wetter.js';
+import { rundUmDieUhr, sonnenschutz, tagesblick, deute } from '../daten/wetter.js';
 import { grad, tropfen } from './wetter.js';
 
 const TAGE = 5;
@@ -14,11 +14,11 @@ export default {
     const el = h('div', { class: 'ansicht vorhersage' },
       h('header', {}, h('button', { class: 'knopf leise zurueck', type: 'button', onclick: () => ctx.gehe('jetzt') }, 'Zurück'), h('h1', {}, 'Wetter'), alt), tage);
     const karte = (w, d, n, std) => {
-      const t = tagesblick(w, d), g = spanne(w, d), s = sonnenschutz(w, d, std); if (!t || !g) return null;
+      const t = tagesblick(w, d), s = sonnenschutz(w, d, std); if (!t) return null;
       const [bild, wort] = deute(t);
       return h('section', { class: 'wettertag' },
         h('div', { class: 'tagkopf' }, h('span', { class: 'wbild', bild: WETTER[bild] }),
-          h('div', {}, h('h2', {}, n === 0 ? 'Heute' : n === 1 ? 'Morgen' : WOCHENTAG[d.getDay()], ' ', h('span', { class: 'spanne' }, `${grad(g.min)} bis ${grad(g.max)}`)),
+          h('div', {}, h('h2', {}, n === 0 ? 'Heute' : n === 1 ? 'Morgen' : WOCHENTAG[d.getDay()], ' ', h('span', { class: 'spanne' }, `${grad(t.min)} bis ${grad(t.max)}`)),
             h('p', {}, h('span', {}, `${n < 2 ? WOCHENTAG[d.getDay()] + ', ' : ''}${d.getDate()}. ${MONAT[d.getMonth()]}`), h('span', { class: 'trenner' }, ', '), h('span', {}, wort))),
           s && h('p', { class: 'schutzzeit' }, h('b', {}, 'Sonnencreme'), h('span', {}, `${s.von} bis ${s.bis} Uhr`))),
         h('ol', { class: 'stunden' }, rundUmDieUhr(w, d).map(x => { const [b, wo] = deute(x);
