@@ -1,10 +1,9 @@
 // Kalender: fünf Tage nebeneinander, nur zum Lesen.
 import { h, wennNeu, jetzt, tagKey, plusTage, uhrzeit, WOCHENTAG, MONAT } from '../kern.js';
 import { konfig } from '../konfig.js';
-import { termineAm, istElternsache } from '../daten/familie.js';
+import { termineAm, istElternsache, sauber } from '../daten/familie.js';
 import { ZEICHEN } from '../bilder.js';
 
-const sauber = t => t.titel.replace(/(^|\s)#e(?=\s|$)/i, '').trim();
 export function termin(t, tag, ctx) {
   const nr = Math.max(0, (ctx.daten.familie?.wert?.kalender || []).indexOf(t.k));
   const von = new Date(t.von), begann = tagKey(von) < tagKey(tag);

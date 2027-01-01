@@ -2,8 +2,8 @@
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(../fonts/figtree-wght.woff2) format("woff2")}
 
 /* Farben: Tag, Abend, Nacht. Jedes Kind behält seine Farbe. */
-:root{color-scheme:light;--seite:#e9edf3;--karte:#ffffff;--feld:#f1f4f8;--scheibe:#ffffff;--grund:#ffffff;--leiste:#1b2a41;--x-lan:#ffffff;--x-zeitfeld:#1b2a41;--x-taste:#ffffff;--x-feldrand:#8391a6;--an:#ffe7a0;--x-anfeld:#fff5d6;--hinweis:#f0c36f;--sonne:#ffb02e;--linie:#d5dbe4;--flaeche:#f1f4f8;--tinte:#1b2a41;--leise:#51607a;--leistetext:#c6cfdd;--x-lantext:#1b2a41;--warn:#a3261a;--x-zeittext:#ffffff;--x-zeitleise:#c6cfdd;--x-auffarbe:#1b2a41;--k1:#ffc93d;--k2:#c9b6f7;--x-kreis1:#ffffff;--x-kreis2:#ffffff;--x-dran:#ffffff;--x-offen1:#e2a81b;--x-offen2:#a58be4;--x-weg1:#1b2a41;--x-weg2:#1b2a41;--x-keil1:#ffc93d;--x-keil2:#c9b6f7;--kal0:#ffc93d;--kal1:#b39bf0;--kal2:#7fcf9b;--kal3:#f79a86;--kal4:#86bdf0;--x-aktiv:#f2664f;--pi:#1b2a41;--pw:#ffffff;--p1:#f2664f;--p2:#4a90d9;--p3:#ffd75e;--p4:#6fbf73;--x-wpi:#1b2a41;--x-wpw:#ffffff;--x-zpi:#ffffff;--x-zpw:#8fa2bd;--x-lpi:#ffffff;--x-lpw:#1b2a41;--x-cpi:#1b2a41;--x-cpw:#ffffff;--x-cp1:#f2664f;--x-cp3:#ffe48a;--x-nacht:#000000;--x-uhr1:#a07c4a;--x-uhr2:#6b4f2a}
-:root[data-licht=abend]{color-scheme:dark;--seite:#0f1114;--karte:#22252a;--feld:#181a1e;--scheibe:#181a1e;--grund:#181a1e;--leiste:#2a2e34;--x-lan:#464c55;--x-zeitfeld:#2a2e34;--x-taste:#373c44;--x-feldrand:#69717d;--an:#4d3a17;--x-anfeld:#352809;--hinweis:#b98a45;--sonne:#d18f2a;--linie:#373c44;--flaeche:#181a1e;--tinte:#f3dfc1;--leise:#b0aba4;--leistetext:#b0aba4;--x-lantext:#f3dfc1;--warn:#f0a08c;--x-zeittext:#f3dfc1;--x-zeitleise:#b0aba4;--x-auffarbe:#1b2a41;--k1:#4f3a10;--k2:#3a2c55;--x-kreis1:#6d5c48;--x-kreis2:#6a5a87;--x-dran:#80705a;--x-offen1:#705517;--x-offen2:#5a4585;--x-weg1:#d9b25c;--x-weg2:#b7a3e6;--x-keil1:#8a6516;--x-keil2:#64508e;--kal0:#c7962a;--kal1:#8e78bf;--kal2:#5b9670;--kal3:#b56b5a;--kal4:#5d87af;--x-aktiv:#f0a08c;--pi:#0c0d10;--pw:#d9c6aa;--p1:#b0503f;--p2:#4a6f9c;--p3:#d6a94a;--p4:#557f56;--x-wpi:#f3dfc1;--x-wpw:#555c67;--x-zpi:#ffffff;--x-zpw:#8fa2bd;--x-lpi:#f3dfc1;--x-lpw:#555c67;--x-cpi:#1b2a41;--x-cpw:#ffffff;--x-cp1:#f2664f;--x-cp3:#ffe48a;--x-nacht:#000000;--x-uhr1:#a07c4a;--x-uhr2:#6b4f2a}
+:root{color-scheme:light;--seite:#e9edf3;--karte:#ffffff;--feld:#f1f4f8;--scheibe:#ffffff;--grund:#ffffff;--leiste:#1b2a41;--x-lan:#ffffff;--x-zeitfeld:#1b2a41;--x-taste:#ffffff;--x-feldrand:#8391a6;--an:#ffe7a0;--x-anfeld:#fff5d6;--hinweis:#f0c36f;--sonne:#ffb02e;--linie:#d5dbe4;--flaeche:#f1f4f8;--tinte:#1b2a41;--leise:#51607a;--leistetext:#c6cfdd;--x-lantext:#1b2a41;--warn:#a3261a;--x-zeittext:#ffffff;--x-zeitleise:#c6cfdd;--x-auffarbe:#1b2a41;--k1:#ffc93d;--k2:#c9b6f7;--x-kreis1:#ffffff;--x-kreis2:#ffffff;--x-dran:#ffffff;--x-offen1:#e2a81b;--x-offen2:#a58be4;--x-weg1:#1b2a41;--x-weg2:#1b2a41;--x-keil1:#ffc93d;--x-keil2:#c9b6f7;--kal0:#ffc93d;--kal1:#b39bf0;--kal2:#7fcf9b;--kal3:#f79a86;--kal4:#86bdf0;--x-aktiv:#f2664f;--pi:#1b2a41;--pw:#ffffff;--p1:#f2664f;--p2:#4a90d9;--p3:#ffd75e;--p4:#57ad6c;--p5:#cfdff0;--x-wpi:#1b2a41;--x-wpw:#ffffff;--x-zpi:#ffffff;--x-zpw:#8fa2bd;--x-lpi:#ffffff;--x-lpw:#1b2a41;--x-cpi:#1b2a41;--x-cpw:#ffffff;--x-cp1:#f2664f;--x-cp3:#ffe48a;--x-nacht:#000000;--x-uhr1:#a07c4a;--x-uhr2:#6b4f2a}
+:root[data-licht=abend]{color-scheme:dark;--seite:#0f1114;--karte:#22252a;--feld:#181a1e;--scheibe:#181a1e;--grund:#181a1e;--leiste:#2a2e34;--x-lan:#464c55;--x-zeitfeld:#2a2e34;--x-taste:#373c44;--x-feldrand:#69717d;--an:#4d3a17;--x-anfeld:#352809;--hinweis:#b98a45;--sonne:#d18f2a;--linie:#373c44;--flaeche:#181a1e;--tinte:#f3dfc1;--leise:#b0aba4;--leistetext:#b0aba4;--x-lantext:#f3dfc1;--warn:#f0a08c;--x-zeittext:#f3dfc1;--x-zeitleise:#b0aba4;--x-auffarbe:#1b2a41;--k1:#4f3a10;--k2:#3a2c55;--x-kreis1:#6d5c48;--x-kreis2:#6a5a87;--x-dran:#80705a;--x-offen1:#705517;--x-offen2:#5a4585;--x-weg1:#d9b25c;--x-weg2:#b7a3e6;--x-keil1:#8a6516;--x-keil2:#64508e;--kal0:#c7962a;--kal1:#8e78bf;--kal2:#5b9670;--kal3:#b56b5a;--kal4:#5d87af;--x-aktiv:#f0a08c;--pi:#0c0d10;--pw:#d9c6aa;--p1:#b0503f;--p2:#4a6f9c;--p3:#d6a94a;--p4:#557f56;--p5:#9aa9bb;--x-wpi:#f3dfc1;--x-wpw:#555c67;--x-zpi:#ffffff;--x-zpw:#8fa2bd;--x-lpi:#f3dfc1;--x-lpw:#555c67;--x-cpi:#1b2a41;--x-cpw:#ffffff;--x-cp1:#f2664f;--x-cp3:#ffe48a;--x-nacht:#000000;--x-uhr1:#a07c4a;--x-uhr2:#6b4f2a}
 
 
 *{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
@@ -497,3 +497,41 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 .bus .zwei{grid-template-rows:minmax(0,1fr)}.bus .zwei .tafel{overflow:hidden}.bus .fahrten{overscroll-behavior:contain;scrollbar-width:none}.bus .fahrten::-webkit-scrollbar{display:none}.bus .fahrt{flex:none}.bus .fahrten.folgt{-webkit-mask-image:linear-gradient(#000 calc(100% - 3.5rem),transparent);mask-image:linear-gradient(#000 calc(100% - 3.5rem),transparent)}
 @media(max-aspect-ratio:13/10){.bus .zwei{grid-template-rows:minmax(0,max-content) max-content}}
 .wechsel{min-height:3rem;padding:.6rem 1.25rem;border-radius:1.5rem;font:700 1.1rem Figtree,sans-serif;background:var(--feld);color:inherit;white-space:nowrap;align-self:flex-start;justify-self:start}.sammel{position:relative}.sammel>.wechsel{position:absolute;top:.55rem;right:.6rem;min-height:2.6rem;padding:.3rem 1rem;font-size:1rem}.sammel:has(>.wechsel:not([hidden])){padding-top:1.15rem}.sammel:has(>.wechsel:not([hidden])) h2{margin-bottom:.55rem}.zeitfeld .wechsel{background:rgba(255,255,255,.14)}
+
+/* ===== Kinder: Mein Tag ===== */
+.ansicht.kinder{display:block}
+.meintag{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--luft);height:100%}
+.tagkarten{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--luft);min-height:0}
+.tagkarte{background:var(--k1);border-radius:var(--rk);padding:1.1rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:.9rem;overflow:hidden}
+.tagkarte[data-kind="2"]{background:var(--k2)}
+.tagkarte header{display:flex;align-items:center;gap:.9rem}
+.kfigur{width:4rem;height:4rem;flex:none}.tagkarte h2{font-size:2.5rem;flex:none}
+.satz{flex:1;font-size:1.25rem;line-height:1.25}.satz span,.satz b{display:block}
+.tagkarte .vorlesen{position:static;flex:none}.tagkarte[data-kind="2"] .vorlesen{color:var(--k2)}
+.pfad{list-style:none;padding:.45rem 0 0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative}
+.pfad:before{content:"";position:absolute;top:3.1rem;left:calc(50%/var(--n));right:calc(50%/var(--n));height:.55rem;border-radius:.3rem;background:var(--x-offen1)}
+.tagkarte[data-kind="2"] .pfad:before{background:var(--x-offen2)}
+.pfad li{position:relative;text-align:center;padding:0 .25rem}
+.pfad b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1.2rem;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}.pfad small{display:block;font-size:1.1rem;line-height:1.3}
+.kreis{position:relative;display:block;width:5.8rem;height:5.8rem;padding:1.1rem;margin:0 auto .5rem;border-radius:50%;background:var(--x-kreis1)}
+.tagkarte[data-kind="2"] .pfad .kreis{background:var(--x-kreis2)}
+.pfad .vorbei svg{opacity:.35}.pfad .vorbei b,.pfad .vorbei small{opacity:.7}.pfad .dran .kreis{box-shadow:0 0 0 .38rem var(--tinte)}.pfad .dran small{font-weight:700}
+.pfadmehr{font-size:1.1rem;text-align:center;margin-top:-.4rem}
+.kfelder{display:flex;gap:var(--luft);flex:1;min-height:0}
+.kfeld{background:var(--karte);border-radius:1.1rem;padding:.85rem 1rem;flex:1 1 0;display:flex;flex-direction:column}.kfeld:first-child{flex-grow:1.25}.kfeld h3{font-size:1.25rem}
+.aufgaben{list-style:none;padding:0;display:flex;flex:1;align-items:center;gap:.4rem}.aufgaben li{flex:1;text-align:center}
+.aufgabe{width:100%;touch-action:none;font:600 1.1rem/1.2 Figtree,sans-serif}.aufgabe .kreis{width:6.4rem;height:6.4rem;padding:0;background:var(--feld)}.aufgabe .bild{position:absolute;inset:18%}.aufgabe.haelt .kreis{transform:scale(.97)}
+.aufgabe.fertig .bild{opacity:.35}.aufgabe .haken{position:absolute;right:-.2rem;top:-.2rem;width:2.1rem;height:2.1rem;padding:.4rem;border-radius:50%;background:#1e7f45;color:#fff}
+.vorfreude{flex:1;display:flex;align-items:center;gap:1rem}.vorfreude .bild{width:4.6rem;height:4.6rem;flex:none}.vorfreude b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;hyphens:auto;font-size:1.25rem;line-height:1.2;overflow-wrap:anywhere}.vorfreude small{font-size:1.1rem}
+.monde{display:flex;flex-wrap:wrap;gap:.25rem;margin:.35rem 0 .2rem}.monde i{width:1.6rem;height:1.6rem}
+.starter{display:grid;grid-template-columns:1fr 1fr;gap:var(--luft)}
+.starter button{display:flex;align-items:center;gap:1rem;text-align:left;background:var(--karte);border-radius:var(--rk);padding:.8rem 1.3rem}.starter svg{width:3.4rem;height:3.4rem;flex:none}.starter b{display:block;font-size:1.4rem;line-height:1.2}.starter small{font-size:1.1rem}.starter .passt{box-shadow:inset 0 0 0 .25rem var(--tinte)}
+.ansicht.kinder:has(.laufkopf){display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--luft)}
+.laufkopf{display:flex;align-items:center;justify-content:space-between}.laufkopf h1{font-size:1.6rem;padding-right:.6rem}.laufkopf .knopf.leise{background:var(--karte);border-radius:2rem}
+/* Schritte stehen auf ruhigen Kreisen, der aktuelle hat einen Ring */
+.stein,.ende{background:var(--x-kreis1);padding:.75rem;border-radius:50%}.spur[data-kind="2"] .stein,.spur[data-kind="2"] .ende{background:var(--x-kreis2)}.stein.dran{box-shadow:0 0 0 .25rem var(--tinte)}
+[data-licht=abend] .spur,[data-licht=abend] .tagkarte{--p1:#cf6450;--p2:#78a5d8}
+.wochentage{flex-basis:100%;display:flex;gap:.35rem;padding:.2rem 0 .5rem}.wochentage button{flex:1;min-height:2.75rem;border-radius:.75rem;background:var(--feld);font-weight:600}.wochentage [aria-pressed=true]{background:var(--tinte);color:var(--grund)}
+.aufgabenliste li{flex-wrap:wrap}
+@media(max-aspect-ratio:13/10){.tagkarten{grid-auto-flow:row;grid-auto-rows:minmax(0,1fr)}}
+[data-licht=abend] .aufgabe .kreis{background:var(--x-kreis1)}[data-licht=abend] .tagkarte[data-kind="2"] .aufgabe .kreis{background:var(--x-kreis2)}

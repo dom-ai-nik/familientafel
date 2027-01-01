@@ -1,9 +1,11 @@
 // Kinderroutine: eine Spur pro Kind, ein Schritt nach dem anderen.
-import { h, wennNeu, jetzt, tagKey, um, minuteDesTages, nMinuten, speicher, sprich, klang, halten } from '../kern.js';
+import { h, wennNeu, jetzt, tagKey, um, nMinuten, speicher, sprich, klang, halten } from '../kern.js';
 import { konfig, SCHRITTE, hatDienst } from '../konfig.js';
 import { kitaPlan } from './abfahrten.js';
-import { ablauf, bettzeit } from '../daten/ablauf.js';
-import { SCHRITTBILD, FIGUR, SZENE, ZEICHEN } from '../bilder.js';
+import { ablauf, bettzeit, wechsle } from '../daten/ablauf.js';
+import { weg, vorfreude, schlafen, aufgaben, melde } from '../daten/kindertag.js';
+import { ZEICHEN } from '../bilder.js';
+import { SCHRITTBILD, FIGUR, SZENE, TAGBILD, AUFGABENBILD } from '../kinderbilder.js';
 
 // --- Zustand: gilt für einen Tag ------------------------------------------------
 function lade() { const z = speicher.lies('routine', {}); return z.tag === tagKey(jetzt()) ? z : { tag: tagKey(jetzt()) }; }
@@ -21,8 +23,8 @@ export function schritte(kind, teil) {
   return teil === 'morgen' && !hatDienst(kind) ? liste.filter(s => s !== 'jacke' && s !== 'tasche') : liste;
 }
 /** Reihenfolge auf dem Weg: Geschafftes, der aktuelle Schritt, der Rest. */
-function lage(kind, teil) {
-  const alle = schritte(kind, teil), z = stand(teil, kind.id);
+function lage(kind, teil, frei) {
+  const alle = schritte(kind, teil), z = stand(frei ? `frei-${teil}` : teil, kind.id);
   const fertig = z.fertig.filter(s => alle.includes(s)), offen = alle.filter(s => !fertig.includes(s));
   const dran = offen.includes(z.dran) ? z.dran : offen[0] || null;
   return { z, alle, fertig, dran, rest: offen.filter(s => s !== dran) };
@@ -46,28 +48,28 @@ export function restzeit(kind, teil, plan) {
 
 const ring = '<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/></svg>';
 
-/** Baut eine Spur. Rückgabe: Element und update(). */
-export function spur(kind, nr, teil, ctx) {
+/** Baut eine Spur. `frei`: außerhalb der üblichen Zeit, ohne Restzeit und mit eigenen Haken. Rückgabe: Element und update(). */
+export function spur(kind, nr, teil, ctx, frei = false) {
   const el = h('section', { class: 'spur', 'data-kind': nr, 'aria-label': `Routine von ${kind.name}` });
   const kopf = h('header', {}, h('h2', {}, kind.name), h('p', { class: 'rest' }));
   const mitte = h('div', { class: 'mitte' }), weg = h('div', { class: 'weg' });
   el.append(kopf, mitte, weg);
   const wartet = () => {
-    const { z } = lage(kind, teil);
+    const { z } = lage(kind, teil, frei);
     return Math.max(0, konfig.pause * 1000 - (Date.now() - z.zuletzt));
   };
 
   function schaffe(s) {
-    const { z } = lage(kind, teil);
+    const { z } = lage(kind, teil, frei);
     if (!z.fertig.includes(s)) z.fertig.push(s);
     z.dran = null; z.zuletzt = Date.now(); merke(); klang(teil === 'abend'); ctx.neu();
-    const l = lage(kind, teil);
+    const l = lage(kind, teil, frei);
     if (l.dran) sprich(`${kind.name}, ${SCHRITTE[s].name} ist geschafft. ${SCHRITTE[l.dran].sag}`);
-    else if (teil === 'abend') sprich(`Alles geschafft. Gute Nacht, ${kind.name}.`);
+    else if (teil === 'abend' && !frei) sprich(`Alles geschafft. Gute Nacht, ${kind.name}.`);
     else sprich(`Alles geschafft, ${kind.name}. Jetzt hast du freie Zeit.`);
   }
   function zurueck(s) {
-    const { z } = lage(kind, teil);
+    const { z } = lage(kind, teil, frei);
     z.fertig = z.fertig.filter(x => x !== s); z.dran = s; z.zuletzt = 0; merke(); ctx.neu();
     sprich(`${SCHRITTE[s].name} ist wieder offen.`);
   }
@@ -76,8 +78,8 @@ export function spur(kind, nr, teil, ctx) {
     if (r.unterwegs) return [h('div', { class: 'szene', bild: SZENE.haus }), h('p', { class: 'gross' }, r.satz)];
     if (!l.dran) {
       return [h('div', { class: 'szene', bild: teil === 'abend' ? SZENE.bett : SZENE.tuer }),
-        h('p', { class: 'gross' }, teil === 'abend' ? `Gute Nacht, ${kind.name}` : 'Alles geschafft'),
-        h('p', { class: 'hinweis' }, teil === 'abend' ? 'Ab ins Bett mit dem Buch.' : r.min > 0 ? 'Bis zum Losgehen gehört die Zeit dir.' : '')];
+        h('p', { class: 'gross' }, teil === 'abend' && !frei ? `Gute Nacht, ${kind.name}` : 'Alles geschafft'),
+        h('p', { class: 'hinweis' }, frei ? '' : teil === 'abend' ? 'Ab ins Bett mit dem Buch.' : r.min > 0 ? 'Bis zum Losgehen gehört die Zeit dir.' : '')];
     }
     const s = SCHRITTE[l.dran];
     const knopf = h('button', { class: 'schritt', type: 'button', 'aria-label': `${s.name}. Finger halten, wenn es geschafft ist.`, bild: ring }, h('span', { class: 'bild', bild: SCHRITTBILD[l.dran] }));
@@ -102,11 +104,11 @@ export function spur(kind, nr, teil, ctx) {
     weg.style.setProperty('--ort', (l.fertig.length + 0.5) / (n + 1));
     return [h('div', { class: 'gleis' }), h('div', { class: 'figur', bild: FIGUR[kind.figur].bild }),
       h('div', { class: 'steine', stil: { '--n': n + 1 } }, l.fertig.map(s => stein(s, 'fertig')), l.dran && stein(l.dran, 'dran'), l.rest.map(s => stein(s, 'offen')),
-        h('span', { class: `ende ${l.dran ? '' : 'da'}`, bild: teil === 'abend' ? SZENE.bett : SZENE.tuer }))];
+        h('span', { class: `ende ${l.dran ? '' : 'da'}`, bild: teil === 'abend' ? TAGBILD.bett : SZENE.tuer }))];
   }
 
   function update(plan) {
-    const l = lage(kind, teil), r = restzeit(kind, teil, plan);
+    const l = lage(kind, teil, frei), r = frei ? { satz: 'Ohne Uhr, in deinem Tempo' } : restzeit(kind, teil, plan);
     el.classList.toggle('klein', !!r.unterwegs);
     const zeig = r.min > 0 && r.min <= 120;
     wennNeu(kopf.lastChild, zeig ? r.min + r.text : r.satz || '', () => zeig ? ['noch ', h('b', {}, nMinuten(r.min)), ' ' + r.text] : r.satz ? [h('b', {}, r.satz)] : []);
@@ -125,27 +127,72 @@ export function spur(kind, nr, teil, ctx) {
 }
 
 /** Mehrere Spuren nebeneinander. */
-export function spuren(teil, ctx) {
-  const teile = konfig.kinder.map((k, i) => spur(k, i + 1, teil, ctx));
+export function spuren(teil, ctx, frei = false) {
+  const teile = konfig.kinder.map((k, i) => spur(k, i + 1, teil, ctx, frei));
   const el = h('div', { class: 'spuren' }, teile.map(t => t.el));
   return { el, update: plan => teile.forEach(t => t.update(plan)) };
 }
 
+// --- Mein Tag ---------------------------------------------------------------------
+/** Karte eines Kindes: Weg durch den Tag, Aufgaben, Vorfreude. */
+function tagkarte(kind, nr, ctx) {
+  const satz = h('p', { class: 'satz' }), pfad = h('ol', { class: 'pfad' }), mehr = h('p', { class: 'pfadmehr' });
+  const titel = h('h3'), liste = h('ul', { class: 'aufgaben' }), heute = h('section', { class: 'kfeld' }, titel, liste);
+  const bald = h('section', { class: 'kfeld' }, h('h3', {}, 'Ich freue mich auf'), h('div', { class: 'vorfreude' })), unten = h('div', { class: 'kfelder' }, heute, bald);
+  const figur = h('div', { class: 'kfigur' }), name = h('h2');
+  let w, a = [], v;
+  const lies = () => sprich([`${kind.name}.`, `${w.satz[0]}${w.satz[0] === 'Als Nächstes' || w.satz[0] === 'Gerade' ? ':' : ''} ${w.satz[1]}.`, ...a.filter(x => !x.fertig).map(x => x.sag), v && `${v.name}: ${schlafen(v.naechte)}.`].filter(Boolean).join(' '));
+  const el = h('section', { class: 'tagkarte', 'data-kind': nr, 'aria-label': `Der Tag von ${kind.name}` },
+    h('header', {}, figur, name, satz, h('button', { class: 'vorlesen', type: 'button', 'aria-label': `Den Tag von ${kind.name} vorlesen`, bild: ZEICHEN.stimme, onclick: lies })), pfad, mehr, unten);
+
+  function knopf(x) {
+    const b = h('button', { class: `aufgabe${x.fertig ? ' fertig' : ''}`, type: 'button', 'aria-label': x.fertig ? `${x.name}, geschafft. Halten zum Zurücknehmen.` : `${x.name}. Finger halten, wenn es geschafft ist.` },
+      h('span', { class: 'kreis', bild: ring }, h('span', { class: 'bild', bild: AUFGABENBILD[x.was] }), x.fertig && h('span', { class: 'haken', bild: ZEICHEN.haken })), h('span', { class: 'wort' }, x.name));
+    halten(b, { dauer: x.fertig ? 1200 : 900, tipp: () => sprich(x.fertig ? `${x.name} ist geschafft.` : `${x.sag} Geschafft? Dann lass den Finger auf dem Bild.`),
+      fertig: () => { melde(kind, x.was, !x.fertig); if (!x.fertig) { klang(); sprich(`${x.name} ist geschafft.`); } ctx.neu(); } });
+    return h('li', {}, b);
+  }
+  return { el, update() {
+    const f = ctx.daten.familie?.wert; w = weg(kind, f); a = aufgaben(kind); v = vorfreude(kind, f);
+    wennNeu(figur, kind.figur, () => { const t = document.createElement('div'); t.innerHTML = FIGUR[kind.figur].bild; return t.firstChild; }); name.textContent = kind.name;
+    wennNeu(satz, w.satz, () => [h('span', {}, w.satz[0]), h('b', {}, w.satz[1])]);
+    pfad.style.setProperty('--n', w.punkte.length);
+    wennNeu(pfad, w.punkte, () => w.punkte.map(x => h('li', { class: x.lage }, h('span', { class: 'kreis', bild: TAGBILD[x.bild] }), h('b', {}, x.name), h('small', {}, x.zeit))));
+    mehr.hidden = !w.mehr; mehr.textContent = w.mehr === 1 ? 'und 1 weiterer Termin im Kalender' : `und ${w.mehr} weitere Termine im Kalender`;
+    heute.hidden = !a.length; bald.hidden = !v; unten.hidden = !a.length && !v;
+    titel.textContent = a.every(x => x.fertig) ? 'Alles geschafft' : w.morgen ? 'Heute noch' : 'Meine Aufgaben';
+    wennNeu(liste, a, () => a.map(knopf));
+    wennNeu(bald.lastChild, v || '', () => v ? [h('span', { class: 'bild', bild: TAGBILD[v.bild] }), h('div', {}, h('b', {}, v.name), h('div', { class: 'monde', 'aria-hidden': 'true' }, Array.from({ length: Math.min(v.naechte, 7) }, () => h('i', { bild: TAGBILD.mond })), v.naechte > 7 && h('span', {}, '…')), h('small', {}, schlafen(v.naechte)))] : []);
+  } };
+}
+
 export default {
   id: 'kinder', name: 'Kinder', zeichen: 'kinder',
-  braucht: () => (ablauf().teil === 'morgen' && konfig.kinder.some(k => k.ziel === 'kita' && hatDienst(k)) ? ['kita'] : []),
+  braucht: () => ['familie', ...(ablauf().teil === 'morgen' && konfig.kinder.some(k => k.ziel === 'kita' && hatDienst(k)) ? ['kita'] : [])],
   mount(ctx) {
-    let teil = minuteDesTages(jetzt()) < 14 * 60 ? 'morgen' : 'abend', s;
-    const platz = h('div', { class: 'fuell' });
-    const wahl = h('div', { class: 'umschalter', role: 'group', 'aria-label': 'Tageszeit' }, [['morgen', 'Morgens'], ['abend', 'Abends']].map(([t, n]) =>
-      h('button', { type: 'button', 'data-t': t, onclick: () => { teil = t; zeige(); } }, n)));
+    let lauf = null, s = null; // lauf: die offene Routine { teil, frei }
+    const el = h('div', { class: 'ansicht kinder' });
     // Derselbe Bus wie auf „Jetzt“, damit beide Seiten dieselbe Restzeit zeigen.
-    const plan = () => (teil === 'morgen' && ablauf().teil === 'morgen' ? kitaPlan(ctx) : null);
-    const zeige = () => {
-      s = spuren(teil, ctx); platz.replaceChildren(s.el); s.update(plan());
-      wahl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === teil));
-    };
-    zeige();
-    return { el: h('div', { class: 'ansicht kinder' }, wahl, platz), update: () => s.update(plan()) };
+    const plan = () => (lauf && !lauf.frei && lauf.teil === 'morgen' && ablauf().teil === 'morgen' ? kitaPlan(ctx) : null);
+    const passt = (teil, a = ablauf()) => a.teil === teil && a.knopf;
+    const karten = konfig.kinder.map((k, i) => tagkarte(k, i + 1, ctx));
+    const knoepfe = [['morgen', 'Morgenroutine', TAGBILD.frei], ['abend', 'Abendroutine', TAGBILD.mond]].map(([teil, name, bild]) => {
+      const text = h('small'), b = h('button', { type: 'button', bild, onclick: () => starte(teil) }, h('span', {}, h('b', {}, name), text));
+      return { b, update() { const a = ablauf(), p = passt(teil, a); b.classList.toggle('passt', p); text.textContent = p && a.routine ? 'läuft gerade, öffnen' : p ? 'jetzt starten' : 'starten'; } };
+    });
+    const uebersicht = h('div', { class: 'meintag' }, h('div', { class: 'tagkarten' }, karten.map(k => k.el)), h('div', { class: 'starter' }, knoepfe.map(k => k.b)));
+
+    /** Zur üblichen Zeit läuft dieselbe Routine wie auf „Jetzt“. Sonst läuft sie nur hier und ohne Uhr. */
+    function starte(teil) {
+      const a = ablauf(), frei = !passt(teil, a);
+      if (!frei && !a.routine) wechsle();
+      // Ist die freie Routine ganz geschafft, beginnt sie beim nächsten Start von vorn.
+      if (frei && konfig.kinder.every(k => !lage(k, teil, true).dran)) { stand(`frei-${teil}`, ''); zustand[`frei-${teil}`] = {}; merke(); }
+      lauf = { teil, frei }; s = spuren(teil, ctx, frei);
+      el.replaceChildren(h('div', { class: 'laufkopf' }, h('button', { class: 'knopf leise', type: 'button', onclick: () => { lauf = s = null; el.replaceChildren(uebersicht); ctx.takt(); } }, 'Zurück zu „Mein Tag“'), h('h1', {}, teil === 'morgen' ? 'Morgenroutine' : 'Abendroutine')), h('div', { class: 'fuell' }, s.el));
+      ctx.takt();
+    }
+    el.append(uebersicht);
+    return { el, laeuft: () => !!lauf, update() { if (s) s.update(plan()); else { karten.forEach(k => k.update()); knoepfe.forEach(k => k.update()); } } };
   },
 };

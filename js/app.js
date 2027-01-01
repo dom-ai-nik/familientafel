@@ -45,6 +45,8 @@ for (const k in QUELLEN) daten[k] = QUELLEN[k].merken ? { ...speicher.lies('date
 let modul, sicht, zuletzt = Date.now(), dunkelSeit = 0;
 /** Sekunden seit der letzten Berührung. Echte Zeit, denn performance.now() steht still, während das Tablet schläft. */
 const seitTipp = () => (Date.now() - zuletzt) / 1000;
+/** So viele Sekunden ohne Berührung, bis wieder "Jetzt" kommt. Eine laufende Kinderroutine braucht länger. */
+const geduld = () => (modul.id === 'eltern' ? 300 : sicht?.laeuft?.() ? 900 : 90);
 const buehne = h('main', { id: 'buehne' }), leiste = h('nav', { 'aria-label': 'Ansichten' }), ruf = waescheruf();
 
 const ctx = {
@@ -88,7 +90,7 @@ function takt() {
   if (document.visibilityState !== 'visible') return; // Bildschirm aus: nichts zeichnen, nichts laden
   meldeWach();
   if (uhrVerstellt() && seitTipp() > 300) { beendeProbe(); return; }
-  if (modul && modul.id !== 'jetzt' && seitTipp() > (modul.id === 'eltern' ? 300 : 90)) { ctx.gehe('jetzt'); return; }
+  if (modul && modul.id !== 'jetzt' && seitTipp() > geduld()) { ctx.gehe('jetzt'); return; }
   ctx.phase = ablauf().phase;
   const licht = ctx.phase === 'abend' || ctx.phase === 'spaet' || phase() === 'abend' ? 'abend' : 'tag';
   if (document.documentElement.dataset.licht !== licht) document.documentElement.dataset.licht = licht;
@@ -105,13 +107,13 @@ function wacheAuf() {
   const weg = dunkelSeit ? (Date.now() - dunkelSeit) / 1000 : 0; dunkelSeit = 0; zuletzt = Date.now();
   if (weg > 15) for (const k in daten) daten[k] = { ...daten[k], laeuft: false, versuche: 0, naechste: 0 };
   if (uhrVerstellt()) beendeProbe();
-  else if (weg > (modul.id === 'eltern' ? 300 : 90) && modul.id !== 'jetzt') ctx.gehe('jetzt');
+  else if (weg > geduld() && modul.id !== 'jetzt') ctx.gehe('jetzt');
   else takt();
   if (weg > 15) pruefeFassung(true);
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-const FASSUNG = '1.11.2'; // muss zu version.json passen
+const FASSUNG = '1.12.0'; // muss zu version.json passen
 async function pruefeFassung(sofort = false) {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;

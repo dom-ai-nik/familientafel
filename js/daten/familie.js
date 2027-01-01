@@ -32,6 +32,11 @@ export const alsCode = q => btoa(JSON.stringify({ u: q.url, k: q.key })).replace
 /** Elternaufgabe? Stichwörter stehen in den Einstellungen, "#e" im Titel wirkt immer. */
 export const istElternsache = t => /(^|\s)#e(\s|$)/i.test(t.titel) || konfig.versteckt.some(w => t.titel.toLowerCase().includes(w.toLowerCase()));
 
+/** Mit #v im Titel erscheint ein Termin auf der Seite "Kinder" unter "Ich freue mich auf". Geburtstage tun das von selbst. */
+export const istVorfreude = t => /(^|\s)#v(\s|$)/i.test(t.titel) || /geburtstag/i.test(t.titel);
+/** Titel ohne unsere Kennzeichen. */
+export const sauber = t => t.titel.replace(/(^|\s)#[ev](?=\s|$)/gi, '').trim() || 'Termin';
+
 /** Termine eines Tages, ganztägige zuerst. */
 export function termineAm(termine, tag) {
   const a = new Date(tag); a.setHours(0, 0, 0, 0);

@@ -15,6 +15,26 @@ export const SCHRITTE = {
   haende:        { name: 'Hände waschen',      sag: 'Wasch dir die Hände.' },
 };
 
+/** Aufgaben, die ein Kind bekommen kann. Neue Aufgaben: hier eintragen, Bild in kinderbilder.js. */
+export const AUFGABEN = {
+  tisch:       { name: 'Tisch decken',       sag: 'Hilf beim Tischdecken.' },
+  blumen:      { name: 'Blumen gießen',      sag: 'Gieß die Blumen.' },
+  spielzeug:   { name: 'Spielzeug aufräumen', sag: 'Räum dein Spielzeug auf.' },
+  sportbeutel: { name: 'Sportbeutel packen', sag: 'Pack deinen Sportbeutel.' },
+  brotdose:    { name: 'Brotdose ausräumen', sag: 'Räum deine Brotdose aus.' },
+  haende:      { name: 'Hände waschen',      sag: 'Wasch dir die Hände.' },
+  lesen:       { name: 'Lesen',              sag: 'Lies ein bisschen.' },
+  waesche:     { name: 'Wäsche in den Korb', sag: 'Leg deine Wäsche in den Korb.' },
+  muell:       { name: 'Müll rausbringen',   sag: 'Hilf, den Müll rauszubringen.' },
+  haustier:    { name: 'Tier füttern',       sag: 'Füttere das Tier.' },
+};
+const JEDEN_TAG = [0, 1, 2, 3, 4, 5, 6];
+/** Gilt, bis die Eltern etwas anderes einstellen. Auch für Tablets, deren Einstellungen älter sind. */
+const KINDVORGABE = {
+  schule: { zurueck: '15:00', aufgaben: [{ was: 'tisch', tage: JEDEN_TAG }, { was: 'blumen', tage: [3, 6] }] },
+  kita: { zurueck: '15:00', aufgaben: [{ was: 'spielzeug', tage: JEDEN_TAG }, { was: 'haende', tage: JEDEN_TAG }] },
+};
+
 export const VORGABE = {
   kinder: [
     { id: 'k1', name: 'Kind 1', figur: 'feuerwehr', ziel: 'schule', los: '7:30', bett: '19:00',
@@ -43,6 +63,7 @@ const verschmelze = (a, b) => {
 };
 
 export const konfig = verschmelze(VORGABE, speicher.lies('konfig', undefined));
+for (const k of konfig.kinder) for (const [n, w] of Object.entries(KINDVORGABE[k.ziel] || KINDVORGABE.kita)) k[n] ??= structuredClone(w);
 export function sichere() { speicher.schreib('konfig', konfig); }
 export function verbinde(quelle, namen = []) {
   konfig.quelle = quelle;

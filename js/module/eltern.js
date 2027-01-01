@@ -1,7 +1,9 @@
 // Elternbereich: alles, was sich einstellen lässt. Davor steht eine Rechenaufgabe.
 import { h, jetzt, stelleUhr, uhrVerstellt, setzeTon, sprich, um, plusTage } from '../kern.js';
-import { konfig, sichere, SCHRITTE, hatDienst, stelleDienst, verbinde } from '../konfig.js';
-import { SCHRITTBILD, FIGUR, ZEICHEN } from '../bilder.js';
+import { konfig, sichere, SCHRITTE, AUFGABEN, hatDienst, stelleDienst, verbinde } from '../konfig.js';
+import { ZEICHEN } from '../bilder.js';
+import { SCHRITTBILD, FIGUR, AUFGABENBILD } from '../kinderbilder.js';
+import { KURZTAG, AUFGABEN_AM_TAG } from '../daten/kindertag.js';
 import { liesCode } from '../daten/familie.js';
 import { routineNeu } from './kinder.js';
 import { inHuelle, ruf, sag, appVeraltet, appLaedtSelbst } from '../huelle.js';
@@ -35,6 +37,22 @@ function schrittliste(kind, feld, titel) {
   return h('div', {}, h('h3', {}, titel), ul);
 }
 
+/** Aufgaben eines Kindes mit Wochentagen. Ein Tag mit drei Aufgaben nimmt keine weitere an. */
+function aufgabenliste(kind) {
+  const ul = h('ul', { class: 'schrittliste aufgabenliste' });
+  const voll = n => kind.aufgaben.filter(a => a.tage.includes(n)).length >= AUFGABEN_AM_TAG;
+  const male = () => {
+    const an = kind.aufgaben, aus = Object.keys(AUFGABEN).filter(w => !an.some(a => a.was === w));
+    ul.replaceChildren(...an.filter(a => AUFGABEN[a.was]).map(a => h('li', {}, h('span', { class: 'mini', bild: AUFGABENBILD[a.was] }), h('span', {}, AUFGABEN[a.was].name),
+      h('button', { class: 'knopf leise', type: 'button', onclick: () => { an.splice(an.indexOf(a), 1); sichere(); male(); } }, 'Entfernen'),
+      h('div', { class: 'wochentage', role: 'group', 'aria-label': `${AUFGABEN[a.was].name}, Wochentage` }, KURZTAG.map(([n, kurz, lang]) => { const da = a.tage.includes(n);
+        return h('button', { type: 'button', 'aria-label': lang, 'aria-pressed': da, disabled: !da && voll(n), onclick: () => { a.tage = da ? a.tage.filter(x => x !== n) : [...a.tage, n]; sichere(); male(); } }, kurz); })))),
+    aus.length ? h('li', { class: 'dazu' }, h('span', {}, 'Hinzufügen'), aus.map(w => h('button', { class: 'mini', type: 'button', 'aria-label': `${AUFGABEN[w].name} hinzufügen`, bild: AUFGABENBILD[w], onclick: () => { an.push({ was: w, tage: KURZTAG.map(x => x[0]).filter(n => !voll(n)) }); sichere(); male(); } }))) : '');
+  };
+  male();
+  return h('div', {}, h('h3', {}, 'Aufgaben'), h('p', { class: 'erklaer' }, `Höchstens ${AUFGABEN_AM_TAG} am Tag.`), ul);
+}
+
 /** Morgens geht der Bildschirm von selbst an. Die Probe zeigt, ob Android das auf diesem Tablet zulässt. */
 function wachblock() {
   const melde = h('p', { class: 'meldung', role: 'status' });
@@ -53,7 +71,7 @@ function kindblock(kind, ctx) {
     onclick: e => { stelleDienst(kind, w); heute.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); } }, n)));
   return block(kind.name, h('div', { class: 'einstellung' }, h('span', {}, 'Heute'), heute),
     zeileE('Name', h('input', { id, type: 'text', maxlength: 14, value: kind.name, onchange: e => { kind.name = e.target.value.trim() || kind.name; sichere(); } }), id),
-    zeitfeld(kind.ziel === 'schule' ? 'Losgehen zur Schule' : 'Frühestens losgehen, wenn ihr vom Schulweg zurück seid', kind, 'los'), zeitfeld('Schlafenszeit', kind, 'bett'), figuren,
+    zeitfeld(kind.ziel === 'schule' ? 'Losgehen zur Schule' : 'Frühestens losgehen, wenn ihr vom Schulweg zurück seid', kind, 'los'), zeitfeld(kind.ziel === 'schule' ? 'Zurück aus der Schule' : 'Zurück aus der Kita', kind, 'zurueck'), zeitfeld('Schlafenszeit', kind, 'bett'), figuren, aufgabenliste(kind),
     schrittliste(kind, 'morgens', 'Morgens'), schrittliste(kind, 'abends', 'Abends'));
 }
 
@@ -68,7 +86,7 @@ function kalenderblock(ctx) {
     melde.textContent = ok ? `Verbunden. ${ctx.daten.familie.wert.termine.length} Termine geladen.` : 'Das Skript antwortet nicht. Prüfe in der Bereitstellung den Zugriff "Jeder".';
   } }, 'Kalender verbinden'), melde,
   zeileE('Als Elternaufgabe ausblenden, wenn der Titel eines dieser Wörter enthält', h('textarea', { id: 'woerter', rows: 3, onchange: e => { konfig.versteckt = e.target.value.split(',').map(s => s.trim()).filter(Boolean); sichere(); } }, konfig.versteckt.join(', ')), 'woerter'),
-  h('p', { class: 'erklaer' }, 'Einen einzelnen Termin blendest du aus, indem du im Google Kalender #e an den Titel hängst.'));
+  h('p', { class: 'erklaer' }, 'Einen einzelnen Termin blendest du aus, indem du im Google Kalender #e an den Titel hängst. Mit #v erscheint er bei den Kindern unter „Ich freue mich auf“, Geburtstage kommen von selbst dazu.'));
 }
 
 /** Verbindungen und Räume fürs Smarthome. Die Zugangsdaten selbst liegen in der App, nicht hier. */
