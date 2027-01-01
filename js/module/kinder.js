@@ -1,7 +1,8 @@
 // Kinderroutine: eine Spur pro Kind, ein Schritt nach dem anderen.
 import { h, wennNeu, jetzt, tagKey, um, minuteDesTages, nMinuten, speicher, sprich, klang, halten } from '../kern.js';
 import { konfig, SCHRITTE, hatDienst } from '../konfig.js';
-import { bettzeit } from '../daten/ablauf.js';
+import { kitaPlan } from './abfahrten.js';
+import { ablauf, bettzeit } from '../daten/ablauf.js';
 import { SCHRITTBILD, FIGUR, SZENE, ZEICHEN } from '../bilder.js';
 
 // --- Zustand: gilt für einen Tag ------------------------------------------------
@@ -36,8 +37,10 @@ export function restzeit(kind, teil, plan) {
   }
   if (!hatDienst(kind)) return { satz: 'Heute ist frei' };
   const los = kind.ziel === 'kita' && plan?.los ? plan.los : um(d, kind.los), s = (los - d) / 1000;
-  if (s > 0) return { min: Math.ceil(s / 60), bis: los, text: kind.ziel === 'kita' ? 'bis wir losgehen' : 'bis zur Schule' };
-  if (s > -300 || kind.ziel === 'kita') return { min: 0, satz: 'Jetzt losgehen' };
+  // Zum Bus wird wie in der Busliste abgerundet, sonst stünden dort und hier verschiedene Minuten.
+  const bus = kind.ziel === 'kita' && !!plan?.los, rest = bus ? Math.floor(s / 60) : Math.ceil(s / 60);
+  if (rest > 0) return { min: rest, bis: los, text: kind.ziel === 'kita' ? 'bis wir losgehen' : 'bis zur Schule' };
+  if (s > -300 || (kind.ziel === 'kita' && ablauf(d).teil === 'morgen')) return { min: 0, satz: 'Jetzt losgehen' };
   return { unterwegs: true, satz: kind.ziel === 'kita' ? 'Unterwegs zur Kita' : 'Unterwegs zur Schule' };
 }
 
@@ -130,17 +133,19 @@ export function spuren(teil, ctx) {
 
 export default {
   id: 'kinder', name: 'Kinder', zeichen: 'kinder',
-  braucht: () => [],
+  braucht: () => (ablauf().teil === 'morgen' && konfig.kinder.some(k => k.ziel === 'kita' && hatDienst(k)) ? ['kita'] : []),
   mount(ctx) {
     let teil = minuteDesTages(jetzt()) < 14 * 60 ? 'morgen' : 'abend', s;
     const platz = h('div', { class: 'fuell' });
     const wahl = h('div', { class: 'umschalter', role: 'group', 'aria-label': 'Tageszeit' }, [['morgen', 'Morgens'], ['abend', 'Abends']].map(([t, n]) =>
       h('button', { type: 'button', 'data-t': t, onclick: () => { teil = t; zeige(); } }, n)));
+    // Derselbe Bus wie auf „Jetzt“, damit beide Seiten dieselbe Restzeit zeigen.
+    const plan = () => (teil === 'morgen' && ablauf().teil === 'morgen' ? kitaPlan(ctx) : null);
     const zeige = () => {
-      s = spuren(teil, ctx); platz.replaceChildren(s.el); s.update();
+      s = spuren(teil, ctx); platz.replaceChildren(s.el); s.update(plan());
       wahl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === teil));
     };
     zeige();
-    return { el: h('div', { class: 'ansicht kinder' }, wahl, platz), update: () => s.update() };
+    return { el: h('div', { class: 'ansicht kinder' }, wahl, platz), update: () => s.update(plan()) };
   },
 };

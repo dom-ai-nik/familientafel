@@ -3,6 +3,8 @@ import { h, wennNeu, jetzt, tagKey, uhrzeit, uhrVerstellt } from '../kern.js';
 import { WETTER, TROPFEN, SONNENCREME } from '../bilder.js';
 import { verlauf, sonnenschutz, tagesblick, deute, uvWert, zeigtUV, brauchtSchutz } from '../daten/wetter.js';
 
+/** Das Wetter in diesem Moment, höchstens zwei Stunden alt. Sonst null. */
+const geradeJetzt = (q, d) => { const w = q?.wert; return w?.jetzt && !uhrVerstellt() && Date.now() - q.stand < 2 * 3600000 && w.jetzt.um.startsWith(tagKey(d)) ? w.jetzt : null; };
 export const grad = n => `${Math.round(n)}°`.replace('-0°', '0°').replace('-', '−');
 export const tropfen = p => h('span', { class: 'regen', 'aria-label': `Regenwahrscheinlichkeit ${p} Prozent` },
   h('span', { class: 'tropfen', bild: TROPFEN, stil: { '--leer': `${100 - p}%` } }, h('span', { class: 'voll', bild: TROPFEN })), `${p} %`);
@@ -34,12 +36,14 @@ export function wetterband({ titel = '', auf } = {}) {
     kopf.textContent = name;
     const w = q?.wert, s = sonnenschutz(w, tag, ab), l = verlauf(w, tag, ab, platz(s)), alt = q?.stand && Date.now() - q.stand > 6 * 3600000;
     const text = !w ? (q?.fehler ? 'Der Wetterdienst antwortet nicht.' : 'Wetter wird geladen.') : !l.length ? 'Für diesen Tag gibt es noch keine Vorhersage.' : alt ? `Vorhersage von ${uhrzeit(new Date(q.stand))} Uhr.` : '';
+    // Das erste Feld ist die laufende Stunde: Es zeigt dasselbe wie „draußen“ neben der Uhr.
+    const g = geradeJetzt(q, tag); if (g && l[0]?.um.slice(0, 13) === `${tagKey(jetzt())}T${String(jetzt().getHours()).padStart(2, '0')}`) l[0] = { ...l[0], grad: g.grad, code: g.code, hell: g.hell, name: 'Jetzt' };
     notiz.hidden = !text; notiz.textContent = text;
     zeile.classList.toggle('leer', !l.length); schutz.hidden = !s;
     wennNeu(schutz, s, () => s ? schutzhinweis(s) : []);
     wennNeu(felder, l, () => l.map(x => {
       const [bild, wort] = deute(x);
-      return h('li', {}, h('span', { class: 'um' }, `${x.stunde} Uhr`), h('span', { class: 'wbild', bild: WETTER[bild], role: 'img', 'aria-label': wort }), h('b', {}, grad(x.grad)), h('span', { class: 'werte' }, tropfen(x.regen), zeigtUV(x) && uv(x)));
+      return h('li', {}, h('span', { class: 'um' }, x.name || `${x.stunde} Uhr`), h('span', { class: 'wbild', bild: WETTER[bild], role: 'img', 'aria-label': wort }), h('b', {}, grad(x.grad)), h('span', { class: 'werte' }, tropfen(x.regen), zeigtUV(x) && uv(x)));
     }));
   } };
 }
@@ -49,8 +53,7 @@ export function jetztWetter() {
   const el = h('div', { class: 'wetter' });
   return { el, update(q) {
     const w = q?.wert, d = jetzt();
-    const frisch = w && !uhrVerstellt() && Date.now() - q.stand < 2 * 3600000;
-    const x = frisch ? w.jetzt : w?.stunden.find(s => s.um === `${tagKey(d)}T${String(d.getHours()).padStart(2, '0')}:00`);
+    const x = geradeJetzt(q, d) || w?.stunden.find(s => s.um === `${tagKey(d)}T${String(d.getHours()).padStart(2, '0')}:00`);
     el.hidden = !x;
     wennNeu(el, x || '', () => { if (!x) return []; const [bild, wort] = deute(x); return [h('span', { class: 'wbild', bild: WETTER[bild] }), h('p', {}, h('b', {}, `${grad(x.grad)} draußen`), h('span', {}, wort))]; });
   } };

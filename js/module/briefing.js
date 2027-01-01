@@ -3,6 +3,7 @@ import { h, wennNeu, jetzt, tagKey, plusTage, datumLang, MONAT } from '../kern.j
 import { konfig } from '../konfig.js';
 import { WETTER } from '../bilder.js';
 import { termineAm, istElternsache } from '../daten/familie.js';
+import { tagesblick, deute } from '../daten/wetter.js';
 import { termin, nichtVerbunden } from './kalender.js';
 
 export const heutigesBriefing = ctx => { const b = ctx.daten.familie?.wert?.briefing; return b && b.datum === tagKey(jetzt()) ? b : null; };
@@ -38,18 +39,21 @@ export function wichtig(ctx) {
 
 export default {
   id: 'briefing', name: 'Briefing', zeichen: 'briefing',
-  braucht: () => ['familie'],
+  braucht: () => ['familie', 'wetter'],
   mount(ctx) {
     const el = h('div', { class: 'ansicht briefing' });
     return { el, update() {
       const b = heutigesBriefing(ctx), t = ctx.daten.familie?.wert?.termine, d = jetzt();
-      wennNeu(el, [tagKey(d), b, ctx.daten.familie?.stand, !!konfig.quelle], () => {
+      // Das Briefing entsteht am Morgen. Gradzahlen und Wetter kommen deshalb aus der laufenden Vorhersage, wie auf der Wetterseite.
+      const g = tagesblick(ctx.daten.wetter?.wert, d), heuteWetter = g ? { min: Math.round(g.min), max: Math.round(g.max), bild: deute(g)[0], text: deute(g)[1] } : b?.wetter;
+      const wartet = d.getHours() < 8 ? 'Das Briefing kommt am Morgen.' : 'Heute ist kein Briefing angekommen.';
+      wennNeu(el, [tagKey(d), b, ctx.daten.familie?.stand, !!konfig.quelle, heuteWetter, wartet], () => {
         if (!t && !konfig.quelle) return nichtVerbunden(ctx);
         const heute = termineAm(t, d).filter(x => !istElternsache(x));
         return [h('h1', {}, b?.satz || datumLang(d)), b?.satz && h('p', { class: 'datum' }, datumLang(d)),
           h('div', { class: 'felder' },
-            b?.wetter && feld('Wetter', [wetterBlock(b.wetter), b.wetter.anziehen && h('p', { class: 'rat' }, b.wetter.anziehen)], 'wetterfeld'),
-            feld('Mitnehmen', b?.mitbringen?.length ? mitbringen(b.mitbringen) : h('p', { class: 'frei' }, b ? 'Heute nichts Besonderes.' : 'Das Briefing kommt gegen 6:45 Uhr.')),
+            heuteWetter && feld('Wetter', [wetterBlock(heuteWetter), b?.wetter?.anziehen && h('p', { class: 'rat' }, b.wetter.anziehen)], 'wetterfeld'),
+            feld('Mitnehmen', b?.mitbringen?.length ? mitbringen(b.mitbringen) : h('p', { class: 'frei' }, b ? 'Heute nichts Besonderes.' : wartet)),
             b?.hinweise?.length > 0 && feld('Heute wichtig', h('ul', { class: 'mitbringen' }, b.hinweise.map(x => h('li', {}, x.was)))),
             b?.aufgaben?.length > 0 && feld('Zu erledigen', h('ul', { class: 'mitbringen aufgaben' }, b.aufgaben.map(x => aufgabe(x, d)))),
             feld('Termine', heute.length ? h('ul', { class: 'liste' }, heute.map(x => termin(x, d, ctx))) : h('p', { class: 'frei' }, 'Nichts eingetragen'), 'terminfeld'))];

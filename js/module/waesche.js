@@ -21,7 +21,7 @@ export function waeschekachel() {
     // Melden geht nur, wenn die App das kann.
     const knopf = !l || l.alt || uhrVerstellt() ? null : l.seit ? ['Wäsche ist drin', reingeholt] : ['Wäsche rausgehängt', () => rausgehaengt(ctx.daten)];
     wennNeu(el, [u, knopf?.[0]], () => [h('span', { class: 'leinenbild', bild: WAESCHE[u.art] }),
-      h('div', {}, h('b', {}, u.titel), u.zeilen.map(z => h('span', {}, z)), u.messwert && h('small', {}, `Draußen ${grad(u.messwert.grad)}°, ${Math.round(u.messwert.feuchte)} % Feuchte`)),
+      h('div', {}, h('b', {}, u.titel), u.zeilen.map(z => h('span', {}, z)), u.messwert && h('small', {}, `Balkon ${grad(u.messwert.grad)}°, ${Math.round(u.messwert.feuchte)} % Feuchte`)),
       knopf && h('button', { type: 'button', onclick: () => melde(ctx, el, knopf[1]) }, knopf[0])]);
   } };
 }

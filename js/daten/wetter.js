@@ -10,9 +10,9 @@ export async function holeWetter() {
     const r = await fetch(URL_WETTER, { signal: stopp.signal, cache: 'no-store' });
     const d = await r.json();
     if (!r.ok || !d.hourly) throw new Error('Wetterdienst antwortet mit ' + r.status);
-    const s = d.hourly;
+    const s = d.hourly; // Regenrisiko und Menge nennt der Dienst für die Stunde davor. Hier gehören sie zur Stunde, die mit `um` beginnt.
     return { jetzt: { um: d.current.time, grad: d.current.temperature_2m, code: d.current.weather_code, hell: !!d.current.is_day },
-      stunden: s.time.map((um, i) => ({ um, grad: s.temperature_2m[i], regen: s.precipitation_probability[i] ?? 0, uv: s.uv_index[i] ?? 0, code: s.weather_code[i] ?? 3, hell: !!s.is_day[i], feuchte: s.relative_humidity_2m?.[i] ?? null, menge: s.precipitation?.[i] ?? 0, wind: s.wind_speed_10m?.[i] ?? null })) };
+      stunden: s.time.map((um, i) => ({ um, grad: s.temperature_2m[i], regen: s.precipitation_probability[i + 1] ?? s.precipitation_probability[i] ?? 0, uv: s.uv_index[i] ?? 0, code: s.weather_code[i] ?? 3, hell: !!s.is_day[i], feuchte: s.relative_humidity_2m?.[i] ?? null, menge: s.precipitation?.[i + 1] ?? 0, wind: s.wind_speed_10m?.[i] ?? null })) };
   } finally { clearTimeout(wecker); }
 }
 
@@ -24,19 +24,20 @@ export const brauchtSchutz = x => uvWert(x) >= UV_SCHUTZ;
 /** UV zeigen wir bei Sonne. Ab 3 auch bei Wolken, denn dann ist trotzdem Schutz nötig. */
 export const zeigtUV = x => x.hell && (brauchtSchutz(x) || (x.code <= 2 && uvWert(x) >= 1));
 
+const FELD = 3; // Stunden, für die ein Feld auf beiden Wetteransichten gilt
 const stunde = x => +x.um.slice(11, 13);
 const vonTag = (w, tag) => (w?.stunden || []).filter(x => x.um.startsWith(tagKey(tag)));
 
 /**
  * Der Verlauf von der Stunde `ab` bis in die Nacht in höchstens `hoechstens` Feldern: bis 2 Uhr, spät am Abend mindestens sechs Stunden weit.
- * Fasst ein Feld mehrere Stunden zusammen, zählen höchster Regen-, UV- und Wetterwert.
+ * Je Feld zählen höchster Regen-, UV- und Wetterwert der drei Stunden ab der Uhrzeit, wie auf der Wetterseite. So steht zur selben Uhrzeit überall dasselbe.
  */
 export function verlauf(w, tag, ab = 7, hoechstens = 7) {
   const alle = w?.stunden || [], i = alle.findIndex(x => x.um.startsWith(tagKey(tag)) && stunde(x) === ab);
   const l = i < 0 ? [] : alle.slice(i, i + Math.max(26 - ab, 6) + 1);
   const schritt = Math.max(1, Math.ceil(l.length / hoechstens)), felder = [];
   for (let i = 0; i < l.length; i += schritt) {
-    const teil = l.slice(i, i + schritt), hoch = k => Math.max(...teil.map(x => x[k]));
+    const j = alle.indexOf(l[i]), teil = alle.slice(j, j + FELD), hoch = k => Math.max(...teil.map(x => x[k]));
     felder.push({ ...teil[0], stunde: stunde(teil[0]), regen: hoch('regen'), uv: hoch('uv'), code: hoch('code') });
   }
   return felder;
@@ -52,12 +53,13 @@ export function sonnenschutz(w, tag, ab = 0) {
 export function tagesblick(w, tag) {
   const l = vonTag(w, tag);
   if (!l.length) return null;
-  const g = l.map(x => Math.round(x.grad));
+  const g = l.map(x => x.grad);
+  if (w.jetzt?.um?.startsWith(tagKey(tag))) g.push(w.jetzt.grad); // was gerade neben der Uhr steht, liegt immer in der Spanne
   return { min: Math.min(...g), max: Math.max(...g), regen: Math.max(...l.map(x => x.regen)), code: Math.max(...l.map(x => x.code)), hell: true };
 }
 
 /** Der ganze Tag von 0 bis 24 Uhr in Feldern zu je drei Stunden. Es zählen höchster Regen- und Wetterwert. */
-export function rundUmDieUhr(w, tag, schritt = 3) {
+export function rundUmDieUhr(w, tag, schritt = FELD) {
   const felder = [];
   for (let u = 0; u < 24; u += schritt) {
     const teil = vonTag(w, tag).filter(x => stunde(x) >= u && stunde(x) < u + schritt); if (!teil.length) continue;

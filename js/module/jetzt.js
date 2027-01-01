@@ -67,9 +67,9 @@ function routine(teil, ctx) {
     bus.el.hidden = !plan;
     if (plan) bus.update(plan.wahl.slice(0, 2), ctx.daten.kita, { gross: vorn && 2, knapp: !vorn });
     const morgens = teil === 'morgen', tag = plusTage(jetzt(), 1);
-    const l = morgens ? heutigesBriefing(ctx)?.mitbringen || [] : termineAm(ctx.daten.familie?.wert?.termine, tag).filter(x => !istElternsache(x)).slice(0, 3);
+    const l = morgens ? heutigesBriefing(ctx)?.mitbringen || [] : termineAm(ctx.daten.familie?.wert?.termine, tag).filter(x => !istElternsache(x));
     tasche.hidden = !l.length;
-    wennNeu(tasche, l, () => morgens ? [h('h2', {}, 'Mitnehmen'), mitbringen(l)] : [h('h2', {}, 'Morgen'), h('ul', {}, l.map(x => termin(x, tag, ctx)))]);
+    wennNeu(tasche, l, () => morgens ? [h('h2', {}, 'Mitnehmen'), mitbringen(l)] : [h('h2', {}, 'Morgen'), kurzliste(l, tag, ctx, 'kurz')]);
     // Bus, Mitnehmen und Termine gehen vor: Die Wäsche weicht, wenn der Platz fehlt.
     waesche.update(ctx); wechsel.update(); sammel.hidden = false;
     if ([sammel, tasche, bus.el, morgen?.el].some(e => e && laeuftUeber(e))) waesche.el.hidden = true;
@@ -77,15 +77,23 @@ function routine(teil, ctx) {
   } };
 }
 
+/** Unter der Liste steht, wie viele Termine fehlen. Ohne den Satz sähe es so aus, als gäbe es nicht mehr. */
+function zaehle(ul, n) {
+  ul.dataset.rest = n; const p = ul.nextElementSibling; p.hidden = !n;
+  p.textContent = !ul.children.length ? `${n} ${n === 1 ? 'Termin' : 'Termine'}, alle im Kalender` : n === 1 ? 'und 1 weiterer Termin' : `und ${n} weitere Termine`;
+}
+/** Höchstens drei Termine eines Tages, dazu die Zahl der übrigen. */
+function kurzliste(l, tag, ctx, kl) {
+  const ul = h('ul', { class: kl }, l.slice(0, 3).map(x => termin(x, tag, ctx))), p = h('p', { class: 'mehr' });
+  const platz = h('div', {}, ul, p); zaehle(ul, Math.max(0, l.length - 3)); return [...platz.childNodes];
+}
+
 /** Zu viele Termine: ganze Zeilen zeigen und den Rest zählen, statt eine Zeile anzuschneiden. */
 function kuerze(plan) {
-  const mehr = h('p', { class: 'mehr' }); let n = 0;
   while (plan.scrollHeight > plan.clientHeight + 1) {
     const l = [...plan.querySelectorAll('li')].at(-1); if (!l) break;
-    l.remove(); n++; mehr.textContent = n === 1 ? 'und 1 weiterer Termin' : `und ${n} weitere Termine`; plan.append(mehr);
+    const ul = l.parentNode; l.remove(); zaehle(ul, +ul.dataset.rest + 1);
   }
-  const letzte = [...plan.querySelectorAll('ul')].at(-1);
-  if (n && letzte && !letzte.children.length) mehr.textContent = `${n} ${n === 1 ? 'Termin' : 'Termine'}, alle im Kalender`;
 }
 
 // --- Tag und später Abend: Uhr, Termine, Bus ---------------------------------------------------
@@ -103,7 +111,7 @@ function brett(ctx, spaet) {
       if (!t) return [h('h2', {}, 'Heute'), konfig.quelle ? h('p', { class: 'frei' }, 'Kalender wird geladen.') : nichtVerbunden(ctx)];
       const block = (name, tag) => {
         const l = termineAm(t, tag).filter(x => !istElternsache(x) && (x.ganz || new Date(x.bis) > d));
-        return [h('h2', {}, name), l.length ? h('ul', { class: 'liste' }, l.slice(0, 3).map(x => termin(x, tag, ctx))) : h('p', { class: 'frei' }, name === 'Heute' ? 'Heute steht nichts mehr an.' : 'Nichts eingetragen')];
+        return [h('h2', {}, name), l.length ? kurzliste(l, tag, ctx, 'liste') : h('p', { class: 'frei' }, name === 'Heute' ? 'Heute steht nichts mehr an.' : 'Nichts eingetragen')];
       };
       return [vor ? [] : block('Heute', d), block('Morgen', plusTage(d, 1)), vor ? block('Übermorgen', plusTage(d, 2)) : [], standFamilie(q) && h('p', { class: 'alter' }, standFamilie(q))];
     })) kuerze(plan);

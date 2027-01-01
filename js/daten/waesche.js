@@ -54,8 +54,7 @@ export function dazwischen(q, d) {
   if (akut >= 51 && Date.now() - q.stand < 2 * 3600000) return { was: schneit(akut) ? 'Schnee' : 'Regen', in: 0, um: d.getHours() };
   for (let n = 0; n <= BLICK && l[i + n]; n++) {
     const x = l[i + n], danach = l[i + n + 1], um = +x.um.slice(11, 13), dauer = Math.max(0, n - d.getMinutes() / 60);
-    // Menge und Risiko nennt der Wetterdienst für die Stunde davor, deshalb zählt der nächste Eintrag.
-    if (x.code >= 51 || danach?.regen > REGEN_AB || danach?.menge >= 0.1) {
+    if (x.code >= 51 || x.regen > REGEN_AB || x.menge >= 0.1) {
       const schnee = [x, danach].some(y => y && schneit(y.code));
       return { was: schnee ? 'Schnee' : 'Regen', in: dauer, um };
     }
@@ -71,7 +70,7 @@ export function waesche(daten, d) {
   if (!m || z === undefined || m.feuchte > ZU_FEUCHT || trockenkraft(m, balkonwind(daten.wetter, d)) <= drinnen(daten)) return null;
   // Vor der Dämmerung muss sie wieder rein, deshalb eine Stunde früher.
   if (z && z.in < SPERRE + (dunkel ? 1 : 0)) return null;
-  const hinweis = !z ? `Bis ${(d.getHours() + BLICK) % 24} Uhr kein Regen` : dunkel ? `Bis ${z.um - 1} Uhr reinholen` : z.was === 'zu feucht' ? `Ab ${z.um} Uhr zu feucht` : `Ab ${z.um} Uhr ${z.was} möglich`;
+  const hinweis = !z ? `Bis ${(d.getHours() + BLICK) % 24} Uhr wohl trocken` : dunkel ? `Bis ${z.um - 1} Uhr reinholen` : z.was === 'zu feucht' ? `Ab ${z.um} Uhr zu feucht` : `Ab ${z.um} Uhr ${z.was} möglich`;
   return { art: 'ja', titel: 'Wäsche jetzt raus', zeilen: [hinweis], messwert: m };
 }
 

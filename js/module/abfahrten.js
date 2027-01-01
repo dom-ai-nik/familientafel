@@ -28,7 +28,7 @@ export function zeile(a, { gross = false, zeigeHalt = true, knapp = false } = {}
   return h('li', { class: `fahrt${gross ? ' vorn' : ''}${a.aus ? ' aus' : ''}${!a.aus && minBis(losgehen(a)) <= 0 ? ' eilig' : ''}` },
     h('span', { class: `linie${unsere(a) ? ' unsere' : istZug(a) ? ' zug' : ''}`, 'data-art': a.art }, a.linie),
     h('span', { class: 'wohin' }, h('b', {}, zeigeHalt ? HALTE[a.halt].name : a.ziel), h('small', {}, zeigeHalt ? `nach ${a.ziel}` : a.steig ? `Steig ${a.steig}` : '')),
-    h('span', { class: 'wann' }, h('b', {}, uhrzeit(new Date(a.ab))), h('small', {}, a.aus ? 'fällt aus' : a.spaet > 0 ? `${a.spaet} Min. später` : a.live ? 'pünktlich' : 'geplant')),
+    h('span', { class: 'wann' }, h('b', {}, uhrzeit(new Date(a.ab))), h('small', {}, a.aus ? 'fällt aus' : a.spaet > 0 ? `${a.spaet} Min. später` : a.spaet < 0 ? `${-a.spaet} Min. früher` : a.live ? 'pünktlich' : 'geplant')),
     !a.aus && !knapp && h('span', { class: 'los' }, losText(a, gross)));
 }
 const sig = (liste, extra = '') => liste.map(a => [a.linie, a.ab, a.aus, a.live, losText(a)].join()).join('|') + extra;
