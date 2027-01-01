@@ -6,6 +6,8 @@ export const HALTE = {
   altplauen: { id: '33000157', name: 'Altplauen' },
 };
 export const nachLoebtau = a => /Löbtau/.test(a.ziel);
+/** S-Bahn und Regionalbahn, also kein Bus. */
+export const istZug = a => a.art === 'SuburbanRailway' || a.art === 'Train' || /^(S|RB|RE)\s?\d/.test(a.linie);
 /** Ab Altplauen zählt nur die 160. 62, 63 und 85 fahren auch ab S-Bahnhof Plauen, der näher liegt. */
 export const einstieg = a => a.halt !== 'altplauen' || a.linie === '160';
 
@@ -25,7 +27,7 @@ export async function holeAbfahrten(halt, ab = null) {
     if (d.Status?.Code !== 'Ok') throw new Error('VVO meldet ' + d.Status?.Code);
     return (d.Departures || []).map(x => {
       const plan = zeit(x.ScheduledTime), echt = zeit(x.RealTime);
-      return { halt, linie: x.LineName, ziel: x.Direction, art: x.Mot, steig: x.Platform?.Name || '', plan: +plan, ab: +(echt || plan), live: !!echt,
+      return { halt, linie: x.LineName, ziel: (x.Direction || '').replace(/,?\s*Hauptbahnhof/, ' Hbf'), art: x.Mot, steig: x.Platform?.Name || '', plan: +plan, ab: +(echt || plan), live: !!echt,
         spaet: echt ? Math.round((echt - plan) / 60000) : 0, aus: /cancel/i.test(x.State || '') };
     }).filter(a => a.ab).sort((a, b) => a.ab - b.ab);
   } finally { clearTimeout(wecker); }

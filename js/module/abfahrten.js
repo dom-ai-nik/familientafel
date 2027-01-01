@@ -1,7 +1,7 @@
 // Abfahrten: beide Haltestellen, dazu die Bausteine für den Startbildschirm.
 import { h, wennNeu, jetzt, uhrzeit, um, minBis, nMinuten } from '../kern.js';
 import { konfig, hatDienst } from '../konfig.js';
-import { HALTE, nachLoebtau, einstieg, erreichbar } from '../daten/abfahrten.js';
+import { HALTE, nachLoebtau, einstieg, istZug, erreichbar } from '../daten/abfahrten.js';
 
 /** Wann muss ich losgehen, damit ich diesen Bus kriege? */
 export const losgehen = a => new Date(a.ab - konfig.weg[a.halt] * 60000);
@@ -26,7 +26,7 @@ const losText = (a, kurz) => { const m = minBis(losgehen(a)); return m > 0 ? `in
 /** Eine Zeile der Tafel. */
 export function zeile(a, { gross = false, zeigeHalt = true, knapp = false } = {}) {
   return h('li', { class: `fahrt${gross ? ' vorn' : ''}${a.aus ? ' aus' : ''}${!a.aus && minBis(losgehen(a)) <= 0 ? ' eilig' : ''}` },
-    h('span', { class: `linie${unsere(a) ? ' unsere' : ''}`, 'data-art': a.art }, a.linie),
+    h('span', { class: `linie${unsere(a) ? ' unsere' : istZug(a) ? ' zug' : ''}`, 'data-art': a.art }, a.linie),
     h('span', { class: 'wohin' }, h('b', {}, zeigeHalt ? HALTE[a.halt].name : a.ziel), h('small', {}, zeigeHalt ? `nach ${a.ziel}` : a.steig ? `Steig ${a.steig}` : '')),
     h('span', { class: 'wann' }, h('b', {}, uhrzeit(new Date(a.ab))), h('small', {}, a.aus ? 'fällt aus' : a.spaet > 0 ? `${a.spaet} Min. später` : a.live ? 'pünktlich' : 'geplant')),
     !a.aus && !knapp && h('span', { class: 'los' }, losText(a, gross)));
@@ -64,8 +64,8 @@ export default {
       update() {
         zeit.textContent = uhrzeit(jetzt());
         for (const k of ['plauen', 'altplauen']) {
-          const q = ctx.daten[k], l = erreichbar(q?.wert || [], konfig.weg).filter(a => einstieg(a) && (alle || k === 'altplauen' || nachLoebtau(a))); // die 160 immer in beide Richtungen
-          t[k].update(l.slice(0, 7), q, { zeigeHalt: false });
+          const q = ctx.daten[k], l = erreichbar(q?.wert || [], konfig.weg).filter(a => einstieg(a) && (alle || k === 'altplauen' || istZug(a) || nachLoebtau(a))); // die 160 und die Züge immer in beide Richtungen
+          t[k].update(l.slice(0, innerHeight > innerWidth ? (k === 'plauen' ? 8 : 5) : 7), q, { zeigeHalt: false });
         }
       } };
   },
