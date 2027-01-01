@@ -4,7 +4,7 @@ import { konfig, phase, verbinde } from './konfig.js';
 import { ablauf } from './daten/ablauf.js';
 import { ZEICHEN } from './bilder.js';
 import { holeAbfahrten } from './daten/abfahrten.js';
-import { holeFamilie, liesCode } from './daten/familie.js';
+import { holeFamilie, liesCode, mitGewesen } from './daten/familie.js';
 import { holeWetter } from './daten/wetter.js';
 import { holeLeine } from './daten/waesche.js';
 import { waescheruf } from './module/waesche.js';
@@ -69,6 +69,7 @@ const ctx = {
     try {
       const wert = await QUELLEN[k].hole();
       if (daten[k] !== q) return false; // Uhr wurde inzwischen verstellt
+      if (wert && k === 'familie') mitGewesen(wert, q.wert, q.stand);
       if (wert) { Object.assign(q, { wert, stand: Date.now(), fehler: null, versuche: 0 }); if (QUELLEN[k].merken) speicher.schreib('daten.' + k, { wert, stand: q.stand }); if (k === 'familie') uebernimmNamen(wert.kinder); }
       return !!wert;
     } catch (e) {
@@ -113,7 +114,7 @@ function wacheAuf() {
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-const FASSUNG = '1.13.2'; // muss zu version.json passen
+const FASSUNG = '1.14.0'; // muss zu version.json passen
 async function pruefeFassung(sofort = false) {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;

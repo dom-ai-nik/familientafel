@@ -555,3 +555,25 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 .mitbringen,.punkte ul{display:block}.mitbringen li,.punkte li,.feld p,.briefing h1{overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:10 4 4}.briefing h1{hyphens:manual}
 .feld .mitbringen li+li{margin-top:var(--a5)}.feld .frei{padding-left:var(--a8);padding-right:var(--a8)}
 .mit .mitbringen li{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.sammel.eng .mitbringen li{-webkit-line-clamp:1}
+/* ===== Kalender: eine volle Woche auf einer Seite. data-dichte d0 bis d2 wird enger, bis alles passt. ===== */
+.kalender .leiste h1{white-space:nowrap;font-size:1.7rem}.kw{font-weight:300}.kalender .leiste .knopf[aria-pressed=true]{background:var(--tinte);color:var(--grund)}
+.kalender .tage{grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--a8);overflow:hidden;border-radius:0}
+.kalender .tag{padding:var(--a13) var(--a8);overflow:hidden;min-height:0;min-width:0}.kalender .tag h2{font-size:1.4rem;margin:0 0 var(--a13);padding:0 var(--a5)}.kalender .tag h2 small{font-size:1.06rem}
+.kalender .tag .frei{font-size:1.1rem;padding:0 var(--a5)}.tag.vorbei h2,.tag.vorbei ul,.tag.vorbei p,.tag.vorbei .rest{opacity:.62}
+.kalender .termin{padding-right:var(--a8);margin-bottom:var(--a5)}.kalender .termin b{overflow-wrap:anywhere;hyphens:auto;hyphenate-limit-chars:8 4 4}
+.kalender .rest{display:block;width:100%;min-height:2.2rem;padding:var(--a3) var(--a8);border-radius:var(--rf);font:700 1.06rem Figtree,sans-serif;text-align:left;color:inherit}.kalender .rest[hidden]{display:none}
+.tage:not([data-dichte=d0]) .termin{padding-top:var(--a5);padding-bottom:var(--a5)}
+@media(min-aspect-ratio:1301/1000){.kalender .termin b{font-size:1.15rem;line-height:1.2}.kalender .termin small,.kalender .termin .zeit{font-size:1.06rem}
+.tage:not([data-dichte=d0]) .termin b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.tage:not([data-dichte=d0]) .termin small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tage[data-dichte=d2] .termin b{-webkit-line-clamp:1}.tage[data-dichte=d2] .termin small{display:none}}
+@media(max-aspect-ratio:13/10) and (min-width:561px){
+.kalender .tage{grid-template-columns:minmax(0,1fr)}.kalender .tag{grid-template-columns:9.5rem minmax(0,1fr);padding:var(--a8)}.kalender .tag h2{margin:var(--a3) 0 0;font-size:1.5rem;line-height:1.15}.kalender .tag .frei{padding:var(--a5) var(--a8)}
+.kalender .termin{margin-bottom:var(--a5)}.kalender .tag .termin{grid-template-columns:6.2rem minmax(0,1fr)}.kalender .tag .termin .zeit,.kalender .tag .termin b{font-size:1.25rem}
+.kalender .rest{grid-column:2;min-height:1.9rem}
+.tage:not([data-dichte=d0]) .tag .termin{grid-template-columns:6.2rem minmax(0,1fr) auto;align-items:baseline;padding-top:var(--a3);padding-bottom:var(--a3);margin-bottom:var(--a3)}
+.tage:not([data-dichte=d0]) .tag .termin .zeit{grid-row:1}.tage:not([data-dichte=d0]) .tag .termin small{grid-column:3;grid-row:1;max-width:9.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tage[data-dichte=d2] .tag .termin b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tage[data-dichte=d2] .tag{padding-top:var(--a5);padding-bottom:var(--a5)}.tage[data-dichte=d2]{gap:var(--a5)}
+}
+.kalender .tage.einzeln{grid-template-columns:minmax(0,1fr);overflow:auto}.tage.einzeln .tag{overflow:auto}
+@media(max-width:560px){.kalender .tage{grid-template-columns:minmax(0,1fr)}.kalender .leiste h1{white-space:normal}}
+[data-licht=abend] .kalender .tag.heute{background:#3a4453}.tage:not(.einzeln) .tag{cursor:pointer}
