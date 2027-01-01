@@ -26,7 +26,7 @@ small{font-size:inherit} [hidden]{display:none!important}
 
 /* Leiste */
 nav{display:flex;background:var(--leiste);color:var(--leistetext);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;height:5.25rem;display:flex;align-items:center;justify-content:center;gap:.75rem;font:700 1.35rem Figtree,sans-serif}
+nav button{flex:1;height:5.25rem;display:flex;align-items:center;justify-content:center;gap:var(--a13);font:700 1.35rem Figtree,sans-serif}
 nav svg{width:2.1rem;height:2.1rem;flex:none}
 nav button[aria-current]{background:var(--grund);color:var(--tinte)}
 nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} nav button:last-child svg{width:1.8rem}
@@ -34,12 +34,12 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 
 /* Kinderspuren */
 .spuren{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;height:100%}
-.spur{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:1.6rem 1.75rem 1.4rem;background:var(--k1);transition:background .6s}
+.spur{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:var(--a21) var(--a34) var(--a21);background:var(--k1);transition:background .6s}
 .spur[data-kind="2"]{background:var(--k2)}
 .spur header{padding-right:4.5rem}
 .spur h2{font-size:2.6rem}
 .rest{font:400 1.35rem/1.3 Figtree,sans-serif}
-.mitte{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4rem}
+.mitte{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--a8)}
 .schritt{position:relative;height:min(18rem,44vh);aspect-ratio:1;border-radius:50%;background:var(--scheibe);touch-action:none;transition:transform .15s}
 [data-licht=abend] .schritt{background:#6d5c48} [data-licht=abend] .spur[data-kind="2"] .schritt{background:#6a5a87}
 .schritt .bild{position:absolute;inset:17%}
@@ -51,15 +51,15 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .start .mitte{container-type:size}.start .schritt{height:min(18rem,100cqh - 6rem)}.start .szene{height:min(17rem,100cqh - 6rem)}
 .gross{font:700 2.7rem/1.15 Figtree,sans-serif}
 .hinweis{font:400 1.25rem/1.35 Figtree,sans-serif;min-height:1.4em}
-.vorlesen{position:absolute;top:1.5rem;right:1.6rem;width:4rem;height:4rem;padding:.95rem;border-radius:50%;background:var(--tinte);color:var(--k1)}
+.vorlesen{position:absolute;top:var(--a21);right:var(--a21);width:4rem;height:4rem;padding:.95rem;border-radius:50%;background:var(--tinte);color:var(--k1)}
 .spur[data-kind="2"] .vorlesen{color:var(--k2)}
 .szene{height:min(17rem,40vh);aspect-ratio:320/272}
 .spur.klein .szene{width:100%;height:auto;aspect-ratio:1}
 .spur.klein header{padding-right:0}.klein .gross{font-size:1.9rem}.klein .rest{visibility:hidden}
 
 .weg{position:relative;padding-top:4.1rem}
-.figur{position:absolute;top:0;left:calc(var(--ort)*100%);width:4.4rem;height:4.4rem;margin-left:-2.2rem;transition:left 1.1s cubic-bezier(.4,0,.2,1)}
-.steine{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:center;justify-items:center;border-top:.4rem solid var(--tinte);padding-top:.75rem}
+.figur{position:absolute;top:0;left:calc(var(--ort)*100%);width:4.4rem;height:4.4rem;margin-left:calc(-1*var(--a34));transition:left 1.1s cubic-bezier(.4,0,.2,1)}
+.steine{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:center;justify-items:center;border-top:.4rem solid var(--tinte);padding-top:var(--a13)}
 [data-licht=abend] .steine{border-color:#0f0c0a}
 .stein,.ende{position:relative;width:min(3.9rem,92%);aspect-ratio:1}
 .stein{padding:.45rem;border-radius:50%}
@@ -70,24 +70,24 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .stein.haelt{background:color-mix(in srgb,var(--tinte) 25%,transparent);transition:background 1.2s}
 
 /* Wetter */
-.wetterband{background:var(--grund);border-top:.25rem solid var(--tinte);padding:.65rem 1.4rem .7rem}
-.wetterband h2{font-size:1.5rem;margin-bottom:.3rem}
-.bandzeile{display:flex;gap:.7rem;align-items:stretch}.bandzeile.leer{height:0}
+.wetterband{background:var(--grund);border-top:.25rem solid var(--tinte);padding:var(--a13) var(--a21) var(--a13)}
+.wetterband h2{font-size:1.5rem;margin-bottom:var(--a5)}
+.bandzeile{display:flex;gap:var(--a13);align-items:stretch}.bandzeile.leer{height:0}
 .stunden{flex:1;padding:0;list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-.stunden li{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;align-items:center;column-gap:.35rem;line-height:1.05;padding:0 .2rem}
+.stunden li{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;align-items:center;column-gap:var(--a5);line-height:1.05;padding:0 var(--a3)}
 .stunden li+li{border-left:2px solid var(--linie)}
 .stunden .um{grid-column:1/3;font-size:1.1rem;color:var(--leise);white-space:nowrap}
 .stunden .wbild{width:2.9rem;height:2.9rem}.stunden b{font-size:1.8rem;font-variant-numeric:tabular-nums}
-.werte{grid-column:1/3;display:flex;align-items:center;justify-content:center;gap:.25rem;min-height:1.6rem}
-.regen{display:inline-flex;align-items:center;gap:.25rem;font-weight:700;font-size:1.12rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.werte{grid-column:1/3;display:flex;align-items:center;justify-content:center;gap:var(--a5);min-height:1.6rem}
+.regen{display:inline-flex;align-items:center;gap:var(--a5);font-weight:700;font-size:1.12rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tropfen{position:relative;width:.95rem;height:1.2rem;flex:none}.tropfen path{fill:var(--grund);stroke:var(--tinte);stroke-width:2.6;stroke-linejoin:round}
 .voll{position:absolute;inset:0;clip-path:inset(var(--leer) 0 0 0)}.voll path{fill:var(--p2)}
-.uv{font-weight:700;font-size:1rem;padding:.08rem .35rem;border-radius:.3rem;box-shadow:inset 0 0 0 2px var(--linie);white-space:nowrap}.uv.schutz{background:var(--sonne);color:#1b2a41;box-shadow:none}
-.creme{height:100%;width:13.2rem;display:flex;align-items:center;gap:.6rem;background:var(--sonne);color:#1b2a41;border-radius:.4rem;padding:.3rem .5rem;line-height:1.15}
+.uv{font-weight:700;font-size:1rem;padding:var(--a1) var(--a5);border-radius:.3rem;box-shadow:inset 0 0 0 2px var(--linie);white-space:nowrap}.uv.schutz{background:var(--sonne);color:#1b2a41;box-shadow:none}
+.creme{height:100%;width:13.2rem;display:flex;align-items:center;gap:var(--a8);background:var(--sonne);color:#1b2a41;border-radius:.4rem;padding:var(--a5) var(--a8);line-height:1.15}
 .creme b,.creme span{display:block}.creme b{font:700 1.2rem Figtree,sans-serif}.creme p span{font-size:1.12rem;font-weight:700;white-space:nowrap}
 .tube{width:3.3rem;height:3.3rem;flex:none;--pi:#1b2a41;--pw:#fff;--p1:#f2664f;--p3:#ffe48a}
 [data-licht=abend] .wetterband,[data-licht=abend] .morgenwetter{--pi:#f3dfc1;--pw:#6b5a49;--p3:#d6a94a}
-.morgenwetter .wbild{width:4.4rem;height:4.4rem}.morgenwetter .wetter p>span{display:inline-flex;margin-right:.7rem}.morgenwetter .creme{margin-top:.7rem;width:auto;height:auto}
+.morgenwetter .wbild{width:4.4rem;height:4.4rem}.morgenwetter .wetter p>span{display:inline-flex;margin-right:var(--a13)}.morgenwetter .creme{margin-top:var(--a13);width:auto;height:auto}
 
 /* Start am Morgen und am Abend */
 .start{display:grid;grid-template-columns:minmax(0,1fr) 21.5rem;grid-template-rows:minmax(0,1fr) auto}
@@ -96,7 +96,7 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .start .spuren:has(.klein:last-child){grid-template-columns:minmax(0,1fr) 15rem}
 .start .spuren:has(.klein)>*{grid-row:1}
 .seite .tafel{flex:none}.mit{min-height:0;overflow:hidden}
-.seite{display:flex;flex-direction:column;gap:.9rem;padding:1.4rem 1.4rem 1rem;overflow:hidden;background:var(--grund)}
+.seite{display:flex;flex-direction:column;gap:var(--a13);padding:var(--a21) var(--a21) var(--a13);overflow:hidden;background:var(--grund)}
 .uhrblock{display:grid;justify-items:center}
 .zeigeruhr{width:14.5rem;aspect-ratio:1}
 .start.busvorn{grid-template-columns:minmax(0,1fr) 28rem}.busvorn .uhrblock{grid-template-columns:9.5rem 1fr;align-items:center}.busvorn .zeigeruhr{width:9.5rem}.busvorn .digital{font-size:4.6rem}.busvorn .tafel h2{font-size:1.8rem}
@@ -107,13 +107,13 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .ziffern text{font:700 19px Figtree,sans-serif;fill:var(--tinte);text-anchor:middle}
 .std,.min{stroke:var(--tinte);stroke-linecap:round;fill:none}.std{stroke-width:9}.min{stroke-width:5.5}.nabe{fill:var(--tinte)}
 .digital{font:700 3.3rem/1 Figtree,sans-serif;font-variant-numeric:tabular-nums}
-.mit{border-top:3px solid var(--tinte);padding-top:.7rem}
-.mit h2,.tafel h2{font-size:1.5rem}.mit h2{margin-bottom:.4rem}.mit .termin b,.mit .termin .zeit{font-size:1.2rem}
+.mit{border-top:3px solid var(--tinte);padding-top:var(--a13)}
+.mit h2,.tafel h2{font-size:1.5rem}.mit h2{margin-bottom:var(--a8)}.mit .termin b,.mit .termin .zeit{font-size:1.2rem}
 
 /* Abfahrten */
-.tafel{display:flex;flex-direction:column;gap:.5rem;min-height:0}
+.tafel{display:flex;flex-direction:column;gap:var(--a8);min-height:0}
 .fahrten{overflow:hidden}
-.fahrt{display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto;column-gap:.8rem;align-items:center;padding:.55rem 0;border-top:2px solid var(--linie);line-height:1.15}
+.fahrt{display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto;column-gap:var(--a13);align-items:center;padding:var(--a8) 0;border-top:2px solid var(--linie);line-height:1.15}
 .linie{display:grid;place-items:center;height:2.5rem;border-radius:.35rem;background:var(--tinte);color:var(--grund);font-weight:700;font-size:1.5rem}
 .linie[data-art=SuburbanRailway],.linie[data-art=Train]{border-radius:1.25rem;font-size:1.25rem}
 .wohin b,.wann b{display:block}.wohin b{font-size:1.25rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -121,72 +121,72 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .wohin small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wann{text-align:right;font-variant-numeric:tabular-nums}.wann b{font-size:1.6rem}
 .los{grid-column:2/4;font-weight:700;font-size:1.15rem}
-.eilig .los{background:var(--hinweis);color:var(--pi);justify-self:start;padding:.1rem .6rem;border-radius:.3rem;margin-top:.2rem}
-.fahrt.vorn{grid-template-columns:5rem minmax(0,1fr) auto;padding:.8rem 0}.fahrt.vorn .linie{height:3.4rem;font-size:2.4rem}.fahrt.vorn .wann b{font-size:2.6rem;line-height:1}.fahrt.vorn .wohin b{font-size:1.5rem}
-.fahrt.vorn .los{grid-column:1/4;font-size:2rem;line-height:1.2;margin-top:.4rem}
+.eilig .los{background:var(--hinweis);color:var(--pi);justify-self:start;padding:var(--a2) var(--a8);border-radius:.3rem;margin-top:var(--a3)}
+.fahrt.vorn{grid-template-columns:5rem minmax(0,1fr) auto;padding:var(--a13) 0}.fahrt.vorn .linie{height:3.4rem;font-size:2.4rem}.fahrt.vorn .wann b{font-size:2.6rem;line-height:1}.fahrt.vorn .wohin b{font-size:1.5rem}
+.fahrt.vorn .los{grid-column:1/4;font-size:2rem;line-height:1.2;margin-top:var(--a8)}
 .aus b{text-decoration:line-through}.aus small{color:var(--warn)}
 .alter{color:var(--warn);font-weight:700;line-height:1.25}.alt .fahrten{opacity:.55}
-.leer,.frei{color:var(--leise);padding:.5rem 0;font-size:1.25rem}
+.leer,.frei{color:var(--leise);padding:var(--a8) 0;font-size:1.25rem}
 
 /* Tag */
 .brett{display:grid;grid-template-columns:22rem minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.brett>.zeitfeld{grid-row:1/3}.brett>.wetterband{grid-column:2/4}
-.zeitfeld{background:var(--tinte);color:var(--grund);padding:1.35rem 1.8rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center}
+.zeitfeld{background:var(--tinte);color:var(--grund);padding:var(--a21) var(--a34);display:flex;flex-direction:column;align-items:center;gap:var(--a5);text-align:center}
 [data-licht=abend] .zeitfeld{background:var(--flaeche);color:var(--tinte)}
 .uhrteil,.infoteil{display:contents}.zeitfeld .datum b{font-weight:700}
 .zeitfeld .zeigeruhr{width:16rem}
 .zeitfeld .digital{font-size:6.4rem;line-height:1}
-.zeitfeld .datum{font:700 1.5rem Figtree,sans-serif;margin-bottom:.8rem}
+.zeitfeld .datum{font:700 1.5rem Figtree,sans-serif;margin-bottom:var(--a13)}
 .zeitfeld .wetter{margin-top:auto;width:100%}
-.plan,.brett .tafel{padding:1.4rem 1.8rem;overflow:hidden}
+.plan,.brett .tafel{padding:var(--a21) var(--a34);overflow:hidden}
 .brett .tafel{border-left:2px solid var(--linie)}
-.plan h2,.brett .tafel h2{font-size:2rem;margin-bottom:.6rem}.plan h2:not(:first-child){margin-top:1.3rem}
-.brett .fahrt{padding:.65rem 0}
-.termin{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.8rem;padding:.55rem .8rem;margin-bottom:.5rem;background:var(--flaeche);border-radius:.4rem;box-shadow:inset .5rem 0 0 var(--kal);padding-left:1.2rem;line-height:1.25}
+.plan h2,.brett .tafel h2{font-size:2rem;margin-bottom:var(--a8)}.plan h2:not(:first-child){margin-top:var(--a21)}
+.brett .fahrt{padding:var(--a13) 0}
+.termin{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--a13);padding:var(--a8) var(--a13);margin-bottom:var(--a8);background:var(--flaeche);border-radius:.4rem;box-shadow:inset .5rem 0 0 var(--kal);padding-left:var(--a21);line-height:1.25}
 .termin b{font-size:1.35rem;overflow-wrap:anywhere;grid-row:1;grid-column:1}.termin .zeit{grid-row:1;grid-column:2;font-weight:700;font-size:1.35rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .termin small{grid-column:1/3;color:var(--leise)}
 [data-kal="0"]{--kal:var(--kal0)}[data-kal="1"]{--kal:var(--kal1)}[data-kal="2"]{--kal:var(--kal2)}[data-kal="3"]{--kal:var(--kal3)}[data-kal="4"]{--kal:var(--kal4)}
-.wetter{display:flex;align-items:center;gap:1rem;text-align:left}
+.wetter{display:flex;align-items:center;gap:var(--a13);text-align:left}
 .wbild{width:5rem;height:5rem;flex:none}.wetter b{display:block;font-size:1.6rem}.wetter span{font-size:1.15rem}
 .zeitfeld .wbild{--pi:#fff;--pw:#8fa2bd}
 
-.waesche{display:flex;align-items:center;gap:1rem;text-align:left;border-radius:1rem;padding:0 .5rem;line-height:1.2}
-.waesche b{display:block;font:700 1.35rem/1.15 Figtree,sans-serif;margin-bottom:.15rem}.waesche span{display:block;font-size:1.15rem}.waesche small{display:block;font-size:1.02rem;opacity:.85;margin-top:.15rem}
+.waesche{display:flex;align-items:center;gap:var(--a13);text-align:left;border-radius:1rem;padding:0 var(--a8);line-height:1.2}
+.waesche b{display:block;font:700 1.35rem/1.15 Figtree,sans-serif;margin-bottom:var(--a2)}.waesche span{display:block;font-size:1.15rem}.waesche small{display:block;font-size:1.02rem;opacity:.85;margin-top:var(--a2)}
 .waesche .leinenbild{width:4.4rem;height:4.4rem;flex:none}
-.waesche[data-art=ja]{background:var(--kal2);color:var(--pi)}.waesche[data-art=ja]{padding-top:.6rem;padding-bottom:.6rem}
+.waesche[data-art=ja]{background:var(--kal2);color:var(--pi)}.waesche[data-art=ja]{padding-top:var(--a8);padding-bottom:var(--a8)}
 /* Wetter und Wäsche untereinander: Symbole und Texte beginnen auf derselben Linie. Farbig unterlegt ist nur Wäsche, die raus kann. */
-.zeitfeld .waesche{width:100%;margin-top:auto;padding:0}.zeitfeld .wetter:not([hidden])+.waesche{margin-top:.9rem}
+.zeitfeld .waesche{width:100%;margin-top:auto;padding:0}.zeitfeld .wetter:not([hidden])+.waesche{margin-top:var(--a13)}
 .zeitfeld .wbild,.zeitfeld .waesche .leinenbild{width:4.4rem;height:4.4rem}.zeitfeld .wetter b,.zeitfeld .waesche b{font-size:1.45rem}.zeitfeld .wetter{line-height:1.2}
-.zeitfeld .waesche[data-art=ja]{width:calc(100% + 1.4rem);margin-left:-.7rem;margin-right:-.7rem;padding:.6rem .7rem}
+.zeitfeld .waesche[data-art=ja]{width:calc(100% + 2*var(--a13));margin-left:calc(-1*var(--a13));margin-right:calc(-1*var(--a13));padding:var(--a8) var(--a13)}
 
 /* Kalender, Bus, Heute */
 .kalender,.bus,.kinder{display:grid;grid-template-rows:auto minmax(0,1fr)}
-.kinder .schritt{height:min(14.5rem,36vh)}.kinder .szene{height:min(13rem,33vh)}.kinder .spur{padding-top:1.1rem;padding-bottom:1rem}.kinder .umschalter{padding:.8rem 1.6rem}.kinder .vorlesen{top:1rem}
+.kinder .schritt{height:min(14.5rem,36vh)}.kinder .szene{height:min(13rem,33vh)}.kinder .spur{padding-top:var(--a21);padding-bottom:var(--a13)}.kinder .umschalter{padding:var(--a13) var(--a21)}.kinder .vorlesen{top:var(--a13)}
 .kalender{grid-template-rows:auto auto minmax(0,1fr)}
-.leiste,.umschalter{display:flex;align-items:center;gap:1rem}
-.leiste{padding:1.2rem 1.6rem}.leiste h1{font-size:2rem}.leiste .leise{margin-left:auto}
-.kalender .alter{padding:0 1.6rem .8rem}
+.leiste,.umschalter{display:flex;align-items:center;gap:var(--a13)}
+.leiste{padding:var(--a21) var(--a21)}.leiste h1{font-size:2rem}.leiste .leise{margin-left:auto}
+.kalender .alter{padding:0 var(--a21) var(--a13)}
 .tage{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--linie);grid-row:3;overflow:auto}
-.tag{padding:1.2rem 1rem;border-left:2px solid var(--linie)}.tag:first-child{border-left:0}
-.tag h2{font-size:1.6rem;margin-bottom:1rem}.tag h2 small{display:block;font:500 1.15rem Figtree,sans-serif;color:var(--leise)}
+.tag{padding:var(--a21) var(--a13);border-left:2px solid var(--linie)}.tag:first-child{border-left:0}
+.tag h2{font-size:1.6rem;margin-bottom:var(--a13)}.tag h2 small{display:block;font:500 1.15rem Figtree,sans-serif;color:var(--leise)}
 .tag.heute{background:var(--flaeche)}.tag.heute .termin{background:var(--grund)}
 .tag .termin{grid-template-columns:1fr}.tag .termin .zeit{grid-column:1;grid-row:auto;font-size:1.15rem}.tag .termin b{grid-row:auto;font-size:1.2rem}.tag .termin small{grid-column:1}
-.umschalter{padding:1.2rem 1.6rem;gap:0}
-.umschalter button{padding:.7rem 1.5rem;border:3px solid var(--tinte);font:700 1.25rem Figtree,sans-serif;min-height:3.25rem}
+.umschalter{padding:var(--a21) var(--a21);gap:0}
+.umschalter button{padding:var(--a13) var(--a21);border:3px solid var(--tinte);font:700 1.25rem Figtree,sans-serif;min-height:3.25rem}
 .umschalter button:first-child{border-radius:.5rem 0 0 .5rem}.umschalter button:last-child{border-radius:0 .5rem .5rem 0;border-left:0}
 .umschalter [aria-pressed=true]{background:var(--tinte);color:var(--grund)}
 .zwei{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--linie)}
-.zwei .tafel{padding:1.3rem 1.6rem;overflow:auto}.zwei .tafel+.tafel{border-left:2px solid var(--linie)}
+.zwei .tafel{padding:var(--a21) var(--a21);overflow:auto}.zwei .tafel+.tafel{border-left:2px solid var(--linie)}
 .zwei .tafel h2{font-size:1.9rem}.zwei .fahrten{overflow:auto}
 .zwei .fahrt{grid-template-columns:4rem minmax(0,1fr) auto 11.5rem}.zwei .los{grid-column:4;justify-self:end;text-align:right}
-.briefing{padding:2rem 2.2rem;display:flex;flex-direction:column;gap:.4rem;overflow:auto}
-.briefing h1{font-size:4.5rem;line-height:1.1;text-wrap:pretty;margin-bottom:.6rem}.datum{font-size:1.35rem}
-.felder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem;margin-top:auto;padding-top:1.8rem}
-.feld{border-top:.4rem solid var(--tinte);padding-top:1rem}.feld h2{font-size:1.7rem;margin-bottom:.9rem}
-.wetterfeld .wbild{width:7rem;height:7rem}.rat{font:400 1.35rem/1.4 Figtree,sans-serif;margin-top:.9rem}
-.mitbringen li{font:400 1.35rem/1.35 Figtree,sans-serif;padding:.35rem 0}.mit .mitbringen li{padding:.2rem 0}
-.leerbild{padding:1.5rem 0;display:grid;gap:1rem;justify-items:start;font-size:1.35rem}
-.tage>.leerbild{grid-column:1/-1;padding:1.6rem}.briefing .leerbild{margin:auto}
-.knopf{background:var(--tinte);color:var(--grund);font:700 1.15rem Figtree,sans-serif;padding:.75rem 1.3rem;border-radius:.5rem;min-height:3rem}
+.briefing{padding:var(--a34) var(--a34);display:flex;flex-direction:column;gap:var(--a8);overflow:auto}
+.briefing h1{font-size:4.5rem;line-height:1.1;text-wrap:pretty;margin-bottom:var(--a8)}.datum{font-size:1.35rem}
+.felder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--a34);margin-top:auto;padding-top:var(--a34)}
+.feld{border-top:.4rem solid var(--tinte);padding-top:var(--a13)}.feld h2{font-size:1.7rem;margin-bottom:var(--a13)}
+.wetterfeld .wbild{width:7rem;height:7rem}.rat{font:400 1.35rem/1.4 Figtree,sans-serif;margin-top:var(--a13)}
+.mitbringen li{font:400 1.35rem/1.35 Figtree,sans-serif;padding:var(--a5) 0}.mit .mitbringen li{padding:var(--a3) 0}
+.leerbild{padding:var(--a21) 0;display:grid;gap:var(--a13);justify-items:start;font-size:1.35rem}
+.tage>.leerbild{grid-column:1/-1;padding:var(--a21)}.briefing .leerbild{margin:auto}
+.knopf{background:var(--tinte);color:var(--grund);font:700 1.15rem Figtree,sans-serif;padding:var(--a13) var(--a21);border-radius:.5rem;min-height:3rem}
 .knopf.leise{background:none;color:var(--tinte);box-shadow:inset 0 0 0 3px var(--tinte)}.knopf.leise[aria-pressed=true]{background:var(--flaeche)}
 .rund{width:3.25rem;height:3.25rem;padding:.7rem;border-radius:50%;background:var(--flaeche);flex:none}
 
@@ -195,46 +195,46 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .eltern{overflow:auto;user-select:text;-webkit-user-select:text}
 .eltern .leiste{justify-content:space-between;position:sticky;top:0;background:var(--grund);z-index:1;border-bottom:2px solid var(--linie)}
 .bloecke{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
-.block{padding:1.4rem 1.6rem;display:grid;gap:.9rem;justify-items:start}.block h2{font-size:1.6rem}.block h3{font-size:1.2rem;margin:.6rem 0}
+.block{padding:var(--a21) var(--a21);display:grid;gap:var(--a13);justify-items:start}.block h2{font-size:1.6rem}.block h3{font-size:1.2rem;margin:var(--a8) 0}
 .bloecke>*{border-left:2px solid var(--linie)}.spalte .block+.block{border-top:2px solid var(--linie)}
 .block>*{max-width:100%}.block>.einstellung,.block>div:not(.figuren,.proben){width:100%}
-.einstellung{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
-.einstellung .umschalter{padding:0}.einstellung .umschalter button{padding:.4rem 1rem;font-size:1.1rem}
+.einstellung{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--a8) var(--a13)}
+.einstellung .umschalter{padding:0}.einstellung .umschalter button{padding:var(--a8) var(--a13);font-size:1.1rem}
 .einstellung label{flex:1 1 9rem}
-input,textarea{border:2px solid var(--leise);border-radius:.4rem;background:var(--grund);padding:.55rem .7rem;font-size:max(16px,1.15rem);max-width:100%}
+input,textarea{border:2px solid var(--leise);border-radius:.4rem;background:var(--grund);padding:var(--a8) var(--a13);font-size:max(16px,1.15rem);max-width:100%}
 input[type=number]{width:5.5rem}textarea{width:100%}
-.figuren,.proben{display:flex;flex-wrap:wrap;gap:.6rem}
+.figuren,.proben{display:flex;flex-wrap:wrap;gap:var(--a8)}
 .figuren button{width:4.6rem;height:4.6rem;padding:.6rem;border-radius:.5rem;border:3px solid transparent}.figuren [aria-pressed=true]{border-color:var(--tinte);background:var(--flaeche)}
-.schrittliste li{display:flex;align-items:center;gap:.5rem;padding:.35rem 0;border-top:2px solid var(--linie)}.schrittliste li>span:nth-child(2){flex:1}
-.schrittliste .knopf{font-size:1rem;padding:.4rem .7rem;box-shadow:none;text-decoration:underline}
+.schrittliste li{display:flex;align-items:center;gap:var(--a8);padding:var(--a5) 0;border-top:2px solid var(--linie)}.schrittliste li>span:nth-child(2){flex:1}
+.schrittliste .knopf{font-size:1rem;padding:var(--a8) var(--a13);box-shadow:none;text-decoration:underline}
 .mini{width:3rem;height:3rem;flex:none;padding:.15rem}.dazu{flex-wrap:wrap}
 .erklaer{color:var(--leise)}.meldung{font-weight:700;min-height:1.4em}
-.tor{height:100%;display:grid;place-content:center;justify-items:center;gap:1rem}.tor h1{font-size:2.4rem}
+.tor{height:100%;display:grid;place-content:center;justify-items:center;gap:var(--a13)}.tor h1{font-size:2.4rem}
 .anzeige{font:700 3rem Figtree,sans-serif;height:4rem;min-width:7rem;text-align:center;border-bottom:4px solid var(--tinte)}
-.tasten{display:grid;grid-template-columns:repeat(3,7rem);gap:.6rem}.tasten button{height:4.2rem;background:var(--flaeche);border-radius:.5rem;font:700 1.5rem Figtree,sans-serif}.tasten button:nth-last-child(1),.tasten button:nth-last-child(3){font-size:1.15rem}
+.tasten{display:grid;grid-template-columns:repeat(3,7rem);gap:var(--a8)}.tasten button{height:4.2rem;background:var(--flaeche);border-radius:.5rem;font:700 1.5rem Figtree,sans-serif}.tasten button:nth-last-child(1),.tasten button:nth-last-child(3){font-size:1.15rem}
 
 /* Hochformat */
 @media(max-aspect-ratio:13/10){
  .start,.start.busvorn{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto auto}.start>.seite{grid-column:1;grid-row:3}.start.abend{grid-template-rows:minmax(0,1fr) auto}.start.abend>.seite{grid-row:2}
- .seite{display:grid;grid-template-columns:14rem minmax(0,1fr);column-gap:1.8rem;border-top:3px solid var(--tinte)}.uhrblock{grid-row:1/4}
+ .seite{display:grid;grid-template-columns:14rem minmax(0,1fr);column-gap:var(--a34);border-top:3px solid var(--tinte)}.uhrblock{grid-row:1/4}
  .busvorn .uhrblock{grid-template-columns:1fr}.busvorn .zeigeruhr{width:14rem}
  .zeigeruhr{width:14rem}.start .schritt{height:min(17rem,34vw,100cqh - 6rem)}.start .szene{height:min(15rem,30vw,100cqh - 6rem)}
- .brett{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto}.brett>.zeitfeld{grid-row:1}.brett>.wetterband{grid-column:1/3}.zeitfeld{grid-column:1/3;display:grid;grid-template-columns:16rem 1fr;justify-items:start;text-align:left;column-gap:2.4rem}.zeitfeld .zeigeruhr{grid-row:1/4}.zeitfeld .wetter{margin:0}.zeitfeld .waesche{grid-column:1/3;margin:1rem 0 0}
+ .brett{grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto}.brett>.zeitfeld{grid-row:1}.brett>.wetterband{grid-column:1/3}.zeitfeld{grid-column:1/3;display:grid;grid-template-columns:16rem 1fr;justify-items:start;text-align:left;column-gap:var(--a34)}.zeitfeld .zeigeruhr{grid-row:1/4}.zeitfeld .wetter{margin:0}.zeitfeld .waesche{grid-column:1/3;margin:var(--a13) 0 0}
  .bloecke{grid-template-columns:1fr 1fr}.zwei .fahrt{grid-template-columns:3.6rem minmax(0,1fr) auto}.zwei .los{grid-column:2/4;justify-self:start}
- nav button{flex-direction:column;gap:.2rem;font-size:1.1rem}nav button:last-child{flex:1}nav button:last-child span{font-size:inherit}nav button:last-child svg{width:2.1rem}
+ nav button{flex-direction:column;gap:var(--a3);font-size:1.1rem}nav button:last-child{flex:1}nav button:last-child span{font-size:inherit}nav button:last-child svg{width:2.1rem}
  .tage{grid-template-columns:1fr;align-content:start}.tag{border-left:0;border-top:2px solid var(--linie)}
- .felder{grid-template-columns:1fr 1fr;margin-top:2rem}
+ .felder{grid-template-columns:1fr 1fr;margin-top:var(--a34)}
 }
 /* Handy */
 @media(max-width:560px){
  #app{height:100dvh}.start{display:block;height:auto}.spuren{height:auto;grid-auto-flow:row;grid-auto-columns:auto}.start .spuren:has(.klein){grid-template-columns:1fr!important}.start .spuren:has(.klein)>*{grid-row:auto}
- .start .mitte{container-type:normal}.spur{padding:1.1rem 1.1rem 1rem}.start .schritt,.schritt{height:13rem}.start .szene,.szene{height:12rem}.wetterband{padding:1rem 1.1rem}.bandzeile{flex-direction:column}.creme{width:auto}.mitte{padding:.8rem 0}.gross{font-size:2.1rem}.klein .mitte{padding:0}.spur.klein .szene{width:8rem}
- .seite{grid-template-columns:9rem minmax(0,1fr);column-gap:1rem;padding:1.1rem}.zeigeruhr,.busvorn .zeigeruhr{width:9rem}.digital{font-size:2.4rem}
- .brett,.zwei,.felder,.bloecke{display:block;height:auto}.zeitfeld{grid-template-columns:9.5rem 1fr;padding:1.1rem;column-gap:1.1rem}.zeitfeld .zeigeruhr{width:9.5rem}.zeitfeld .digital{font-size:4rem}.zeitfeld .datum{font-size:1.15rem}.zeitfeld .wetter{grid-column:1/3}
- .plan,.brett .tafel,.zwei .tafel{padding:1.1rem;border-left:0!important}.zwei .tafel+.tafel{border-top:2px solid var(--linie)}
+ .start .mitte{container-type:normal}.spur{padding:var(--a21) var(--a21) var(--a13)}.start .schritt,.schritt{height:13rem}.start .szene,.szene{height:12rem}.wetterband{padding:var(--a13) var(--a21)}.bandzeile{flex-direction:column}.creme{width:auto}.mitte{padding:var(--a13) 0}.gross{font-size:2.1rem}.klein .mitte{padding:0}.spur.klein .szene{width:8rem}
+ .seite{grid-template-columns:9rem minmax(0,1fr);column-gap:var(--a13);padding:var(--a21)}.zeigeruhr,.busvorn .zeigeruhr{width:9rem}.digital{font-size:2.4rem}
+ .brett,.zwei,.felder,.bloecke{display:block;height:auto}.zeitfeld{grid-template-columns:9.5rem 1fr;padding:var(--a21);column-gap:var(--a21)}.zeitfeld .zeigeruhr{width:9.5rem}.zeitfeld .digital{font-size:4rem}.zeitfeld .datum{font-size:1.15rem}.zeitfeld .wetter{grid-column:1/3}
+ .plan,.brett .tafel,.zwei .tafel{padding:var(--a21);border-left:0!important}.zwei .tafel+.tafel{border-top:2px solid var(--linie)}
  nav button{height:4.1rem;font-size:.86rem}nav svg,nav button:last-child svg{width:1.6rem;height:1.6rem}
- .leiste{padding:1rem 1.1rem;flex-wrap:wrap;gap:.6rem}.leiste h1{font-size:1.45rem}.leiste .leise{margin-left:0}.umschalter{padding:1rem 1.1rem}
- .briefing{padding:1.3rem 1.1rem}.briefing h1{font-size:2.2rem}.feld{margin-top:1.6rem}.bloecke>*{border-left:0;border-top:2px solid var(--linie)}
+ .leiste{padding:var(--a13) var(--a21);flex-wrap:wrap;gap:var(--a8)}.leiste h1{font-size:1.45rem}.leiste .leise{margin-left:0}.umschalter{padding:var(--a13) var(--a21)}
+ .briefing{padding:var(--a21) var(--a21)}.briefing h1{font-size:2.2rem}.feld{margin-top:var(--a21)}.bloecke>*{border-left:0;border-top:2px solid var(--linie)}
  .tasten{grid-template-columns:repeat(3,6rem)}.tor h1{font-size:1.7rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.figur,.spur,.schritt{transition:none}}
@@ -242,41 +242,41 @@ input[type=number]{width:5.5rem}textarea{width:100%}
 /* Zuhause: ein Raum mit Licht wird auch auf der Tafel hell */
 
 .haus{display:grid;grid-template-rows:auto auto minmax(0,1fr)}.hausflaeche{overflow:auto;grid-row:3}
-.hausmeldung{padding:.8rem 1.6rem;font-size:1.25rem;border-bottom:2px solid var(--linie)}.hausmeldung.gut{color:var(--tinte)}
-.haus .leerbild{padding:3rem 2.2rem;gap:1.4rem;max-width:60rem}.haus .leerbild h1{font-size:2.8rem}.haus a.knopf{text-decoration:none;display:inline-grid;align-items:center}
+.hausmeldung{padding:var(--a13) var(--a21);font-size:1.25rem;border-bottom:2px solid var(--linie)}.hausmeldung.gut{color:var(--tinte)}
+.haus .leerbild{padding:var(--a55) var(--a34);gap:var(--a21);max-width:60rem}.haus .leerbild h1{font-size:2.8rem}.haus a.knopf{text-decoration:none;display:inline-grid;align-items:center}
 .raeume{display:grid;grid-template-columns:repeat(var(--spalten),minmax(0,1fr));grid-auto-rows:minmax(20rem,1fr);min-height:100%;gap:2px}
 .platz{display:grid;box-shadow:0 0 0 2px var(--linie)}
-.vier .zimmerkopf h2{font-size:1.38rem}.vier .raumbild{width:3rem;height:3rem}.vier .zimmerkopf{column-gap:.6rem;min-height:3.8rem}
+.vier .zimmerkopf h2{font-size:1.38rem}.vier .raumbild{width:3rem;height:3rem}.vier .zimmerkopf{column-gap:var(--a8);min-height:3.8rem}
 [data-licht=abend] .haus{--pi:#f3dfc1;--pw:#6b5a49}
-.zimmer{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:1.2rem 1.3rem 1.2rem;background:var(--grund);transition:background .4s}.zimmer.hell,.raum.hell{background:var(--an)}
-.zimmerkopf{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:center;gap:.2rem .8rem;text-align:left}
+.zimmer{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:var(--a21) var(--a21) var(--a21);background:var(--grund);transition:background .4s}.zimmer.hell,.raum.hell{background:var(--an)}
+.zimmerkopf{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:center;gap:var(--a3) var(--a13);text-align:left}
 .zimmer:has(.lampe) .zimmerkopf h2{padding-right:4.4rem}
 .zimmerkopf h2{font-size:1.6rem;hyphens:auto;overflow-wrap:anywhere}
 .raumbild{width:3.6rem;height:3.6rem;flex:none}
-.messwert{grid-column:1/3;display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem 1.1rem}.messwert b{font-size:3.6rem;line-height:1.15;font-variant-numeric:tabular-nums}
-.feuchte{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:1.6rem;font-variant-numeric:tabular-nums;white-space:nowrap}.feuchte .tropfen{width:1.25rem;height:1.6rem}
-.lampe{display:flex;align-items:center;gap:1rem}.lampe>span{display:block;width:4.4rem;height:4.4rem;padding:.5rem;border-radius:50%;background:var(--flaeche);flex:none}.hell .lampe>span{background:var(--scheibe)}
-.zimmer .lampe{position:absolute;top:.9rem;right:1rem}
-.regler{display:grid;grid-template-columns:4.4rem minmax(0,1fr) 4.4rem;align-items:center;gap:.5rem;text-align:center}
+.messwert{grid-column:1/3;display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--a2) var(--a21)}.messwert b{font-size:3.6rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.feuchte{display:inline-flex;align-items:center;gap:var(--a8);font-weight:700;font-size:1.6rem;font-variant-numeric:tabular-nums;white-space:nowrap}.feuchte .tropfen{width:1.25rem;height:1.6rem}
+.lampe{display:flex;align-items:center;gap:var(--a13)}.lampe>span{display:block;width:4.4rem;height:4.4rem;padding:.5rem;border-radius:50%;background:var(--flaeche);flex:none}.hell .lampe>span{background:var(--scheibe)}
+.zimmer .lampe{position:absolute;top:var(--a13);right:var(--a13)}
+.regler{display:grid;grid-template-columns:4.4rem minmax(0,1fr) 4.4rem;align-items:center;gap:var(--a8);text-align:center}
 .taste{width:4.4rem;height:4.4rem;padding:1.15rem;border-radius:50%;background:var(--tinte);color:var(--grund)}.taste:active{transform:scale(.94)}
 .soll small{display:block;color:var(--leise);font-size:1.1rem;line-height:1.1}.hell .soll small{color:inherit}.soll b{font-size:2.3rem;line-height:1.1;font-variant-numeric:tabular-nums}
-.merk{color:var(--warn);font-weight:700;font-size:1.1rem;line-height:1.2;margin-top:.6rem}.hell .merk{color:inherit}
+.merk{color:var(--warn);font-weight:700;font-size:1.1rem;line-height:1.2;margin-top:var(--a8)}.hell .merk{color:inherit}
 .raum{min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
-.raum header{display:flex;align-items:center;gap:1.1rem;padding:1.2rem 1.6rem}.raum h1{font-size:2.4rem}.raum header .messwert{margin-left:auto;flex-wrap:nowrap}.raum header .zurueck{flex:none;margin-right:.6rem}
+.raum header{display:flex;align-items:center;gap:var(--a21);padding:var(--a21) var(--a21)}.raum h1{font-size:2.4rem}.raum header .messwert{margin-left:auto;flex-wrap:nowrap}.raum header .zurueck{flex:none;margin-right:var(--a8)}
 .raumteile{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:2px solid var(--linie)}.hell .raumteile{border-color:color-mix(in srgb,var(--tinte) 22%,transparent)}
-.teil{padding:1.5rem 2.2rem;display:flex;flex-direction:column;gap:1.3rem}.teil+.teil{border-left:2px solid var(--linie)}.hell .teil+.teil{border-color:color-mix(in srgb,var(--tinte) 22%,transparent)}
-.teil h2{font-size:1.8rem}.teil .regler{grid-template-columns:7rem minmax(0,1fr) 7rem;margin:.6rem 0}.teil .taste{width:7rem;height:7rem;padding:1.9rem}.teil .soll small{display:none}.teil .soll b{font-size:6rem}
-.wahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.wahl .knopf{padding:.75rem .3rem;min-height:4.2rem}.wahl .knopf[aria-pressed=true]{background:var(--tinte);color:var(--grund)}
+.teil{padding:var(--a21) var(--a34);display:flex;flex-direction:column;gap:var(--a21)}.teil+.teil{border-left:2px solid var(--linie)}.hell .teil+.teil{border-color:color-mix(in srgb,var(--tinte) 22%,transparent)}
+.teil h2{font-size:1.8rem}.teil .regler{grid-template-columns:7rem minmax(0,1fr) 7rem;margin:var(--a8) 0}.teil .taste{width:7rem;height:7rem;padding:1.9rem}.teil .soll small{display:none}.teil .soll b{font-size:6rem}
+.wahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--a13)}.wahl .knopf{padding:var(--a13) var(--a5);min-height:4.2rem}.wahl .knopf[aria-pressed=true]{background:var(--tinte);color:var(--grund)}
 .teil .merk{margin:0;font-size:1.25rem}.teil .erklaer{font-size:1.25rem}
-.fuehler li{display:flex;gap:1rem;align-items:center;padding:.5rem 0;border-top:2px solid var(--linie);font-size:1.25rem}.fuehler span:first-child{flex:1}.fuehler b{font-size:1.5rem}
+.fuehler li{display:flex;gap:var(--a13);align-items:center;padding:var(--a8) 0;border-top:2px solid var(--linie);font-size:1.25rem}.fuehler span:first-child{flex:1}.fuehler b{font-size:1.5rem}
 .teil .lampe{align-self:start;text-align:left}.teil .lampe>span{width:6rem;height:6rem}.teil .lampe b{font:700 1.6rem Figtree,sans-serif}
 .schieber input{appearance:none;-webkit-appearance:none;width:100%;height:4.4rem;border-radius:.6rem;border:3px solid var(--tinte);background:linear-gradient(90deg,var(--p3) var(--weit),var(--grund) var(--weit));margin:0;touch-action:pan-y;display:block;overflow:hidden}
 .schieber input::-webkit-slider-thumb{-webkit-appearance:none;width:1rem;height:4rem;background:var(--tinte);border-radius:.2rem}
-.szenen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;overflow:auto}.szenen button{min-height:4.2rem;padding:.5rem .6rem;border:3px solid var(--tinte);border-radius:.5rem;background:var(--grund);font:700 1.15rem/1.2 Figtree,sans-serif;overflow-wrap:anywhere;hyphens:auto}.szenen [aria-pressed=true]{background:var(--tinte);color:var(--grund)}
-.hausliste{display:grid;gap:.6rem}.hausliste li b{font-weight:700;text-align:right}.hausliste select{font:inherit;color:inherit;background:var(--grund);border:2px solid var(--tinte);border-radius:.4rem;min-height:3rem;padding:0 .6rem;max-width:12rem}
-.hausliste .schrittliste li{display:flex;align-items:center;gap:.6rem}.hausliste .schrittliste span{flex:1}
+.szenen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--a13);overflow:auto}.szenen button{min-height:4.2rem;padding:var(--a8) var(--a8);border:3px solid var(--tinte);border-radius:.5rem;background:var(--grund);font:700 1.15rem/1.2 Figtree,sans-serif;overflow-wrap:anywhere;hyphens:auto}.szenen [aria-pressed=true]{background:var(--tinte);color:var(--grund)}
+.hausliste{display:grid;gap:var(--a8)}.hausliste li b{font-weight:700;text-align:right}.hausliste select{font:inherit;color:inherit;background:var(--grund);border:2px solid var(--tinte);border-radius:.4rem;min-height:3rem;padding:0 var(--a8);max-width:12rem}
+.hausliste .schrittliste li{display:flex;align-items:center;gap:var(--a8)}.hausliste .schrittliste span{flex:1}
 @media(max-aspect-ratio:13/10){.raeume{grid-template-columns:repeat(min(2,var(--spalten)),minmax(0,1fr))}.raumteile{grid-auto-flow:row;align-content:start}.teil+.teil{border-left:0;border-top:2px solid var(--linie)}}
-@media(max-width:560px){.raeume{grid-template-columns:1fr;grid-auto-rows:auto}.zimmer{min-height:15rem}.raum header{flex-wrap:wrap}.raum header .messwert{margin-left:0}.teil{padding:1.2rem 1.1rem}.teil .regler{grid-template-columns:5.5rem minmax(0,1fr) 5.5rem}.teil .taste{width:5.5rem;height:5.5rem;padding:1.5rem}.teil .soll b{font-size:4.2rem}.szenen{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.raeume{grid-template-columns:1fr;grid-auto-rows:auto}.zimmer{min-height:15rem}.raum header{flex-wrap:wrap}.raum header .messwert{margin-left:0}.teil{padding:var(--a21) var(--a21)}.teil .regler{grid-template-columns:5.5rem minmax(0,1fr) 5.5rem}.teil .taste{width:5.5rem;height:5.5rem;padding:1.5rem}.teil .soll b{font-size:4.2rem}.szenen{grid-template-columns:1fr 1fr}}
 
 .zeitfeld,[data-licht=abend] .zeitfeld{background:var(--x-zeitfeld);color:var(--x-zeittext)}
 .schritt{background:var(--x-kreis1)!important}.spur[data-kind="2"] .schritt{background:var(--x-kreis2)!important}.stein.dran{background:var(--x-dran)!important}
@@ -287,13 +287,14 @@ input[type=number]{width:5.5rem}textarea{width:100%}
 
 
 /* ===== Neuer Stil: Karten statt Linien, ein Raster, schwebende Leiste ===== */
-:root{--luft:.75rem;--rk:1.5rem;--rf:.75rem}
+/* Abstände nur aus der Fibonacci-Reihe 1, 2, 3, 5, 8, 13, 21, 34, 55 (Einheit 1/16 rem). Andere Werte nur, wo sie Platz für ein Symbol freihalten. */
+:root{--a1:0.0625rem;--a2:0.125rem;--a3:0.1875rem;--a5:0.3125rem;--a8:0.5rem;--a13:0.8125rem;--a21:1.3125rem;--a34:2.125rem;--a55:3.4375rem;--luft:var(--a13);--rk:1.5rem;--rf:.75rem}
 body{background:var(--seite)}
 #app{display:block;position:relative}
-#buehne{height:100%;padding:var(--luft) var(--luft) 5.5rem}
+#buehne{height:100%;padding:var(--luft) var(--luft) calc(4rem + 2*var(--luft))}
 /* Leiste */
-nav{position:absolute;left:var(--luft);right:var(--luft);bottom:var(--luft);height:4rem;padding:.375rem;gap:.25rem;border-radius:2rem;box-shadow:0 .5rem 1.5rem rgba(15,20,32,.22)}
-nav button{height:100%;border-radius:1.625rem;gap:.65rem}
+nav{position:absolute;left:var(--luft);right:var(--luft);bottom:var(--luft);height:4rem;padding:var(--a5);gap:var(--a5);border-radius:2rem;box-shadow:0 .5rem 1.5rem rgba(15,20,32,.22)}
+nav button{height:100%;border-radius:calc(2rem - var(--a5));gap:var(--a13)}
 nav button[aria-current]{background:var(--x-lan);color:var(--x-lantext)}nav button[aria-current] svg{color:var(--x-aktiv)}
 nav button:last-child{flex:0 0 5rem}nav button:last-child svg{width:2rem;height:2rem}
 /* Karten */
@@ -301,58 +302,58 @@ nav button:last-child{flex:0 0 5rem}nav button:last-child svg{width:2rem;height:
 .wetterband,.uhrblock,.sammel,.plan,.brett .tafel,.tag,.zwei .tafel,.zimmer,.raum header,.teil,.feld,.block{background:var(--karte)}
 .start,.brett,.spuren,.tage,.zwei,.raeume,.raum,.raumteile,.felder,.bloecke{gap:var(--luft)}
 /* Kinder */
-.spur{padding:1.15rem 1.4rem .9rem}
-.vorlesen{top:1.15rem;right:1.15rem}
+.spur{padding:var(--a21) var(--a21) var(--a13)}
+.vorlesen{top:var(--a21);right:var(--a21)}
 .weg{padding-top:4.1rem}.gleis{position:absolute;left:0;right:0;top:4rem;height:.55rem;border-radius:.3rem;background:var(--x-offen1);overflow:hidden}.gleis::before{content:"";display:block;height:100%;width:calc(var(--ort)*100%);border-radius:.3rem;background:var(--x-weg1);transition:width 1.1s cubic-bezier(.4,0,.2,1)}
 .spur[data-kind="2"] .gleis{background:var(--x-offen2)}.spur[data-kind="2"] .gleis::before{background:var(--x-weg2)}
-.figur{top:-.15rem}.steine{border-top:0;padding-top:.95rem}
-.kinder .spur{padding-top:1.15rem;padding-bottom:.9rem}.kinder .vorlesen{top:1.15rem}
+.figur{top:-.15rem}.steine{border-top:0;padding-top:var(--a13)}
+.kinder .spur{padding-top:var(--a21);padding-bottom:var(--a13)}.kinder .vorlesen{top:var(--a21)}
 /* Umschalter und Knöpfe */
-.umschalter,.kinder .umschalter{display:flex;width:max-content;justify-self:start;padding:.25rem;border-radius:2rem;background:var(--karte);margin-bottom:var(--luft)}
-.umschalter button,.umschalter button:first-child,.umschalter button:last-child{border:0;border-radius:1.75rem;min-height:3rem;padding:.5rem 1.6rem}
-.knopf{border-radius:2rem;padding:.75rem 1.5rem}.knopf.leise,.knopf.leise[aria-pressed=true]{box-shadow:none;background:var(--karte)}
+.umschalter,.kinder .umschalter{display:flex;width:max-content;justify-self:start;padding:var(--a5);border-radius:2rem;background:var(--karte);margin-bottom:var(--luft)}
+.umschalter button,.umschalter button:first-child,.umschalter button:last-child{border:0;border-radius:1.75rem;min-height:3rem;padding:var(--a8) var(--a21)}
+.knopf{border-radius:2rem;padding:var(--a13) var(--a21)}.knopf.leise,.knopf.leise[aria-pressed=true]{box-shadow:none;background:var(--karte)}
 .rund{background:var(--karte)}
 /* Wetter */
-.wetterband{border-top:0;padding:.6rem 1rem .55rem}.wetterband h2{padding:0 .35rem;margin:.1rem 0 .2rem}
+.wetterband{border-top:0;padding:var(--a8) var(--a13) var(--a8)}.wetterband h2{padding:0 var(--a5);margin:var(--a2) 0 var(--a3)}
 .stunden li+li{border-left:0}
-.uv{box-shadow:none;background:var(--feld);border-radius:.6rem;padding:.08rem .45rem}.creme{border-radius:1rem;padding:.3rem .7rem}
+.uv{box-shadow:none;background:var(--feld);border-radius:.6rem;padding:var(--a1) var(--a8)}.creme{border-radius:1rem;padding:var(--a5) var(--a13)}
 /* Uhr */
 .blatt{stroke:none;fill:none}.zeitfeld .zeigeruhr{--tinte:var(--x-zeittext);--leise:var(--x-zeitleise)}.striche path{stroke:var(--leise)}.striche .fuenf{stroke:var(--tinte)}
 /* Seitenleiste */
-.seite{background:none;padding:0;gap:var(--luft)}.uhrblock{padding:.9rem 1rem .75rem;flex:none}
-.sammel{flex:1;min-height:0;display:flex;flex-direction:column;gap:1rem;padding:.9rem .75rem .75rem;overflow:hidden}
-.mit{border-top:0;padding-top:0}.sammel h2,.plan h2,.brett .tafel h2,.zwei .tafel h2,.tag h2{padding:0 .5rem}
-.mitbringen li{padding-left:.5rem!important;padding-right:.5rem!important}.sammel>.morgenwetter .wetter{padding:0 .5rem}
+.seite{background:none;padding:0;gap:var(--luft)}.uhrblock{padding:var(--a13) var(--a13) var(--a13);flex:none}
+.sammel{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--a13);padding:var(--a13) var(--a13) var(--a13);overflow:hidden}
+.mit{border-top:0;padding-top:0}.sammel h2,.plan h2,.brett .tafel h2,.zwei .tafel h2,.tag h2{padding:0 var(--a8)}
+.mitbringen li{padding-left:var(--a8)!important;padding-right:var(--a8)!important}.sammel>.morgenwetter .wetter{padding:0 var(--a8)}
 /* Zeilen in Karten */
-.fahrten{display:flex;flex-direction:column;gap:.4rem}
-.fahrt,.brett .fahrt{border-top:0;border-radius:var(--rf);background:var(--feld);padding:.5rem .6rem}.fahrt.vorn{padding:.6rem}
+.fahrten{display:flex;flex-direction:column;gap:var(--a8)}
+.fahrt,.brett .fahrt{border-top:0;border-radius:var(--rf);background:var(--feld);padding:var(--a8) var(--a8)}.fahrt.vorn{padding:var(--a8)}
 .linie{border-radius:.5rem}
-.fahrt.eilig .los{justify-self:end;border-radius:1rem;padding:.1rem .75rem}.fahrt.vorn .los{font-size:1.5rem;margin-top:.5rem}.fahrt.vorn.eilig .los{border-radius:1.5rem;padding:.15rem .9rem}
-.termin{position:relative;box-shadow:none;border-radius:var(--rf);background:var(--feld);padding:.55rem .8rem .55rem 1.55rem;margin-bottom:.4rem}
-.termin::before{content:"";position:absolute;left:.65rem;top:.65rem;bottom:.65rem;width:.4rem;border-radius:.2rem;background:var(--kal)}
+.fahrt.eilig .los{justify-self:end;border-radius:1rem;padding:var(--a2) var(--a13)}.fahrt.vorn .los{font-size:1.5rem;margin-top:var(--a8)}.fahrt.vorn.eilig .los{border-radius:1.5rem;padding:var(--a2) var(--a13)}
+.termin{position:relative;box-shadow:none;border-radius:var(--rf);background:var(--feld);padding:var(--a8) var(--a13) var(--a8) var(--a21);margin-bottom:var(--a8)}
+.termin::before{content:"";position:absolute;left:var(--a8);top:var(--a8);bottom:var(--a8);width:var(--a5);border-radius:.2rem;background:var(--kal)}
 /* Tag */
-@media(min-aspect-ratio:1301/1000){.digital{font-size:2.8rem}.busvorn .digital{font-size:3.8rem}.zeitfeld .digital{font-size:5rem;margin-top:.35rem}}
-.zeitfeld{padding:1.1rem 1.3rem}
-.plan,.brett .tafel{padding:1rem .75rem .75rem;border-left:0}
+@media(min-aspect-ratio:1301/1000){.digital{font-size:2.8rem}.busvorn .digital{font-size:3.8rem}.zeitfeld .digital{font-size:5rem;margin-top:var(--a5)}}
+.zeitfeld{padding:var(--a21) var(--a21)}
+.plan,.brett .tafel{padding:var(--a13) var(--a13) var(--a13);border-left:0}
 /* Kalender */
-.leiste{padding:.15rem .25rem var(--luft) .5rem}.kalender .leiste .rund{margin-top:-.1rem}
-.tage{border-top:0}.tag{border-left:0;padding:1rem .75rem}
+.leiste{padding:var(--a2) var(--a5) var(--luft) var(--a8)}.kalender .leiste .rund{margin-top:calc(-1*var(--a2))}
+.tage{border-top:0}.tag{border-left:0;padding:var(--a13) var(--a13)}
 .tag.heute{background:var(--x-zeitfeld);color:var(--x-zeittext)}.tag.heute h2 small{color:var(--x-zeitleise)}.tag.heute .termin{background:var(--karte);color:var(--tinte)}
 /* Bus */
-.zwei{border-top:0}.zwei .tafel,.zwei .tafel+.tafel{border-left:0;padding:1rem .75rem .75rem}
+.zwei{border-top:0}.zwei .tafel,.zwei .tafel+.tafel{border-left:0;padding:var(--a13) var(--a13) var(--a13)}
 /* Briefing */
-.briefing{padding:1rem 0 0}.briefing h1,.briefing .datum{padding:0 .75rem}.felder{padding-top:1rem}.feld{border-top:0;padding:1.1rem .75rem .75rem}.feld h2{padding:0 .5rem}.feld .wetter,.feld .rat{padding:0 .5rem}
+.briefing{padding:var(--a13) 0 0}.briefing h1,.briefing .datum{padding:0 var(--a13)}.felder{padding-top:var(--a13)}.feld{border-top:0;padding:var(--a21) var(--a13) var(--a13)}.feld h2{padding:0 var(--a8)}.feld .wetter,.feld .rat{padding:0 var(--a8)}
 /* Zuhause */
-.raeume{background:none;min-height:100%}.platz{box-shadow:none}.zimmer{padding:1rem}.zimmer .lampe{top:.8rem;right:.8rem}
+.raeume{background:none;min-height:100%}.platz{box-shadow:none}.zimmer{padding:var(--a13)}.zimmer .lampe{top:var(--a13);right:var(--a13)}
 .lampe>span{background:var(--feld)}
-.raumbild{width:2.3rem;height:2.3rem}.zimmerkopf{min-height:3.6rem;column-gap:.7rem}.lampe>span{padding:1.05rem}.teil .lampe>span{padding:1.35rem}.feuchte .voll path{fill:var(--tinte)}
-.regler{background:var(--feld);border-radius:3rem;padding:.35rem}.taste{background:var(--x-taste);color:var(--tinte)}
+.raumbild{width:2.3rem;height:2.3rem}.zimmerkopf{min-height:3.6rem;column-gap:var(--a13)}.lampe>span{padding:1.05rem}.teil .lampe>span{padding:1.35rem}.feuchte .voll path{fill:var(--tinte)}
+.regler{background:var(--feld);border-radius:3rem;padding:var(--a5)}.taste{background:var(--x-taste);color:var(--tinte)}
 .hell .regler{background:var(--x-anfeld)}
-.hausmeldung{border-bottom:0;background:var(--karte);border-radius:1rem;padding:.7rem 1.2rem;margin-bottom:var(--luft)}
-.raum,.raum.hell{background:none}.raum header{padding:.9rem 1.3rem .9rem .9rem}.raum.hell header{background:var(--an)}
+.hausmeldung{border-bottom:0;background:var(--karte);border-radius:1rem;padding:var(--a13) var(--a21);margin-bottom:var(--luft)}
+.raum,.raum.hell{background:none}.raum header{padding:var(--a13) var(--a21) var(--a13) var(--a13)}.raum.hell header{background:var(--an)}
 .raum header .knopf.leise{background:var(--feld)}.raum.hell header .knopf.leise{background:var(--x-anfeld)}
-.raumteile{border-top:0}.teil,.teil+.teil{border-left:0;padding:1.3rem 1.4rem}
-.teil .regler{border-radius:4.5rem;padding:.6rem;margin:0;background:var(--feld)}.teil .lampe>span{background:var(--feld)}
+.raumteile{border-top:0}.teil,.teil+.teil{border-left:0;padding:var(--a21) var(--a21)}
+.teil .regler{border-radius:4.5rem;padding:var(--a8);margin:0;background:var(--feld)}.teil .lampe>span{background:var(--feld)}
 .wahl .knopf.leise,.szenen button{border:0;border-radius:1.25rem;background:var(--feld);box-shadow:none}.wahl .knopf.leise[aria-pressed=true],.szenen [aria-pressed=true]{background:var(--tinte);color:var(--karte)}
 .schieber{position:relative;height:4.4rem;border-radius:1.5rem;background:var(--feld);overflow:hidden;--ende:max(4rem,var(--weit))}
 .schieber::before,.schieber::after{content:"";position:absolute;pointer-events:none}.schieber::before{left:0;top:0;bottom:0;width:var(--ende);border-radius:1.5rem;background:var(--p3)}.schieber::after{top:1.1rem;bottom:1.1rem;left:calc(var(--ende) - 1.35rem);width:.45rem;border-radius:.25rem;background:var(--x-auffarbe)}
@@ -363,72 +364,72 @@ nav button:last-child{flex:0 0 5rem}nav button:last-child svg{width:2rem;height:
 .leerbild .knopf.leise{background:var(--karte)}
 /* Eltern */
 .eltern{margin:0}.eltern .leiste{border-bottom:0;background:var(--seite)}.bloecke>*,.bloecke>.block{border-left:0}.spalte{display:grid;gap:var(--luft)}.spalte .block+.block{border-top:0}
-.block{padding:1.3rem 1.3rem}.block .umschalter{background:var(--feld);margin:0}.block .knopf.leise,.block .rund{background:var(--feld)}
+.block{padding:var(--a21) var(--a21)}.block .umschalter{background:var(--feld);margin:0}.block .knopf.leise,.block .rund{background:var(--feld)}
 input,textarea,.hausliste select{border:2px solid var(--x-feldrand);border-radius:.75rem;background:var(--karte)}
-.schrittliste li{border-top:0;padding:.2rem 0}.figuren button{border-radius:1rem}.figuren [aria-pressed=true]{background:var(--feld)}
+.schrittliste li{border-top:0;padding:var(--a3) 0}.figuren button{border-radius:1rem}.figuren [aria-pressed=true]{background:var(--feld)}
 .anzeige{border-bottom:0;background:var(--karte);border-radius:1rem;width:22.2rem;height:4.6rem;line-height:4.6rem}.tasten button{background:var(--karte);border-radius:1rem}
 /* Feinschliff */
-.start .spur{padding-left:1.2rem;padding-right:1.2rem}.start .spur header{padding-right:4.1rem}.start .vorlesen{right:1rem}
-.briefing h1{text-wrap:balance}.tag .frei,.plan .frei,.plan .alter,.tafel .alter{padding-left:.5rem;padding-right:.5rem}
-.brett .wetterband h2{margin-bottom:.35rem}
+.start .spur{padding-left:var(--a21);padding-right:var(--a21)}.start .spur header{padding-right:4.1rem}.start .vorlesen{right:var(--a13)}
+.briefing h1{text-wrap:balance}.tag .frei,.plan .frei,.plan .alter,.tafel .alter{padding-left:var(--a8);padding-right:var(--a8)}
+.brett .wetterband h2{margin-bottom:var(--a5)}
 /* Überlauf: jede Karte behält ihre runden Ecken und scrollt für sich */
 .tage{overflow:hidden}.tag{overflow:auto;min-height:0}.raeume{grid-auto-rows:minmax(19rem,1fr)}
-.mehr{color:var(--leise);font-weight:700;padding:.1rem .5rem}
+.mehr{color:var(--leise);font-weight:700;padding:var(--a2) var(--a8)}
 /* Eltern */
-.schrittliste .knopf{text-decoration:none;font-size:1rem;padding:.4rem .9rem}.einstellung>input:not([type]),.einstellung>input[type=text],.block>input[type=password]{width:100%}
+.schrittliste .knopf{text-decoration:none;font-size:1rem;padding:var(--a8) var(--a13)}.einstellung>input:not([type]),.einstellung>input[type=text],.block>input[type=password]{width:100%}
 
 /* Passungen für die neue Schrift */
 h1,h2,.gross,.digital,.messwert b,.soll b{letter-spacing:-.012em}
-.werte{gap:.2rem}.uv{padding:.08rem .35rem}.stunden li{padding:0}
-.fahrt.vorn{grid-template-columns:4.4rem minmax(0,1fr) auto;column-gap:.7rem}.fahrt.vorn .wann b{font-size:2.3rem}.fahrt.vorn .linie{font-size:2.2rem}
+.werte{gap:var(--a3)}.uv{padding:var(--a1) var(--a5)}.stunden li{padding:0}
+.fahrt.vorn{grid-template-columns:4.4rem minmax(0,1fr) auto;column-gap:var(--a13)}.fahrt.vorn .wann b{font-size:2.3rem}.fahrt.vorn .linie{font-size:2.2rem}
 .fahrt.vorn .wohin b,.fahrt.vorn .wohin small{white-space:normal}
-.seite .fahrt:not(.vorn){grid-template-columns:3.2rem minmax(0,1fr) auto;column-gap:.6rem}.seite .fahrt:not(.vorn) .wohin b{font-size:1.2rem}
+.seite .fahrt:not(.vorn){grid-template-columns:3.2rem minmax(0,1fr) auto;column-gap:var(--a8)}.seite .fahrt:not(.vorn) .wohin b{font-size:1.2rem}
 .start .spur.klein header{padding-right:0}textarea{min-height:8.5rem}
-.schrittliste li{gap:.3rem}.schrittliste .mini{width:2.6rem;height:2.6rem}.schrittliste .rund{width:2.75rem;height:2.75rem;padding:.6rem}.schrittliste .knopf{padding:.4rem .65rem}
+.schrittliste li{gap:var(--a5)}.schrittliste .mini{width:2.6rem;height:2.6rem}.schrittliste .rund{width:2.75rem;height:2.75rem;padding:.6rem}.schrittliste .knopf{padding:var(--a8) var(--a13)}
 .zwei .los{white-space:nowrap}
-@media(min-aspect-ratio:1301/1000){.zwei .fahrt{grid-template-columns:3.8rem minmax(0,1fr) auto 13.4rem;column-gap:.7rem}.zeitfeld .wbild,.zeitfeld .waesche .leinenbild{width:3.6rem;height:3.6rem}.zeitfeld .wetter,.zeitfeld .waesche{gap:.8rem}.zeitfeld .wetter b,.zeitfeld .waesche b{font-size:1.35rem}}
+@media(min-aspect-ratio:1301/1000){.zwei .fahrt{grid-template-columns:3.8rem minmax(0,1fr) auto 13.4rem;column-gap:var(--a13)}.zeitfeld .wbild,.zeitfeld .waesche .leinenbild{width:3.6rem;height:3.6rem}.zeitfeld .wetter,.zeitfeld .waesche{gap:var(--a13)}.zeitfeld .wetter b,.zeitfeld .waesche b{font-size:1.35rem}}
 [data-licht=abend] .spur[data-kind="2"] .stein.dran{background:var(--x-kreis2)!important}
 
 /* ===== Hochformat: so hängt das Tablet. Die Uhr steht immer oben, die Leiste schwebt unten. ===== */
 @media(max-aspect-ratio:13/10) and (min-width:561px){
-#buehne{padding-bottom:6.75rem}
+#buehne{padding-bottom:calc(5.25rem + 2*var(--luft))}
 /* Leiste: Symbol über dem Wort, sieben gleich breite Punkte */
-nav{height:5.25rem;border-radius:2.25rem;padding:.375rem;gap:.125rem}
-nav button,nav button:last-child{flex:1 1 0;flex-direction:column;gap:.1rem;font-size:1.1rem;line-height:1.2;border-radius:1.875rem}
+nav{height:5.25rem;border-radius:2.25rem;padding:var(--a5);gap:var(--a2)}
+nav button,nav button:last-child{flex:1 1 0;flex-direction:column;gap:var(--a2);font-size:1.1rem;line-height:1.2;border-radius:calc(2.25rem - var(--a5))}
 nav svg,nav button:last-child svg{width:2rem;height:2rem}
 /* Morgen und Abend: Uhr und Infos oben, darunter die Kinder, unten das Wetter */
 .start,.start.busvorn,.start.abend{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
 .start.abend{grid-template-rows:auto minmax(0,1fr)}
 .start>.seite,.start.abend>.seite{grid-column:1;grid-row:1}.start>.spuren{grid-row:2}.start>.wetterband{grid-row:3}
 .start.morgen>.seite{height:21.5rem}.start.morgen.busvorn>.seite{height:26rem}.seite{grid-template-columns:18rem minmax(0,1fr);gap:var(--luft);border-top:0;overflow:visible}
-.uhrblock,.busvorn .uhrblock{grid-row:1/5;grid-template-columns:1fr;align-content:center;padding:1rem;gap:.35rem}
+.uhrblock,.busvorn .uhrblock{grid-row:1/5;grid-template-columns:1fr;align-content:center;padding:var(--a13);gap:var(--a5)}
 .zeigeruhr,.busvorn .zeigeruhr{width:15rem}.digital,.busvorn .digital{font-size:3.2rem}
-.seite:has(.sammel:not([hidden])){grid-template-rows:minmax(0,1fr)}.seite:has(.sammel:not([hidden])) .uhrblock{grid-row:1}.sammel{padding:1rem .75rem .75rem}
-.busvorn .fahrt.vorn{padding:.5rem .6rem}.seite .fahrt:not(.vorn) .wohin b{font-size:1.25rem}.busvorn .fahrt.vorn .linie{grid-row:1/3}.busvorn .fahrt.vorn .los{grid-column:2/4;margin-top:.15rem}
-.start .spur header{padding-right:0}.rest{margin-top:.35rem}.vorlesen,.start .vorlesen,.kinder .vorlesen{top:.9rem;right:.9rem;width:3.5rem;height:3.5rem;padding:.8rem}
+.seite:has(.sammel:not([hidden])){grid-template-rows:minmax(0,1fr)}.seite:has(.sammel:not([hidden])) .uhrblock{grid-row:1}.sammel{padding:var(--a13) var(--a13) var(--a13)}
+.busvorn .fahrt.vorn{padding:var(--a8) var(--a8)}.seite .fahrt:not(.vorn) .wohin b{font-size:1.25rem}.busvorn .fahrt.vorn .linie{grid-row:1/3}.busvorn .fahrt.vorn .los{grid-column:2/4;margin-top:var(--a2)}
+.start .spur header{padding-right:0}.rest{margin-top:var(--a5)}.vorlesen,.start .vorlesen,.kinder .vorlesen{top:var(--a13);right:var(--a13);width:3.5rem;height:3.5rem;padding:.8rem}
 .start .schritt{height:min(18.5rem,42vw,100cqh - 9.25rem)}.start .szene{height:min(17rem,38vw,100cqh - 10rem)}
-.start .mitte{gap:.5rem}.start .spur{padding-left:1rem;padding-right:1rem}.start .spur:not(.klein) .gross{font-size:2.6rem}
+.start .mitte{gap:var(--a8)}.start .spur{padding-left:var(--a13);padding-right:var(--a13)}.start .spur:not(.klein) .gross{font-size:2.6rem}
 /* Wetter: sieben Stunden in 800 px */
-.wetterband{padding-left:.4rem;padding-right:.4rem}.wetterband h2{padding:0 .85rem}.regen{font-size:1.06rem;gap:.2rem}.uv{font-size:1rem;padding:.08rem .25rem}.wetterband .alter{padding-left:.85rem}.bandzeile:has(.creme){padding-left:.35rem}
+.wetterband{padding-left:var(--a8);padding-right:var(--a8)}.wetterband h2{padding:0 var(--a13)}.regen{font-size:1.06rem;gap:var(--a3)}.uv{font-size:1rem;padding:var(--a1) var(--a5)}.wetterband .alter{padding-left:var(--a13)}.bandzeile:has(.creme){padding-left:var(--a5)}
 /* Tag: Uhr, Zeit, Wäsche und Wetter in einer Karte oben */
 .brett{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
 /* Gleiche zwei Spalten wie die Karten darunter: Uhr mittig links, Wetter und Wäsche ab der Textkante der rechten Karten */
-.zeitfeld{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:var(--luft);padding:1.25rem 0}
-.uhrteil{display:flex;flex-direction:column;align-items:center;justify-self:center;gap:.5rem}.zeitfeld .zeigeruhr{width:15rem}
+.zeitfeld{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:var(--luft);padding:var(--a21) 0}
+.uhrteil{display:flex;flex-direction:column;align-items:center;justify-self:center;gap:var(--a8)}.zeitfeld .zeigeruhr{width:15rem}
 .zeitfeld .digital{font-size:3.2rem;line-height:1}.zeitfeld .datum{font-size:1.5rem;font-weight:500;line-height:1.2;margin:0;white-space:nowrap}.zeitfeld .datum b{display:block;font-size:2.6rem;line-height:1.05;letter-spacing:-.012em}.zeitfeld .datum .komma{display:none}
-.infoteil{display:flex;flex-direction:column;gap:1.25rem;justify-self:stretch;padding:0 1.25rem;text-align:left}
+.infoteil{display:flex;flex-direction:column;gap:var(--a21);justify-self:stretch;padding:0 var(--a21);text-align:left}
 .zeitfeld .wetter,.zeitfeld .waesche,.zeitfeld .wetter:not([hidden])+.waesche{margin:0;width:auto;padding:0;align-items:center}
-.zeitfeld .waesche[data-art=ja]{width:auto;margin:0 -.7rem!important;padding:.7rem!important}
+.zeitfeld .waesche[data-art=ja]{width:auto;margin:0 calc(-1*var(--a13))!important;padding:var(--a13)!important}
 /* Kinder: große Bilder */
 .kinder .spuren{grid-auto-flow:row;grid-auto-columns:auto;grid-auto-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
-.kinder .mitte{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:2.25rem;row-gap:.3rem;text-align:left;justify-items:start}
+.kinder .mitte{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:var(--a34);row-gap:var(--a5);text-align:left;justify-items:start}
 .kinder .schritt,.kinder .szene{grid-row:1/3;height:min(14.75rem,30vw)}.kinder .gross{align-self:end;font-size:3.2rem}.kinder .hinweis{align-self:start;font-size:1.35rem}
-.kinder .stein,.kinder .ende{width:5.25rem}.kinder .spur{padding:1.4rem 1.6rem 1.2rem}
+.kinder .stein,.kinder .ende{width:5.25rem}.kinder .spur{padding:var(--a21) var(--a21) var(--a21)}
 /* Kalender: ein Tag pro Zeile */
 .tage{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(max-content,1fr);overflow:auto;border-radius:var(--rk)}
-.tag{display:grid;grid-template-columns:11rem minmax(0,1fr);align-content:start;column-gap:.75rem;padding:.75rem;overflow:visible;border-top:0}
-.tag h2{grid-row:1/9;margin:.35rem 0 0}.tag>ul,.tag>p{grid-column:2}
-.tag h2{font-size:1.8rem}.tag .termin{grid-template-columns:7.4rem minmax(0,1fr);padding-top:.65rem;padding-bottom:.65rem}.tag .termin:last-child{margin-bottom:0}
+.tag{display:grid;grid-template-columns:11rem minmax(0,1fr);align-content:start;column-gap:var(--a13);padding:var(--a13);overflow:visible;border-top:0}
+.tag h2{grid-row:1/9;margin:var(--a5) 0 0}.tag>ul,.tag>p{grid-column:2}
+.tag h2{font-size:1.8rem}.tag .termin{grid-template-columns:7.4rem minmax(0,1fr);padding-top:var(--a8);padding-bottom:var(--a8)}.tag .termin:last-child{margin-bottom:0}
 .tag .termin .zeit{grid-column:1;grid-row:1/3;font-size:1.4rem}.tag .termin b{grid-column:2;grid-row:1;font-size:1.4rem}.tag .termin small{grid-column:2;grid-row:2}
 /* Bus: Haltestellen untereinander */
 .zwei{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,max-content) minmax(0,max-content)}
@@ -439,25 +440,25 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 /* Briefing */
 .briefing h1{font-size:4.2rem}.felder{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:auto}.terminfeld{grid-column:1/3}.briefing:has(.aufgaben) h1{font-size:3rem}
 /* Eltern */
-.bloecke{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.block{padding:1.2rem 1.1rem}
+.bloecke{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.block{padding:var(--a21) var(--a21)}
 }
 /* Nichts neben der Uhr: Sie bekommt die ganze Breite */
-@media(max-aspect-ratio:13/10) and (min-width:561px){.start>.seite:has(.sammel[hidden]){grid-template-columns:minmax(0,1fr);height:auto}.seite:has(.sammel[hidden]) .uhrblock{grid-row:1;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:3rem}}
+@media(max-aspect-ratio:13/10) and (min-width:561px){.start>.seite:has(.sammel[hidden]){grid-template-columns:minmax(0,1fr);height:auto}.seite:has(.sammel[hidden]) .uhrblock{grid-row:1;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:var(--a55)}}
 /* Handy: Leiste so hoch, dass Symbol und Wort in die Markierung passen */
-@media(max-width:560px){nav{height:4.3rem;border-radius:1.9rem;gap:0}nav button,nav button:last-child{flex:1 1 0;min-width:0;height:100%;flex-direction:column;gap:.1rem;font-size:.7rem;line-height:1.2;border-radius:1.55rem}nav svg,nav button:last-child svg{width:1.6rem;height:1.6rem}
+@media(max-width:560px){nav{height:4.3rem;border-radius:1.9rem;gap:0}nav button,nav button:last-child{flex:1 1 0;min-width:0;height:100%;flex-direction:column;gap:var(--a2);font-size:.7rem;line-height:1.2;border-radius:1.55rem}nav svg,nav button:last-child svg{width:1.6rem;height:1.6rem}
  .ansicht,.fuell{height:auto;min-height:100%}.start>*+*,.brett>*+*,.zwei>*+*{margin-top:var(--luft)}
- .seite,.start>.seite:has(.sammel){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto;border-top:0;padding:0}.seite .uhrblock,.busvorn .seite .uhrblock,.seite:has(.sammel) .uhrblock{grid-row:auto;grid-template-columns:9rem auto;justify-content:center;align-items:center;column-gap:2.5rem}.sammel{overflow:visible}}
+ .seite,.start>.seite:has(.sammel){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto;border-top:0;padding:0}.seite .uhrblock,.busvorn .seite .uhrblock,.seite:has(.sammel) .uhrblock{grid-row:auto;grid-template-columns:9rem auto;justify-content:center;align-items:center;column-gap:var(--a34)}.sammel{overflow:visible}}
 
 /* Heute wichtig und Zu erledigen: zwei Karten mit Stichpunkten */
 .wichtig{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--luft)}.wichtig[hidden]{display:none}
-.punkte{display:flex;flex-direction:column;padding:1rem 1.25rem;border-radius:var(--rk);background:var(--karte);color:inherit;text-align:left;overflow:hidden}
-.punkte h2{font-size:1.5rem;margin-bottom:.35rem}.punkte h2 small{font-size:1.05rem;font-weight:500;color:var(--leise);margin-left:.6rem;letter-spacing:0}
-.punkte li{position:relative;padding:.18rem 0 .18rem 1.2rem;font-size:1.25rem;line-height:1.3}
+.punkte{display:flex;flex-direction:column;padding:var(--a13) var(--a21);border-radius:var(--rk);background:var(--karte);color:inherit;text-align:left;overflow:hidden}
+.punkte h2{font-size:1.5rem;margin-bottom:var(--a5)}.punkte h2 small{font-size:1.05rem;font-weight:500;color:var(--leise);margin-left:var(--a8);letter-spacing:0}
+.punkte li{position:relative;padding:var(--a3) 0 var(--a3) var(--a21);font-size:1.25rem;line-height:1.3}
 .punkte li::before{content:"";position:absolute;left:.15rem;top:calc(50% - .225rem);width:.45rem;height:.45rem;border-radius:50%;background:var(--x-aktiv)}
 .aufgaben li b,.aufgaben li small{display:block}.mitbringen.aufgaben small{font-size:1.05rem;color:var(--leise)}
 /* Knapp: morgens haben die Kinderbilder Vorrang, im Querformat fehlt die Höhe */
-.start .punkte{padding:.7rem 1.25rem}.start .punkte h2{font-size:1.25rem;margin-bottom:.1rem}.start .punkte li{font-size:1.2rem;padding-top:.05rem;padding-bottom:.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(min-aspect-ratio:1301/1000){.start>.wichtig{display:none}.brett .punkte{padding:.7rem 1.25rem}.brett .punkte li{padding-top:.05rem;padding-bottom:.05rem}}
+.start .punkte{padding:var(--a13) var(--a21)}.start .punkte h2{font-size:1.25rem;margin-bottom:var(--a2)}.start .punkte li{font-size:1.2rem;padding-top:var(--a1);padding-bottom:var(--a1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-aspect-ratio:1301/1000){.start>.wichtig{display:none}.brett .punkte{padding:var(--a13) var(--a21)}.brett .punkte li{padding-top:var(--a1);padding-bottom:var(--a1)}}
 .brett:has(.wichtig:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto}.brett:has(.wichtig:not([hidden]))>.zeitfeld{grid-row:1/4}.brett>.wichtig{grid-column:2/4}
 @media(max-aspect-ratio:13/10) and (min-width:561px){
 .brett:has(.wichtig:not([hidden])){grid-template-rows:auto auto minmax(0,1fr) auto}.brett:has(.wichtig:not([hidden]))>.zeitfeld{grid-row:1}.brett>.wichtig{grid-column:1/3}
@@ -465,73 +466,88 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 }
 
 /* Wäsche: Knopf in der Kachel, Hinweis zum Reinholen über allem */
-.waesche{flex-wrap:wrap}.waesche>div{flex:1;min-width:0}.waesche button,.ruf button{flex-basis:100%;min-height:3.2rem;border:0;border-radius:1rem;padding:.5rem 1rem;font:700 1.2rem/1.15 Figtree,sans-serif;color:inherit;background:color-mix(in srgb,currentColor 14%,transparent)}
-.waesche button:disabled,.ruf button:disabled{opacity:.5}.waesche .fehler,.ruf .fehler{flex-basis:100%;margin:.2rem 0 0;font-size:1.05rem;line-height:1.25}
+.waesche{flex-wrap:wrap}.waesche>div{flex:1;min-width:0}.waesche button,.ruf button{flex-basis:100%;min-height:3.2rem;border:0;border-radius:1rem;padding:var(--a8) var(--a13);font:700 1.2rem/1.15 Figtree,sans-serif;color:inherit;background:color-mix(in srgb,currentColor 14%,transparent)}
+.waesche button:disabled,.ruf button:disabled{opacity:.5}.waesche .fehler,.ruf .fehler{flex-basis:100%;margin:var(--a3) 0 0;font-size:1.05rem;line-height:1.25}
 .waesche[data-art=ja] button{background:var(--pi);color:#fff}
-.waesche[data-art=rein],.zeitfeld .waesche[data-art=rein]{background:#ffb454;color:#1b2a41;--pi:#1b2a41;padding:.7rem!important}.waesche[data-art=rein] button{background:#1b2a41;color:#fff}
-.zeitfeld .waesche[data-art=rein]{margin:0 -.7rem!important}
-.ruf{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(15,17,20,.72);padding:1.5rem}.ruf[hidden]{display:none}
-.ruf section{width:min(34rem,100%);display:flex;flex-direction:column;align-items:center;gap:.9rem;text-align:center;background:#ffb454;color:#1b2a41;--pi:#1b2a41;border-radius:var(--rk);padding:2rem 1.6rem 1.6rem}
-.ruf .leinenbild{width:9rem;height:9rem}.ruf h1{margin:0;font:700 2.6rem/1.08 Figtree,sans-serif}.ruf p{margin:0 0 .6rem;font-size:1.5rem;line-height:1.25}
+.waesche[data-art=rein],.zeitfeld .waesche[data-art=rein]{background:#ffb454;color:#1b2a41;--pi:#1b2a41;padding:var(--a13)!important}.waesche[data-art=rein] button{background:#1b2a41;color:#fff}
+.zeitfeld .waesche[data-art=rein]{margin:0 calc(-1*var(--a13))!important}
+.ruf{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(15,17,20,.72);padding:var(--a21)}.ruf[hidden]{display:none}
+.ruf section{width:min(34rem,100%);display:flex;flex-direction:column;align-items:center;gap:var(--a13);text-align:center;background:#ffb454;color:#1b2a41;--pi:#1b2a41;border-radius:var(--rk);padding:var(--a34) var(--a21) var(--a21)}
+.ruf .leinenbild{width:9rem;height:9rem}.ruf h1{margin:0;font:700 2.6rem/1.08 Figtree,sans-serif}.ruf p{margin:0 0 var(--a8);font-size:1.5rem;line-height:1.25}
 .ruf button{width:100%;min-height:4.4rem;font-size:1.6rem;background:#1b2a41;color:#fff}
 .waesche[data-art=haengt] .leinenbild{--pi:currentColor!important}
-.aushaengen{grid-row:2;margin-bottom:var(--luft)}.aushaengen button{width:100%;min-height:4rem;display:flex;align-items:center;justify-content:center;gap:.8rem;border:0;border-radius:var(--rk);padding:.5rem 1.2rem;font:700 1.35rem/1.15 Figtree,sans-serif;color:inherit;background:var(--karte)}
-.aushaengen button:disabled{opacity:.5}.aushaengen .leinenbild{width:2.6rem;height:2.6rem}.aushaengen .fehler{margin:.4rem .6rem 0;font-size:1.15rem;line-height:1.25}
+.aushaengen{grid-row:2;margin-bottom:var(--luft)}.aushaengen button{width:100%;min-height:4rem;display:flex;align-items:center;justify-content:center;gap:var(--a13);border:0;border-radius:var(--rk);padding:var(--a8) var(--a21);font:700 1.35rem/1.15 Figtree,sans-serif;color:inherit;background:var(--karte)}
+.aushaengen button:disabled{opacity:.5}.aushaengen .leinenbild{width:2.6rem;height:2.6rem}.aushaengen .fehler{margin:var(--a8) var(--a8) 0;font-size:1.15rem;line-height:1.25}
 /* Wetter für fünf Tage */
 .tippbar{cursor:pointer}.tippbar:active{opacity:.75}
 .vorhersage{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--luft);--pi:var(--x-wpi);--pw:var(--x-wpw)}
-.vorhersage header{display:flex;align-items:center;gap:1.1rem}.vorhersage h1{font-size:2rem}.vorhersage header .alter{margin-left:auto;padding-right:.5rem}
+.vorhersage header{display:flex;align-items:center;gap:var(--a21)}.vorhersage h1{font-size:2rem}.vorhersage header .alter{margin-left:auto;padding-right:var(--a8)}
 .wettertage{display:grid;grid-auto-rows:minmax(0,1fr);gap:var(--luft);min-height:0}
-.wettertag{background:var(--karte);border-radius:var(--rk);padding:.6rem .6rem .7rem;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.3rem;min-height:0}
-.tagkopf{display:flex;align-items:center;gap:.9rem;background:var(--feld);border-radius:1rem;padding:.35rem 1rem .35rem .7rem}.tagkopf>div{flex:1;min-width:0}
-.tagkopf .wbild{width:3.6rem;height:3.6rem;flex:none}.tagkopf h2{font-size:1.6rem;line-height:1.15;display:flex;gap:.8rem;white-space:nowrap}.tagkopf p{margin:0;font-size:1.1rem;line-height:1.25;color:var(--leise)}
+.wettertag{background:var(--karte);border-radius:var(--rk);padding:var(--a8) var(--a8) var(--a13);display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--a5);min-height:0}
+.tagkopf{display:flex;align-items:center;gap:var(--a13);background:var(--feld);border-radius:1rem;padding:var(--a5) var(--a13) var(--a5) var(--a13)}.tagkopf>div{flex:1;min-width:0}
+.tagkopf .wbild{width:3.6rem;height:3.6rem;flex:none}.tagkopf h2{font-size:1.6rem;line-height:1.15;display:flex;gap:var(--a13);white-space:nowrap}.tagkopf p{margin:0;font-size:1.1rem;line-height:1.25;color:var(--leise)}
 .tagkopf .schutzzeit{text-align:right;color:inherit}.schutzzeit>*{display:block}
-.vorhersage .stunden{grid-auto-flow:row;grid-template-columns:repeat(8,minmax(0,1fr));align-content:center;margin:0}.vorhersage .stunden li{column-gap:.1rem}.vorhersage .stunden .wbild{width:2.2rem;height:2.2rem}.vorhersage .stunden b{font-size:1.35rem}.vorhersage .vorbei{opacity:.38}
-@media(min-aspect-ratio:1301/1000){.wettertage{grid-template-columns:repeat(5,minmax(0,1fr))}.wettertag{align-content:start;grid-template-rows:auto minmax(0,1fr);padding:.6rem}.vorhersage .stunden{padding:0 .5rem}
-.tagkopf{flex-direction:column;align-items:stretch;gap:.1rem;padding:.6rem .7rem}.tagkopf .wbild{width:3rem;height:3rem}.tagkopf>div{flex:none}.tagkopf h2{flex-direction:column;gap:0;font-size:1.45rem}.tagkopf p>span{display:block;font-size:1rem}.tagkopf .trenner{display:none}.tagkopf .schutzzeit{text-align:left}.schutzzeit b{font-size:1rem}
-.vorhersage .stunden{grid-template-columns:1fr;align-content:space-evenly;margin:0}.vorhersage .stunden li{grid-template-columns:3.9rem 2.2rem 2.7rem 1fr;column-gap:.15rem;justify-content:stretch;justify-items:start}.vorhersage .stunden .um{grid-column:auto;font-size:1rem}.vorhersage .stunden .wbild{width:2rem;height:2rem}.vorhersage .stunden b{font-size:1.3rem}.vorhersage .stunden .werte{grid-column:auto;margin:0}.vorhersage .regen{font-size:1rem}.vorhersage .stunden .tropfen{display:none}}
+.vorhersage .stunden{grid-auto-flow:row;grid-template-columns:repeat(8,minmax(0,1fr));align-content:center;margin:0}.vorhersage .stunden li{column-gap:var(--a2)}.vorhersage .stunden .wbild{width:2.2rem;height:2.2rem}.vorhersage .stunden b{font-size:1.35rem}.vorhersage .vorbei{opacity:.38}
+@media(min-aspect-ratio:1301/1000){.wettertage{grid-template-columns:repeat(5,minmax(0,1fr))}.wettertag{align-content:start;grid-template-rows:auto minmax(0,1fr);padding:var(--a8)}.vorhersage .stunden{padding:0 var(--a8)}
+.tagkopf{flex-direction:column;align-items:stretch;gap:var(--a2);padding:var(--a8) var(--a13)}.tagkopf .wbild{width:3rem;height:3rem}.tagkopf>div{flex:none}.tagkopf h2{flex-direction:column;gap:0;font-size:1.45rem}.tagkopf p>span{display:block;font-size:1rem}.tagkopf .trenner{display:none}.tagkopf .schutzzeit{text-align:left}.schutzzeit b{font-size:1rem}
+.vorhersage .stunden{grid-template-columns:1fr;align-content:space-evenly;margin:0}.vorhersage .stunden li{grid-template-columns:3.9rem 2.2rem 2.7rem 1fr;column-gap:var(--a2);justify-content:stretch;justify-items:start}.vorhersage .stunden .um{grid-column:auto;font-size:1rem}.vorhersage .stunden .wbild{width:2rem;height:2rem}.vorhersage .stunden b{font-size:1.3rem}.vorhersage .stunden .werte{grid-column:auto;margin:0}.vorhersage .regen{font-size:1rem}.vorhersage .stunden .tropfen{display:none}}
 /* Unsere Buslinien */
 .linie.unsere{background:#1f7a45;color:#fff}[data-licht=abend] .linie.unsere{background:#7db892;color:#181a1e}
-.buskopf{display:flex;align-items:center;justify-content:space-between;gap:1rem}.buszeit{margin:0 0 var(--luft);padding-right:1.1rem;font:700 2.9rem/1 Figtree,sans-serif;font-variant-numeric:tabular-nums}
+.buskopf{display:flex;align-items:center;justify-content:space-between;gap:var(--a13)}.buszeit{margin:0 0 var(--luft);padding-right:var(--a21);font:700 2.9rem/1 Figtree,sans-serif;font-variant-numeric:tabular-nums}
 .linie.zug{background:#cdd3dd;color:#1c2940;font-size:1.15rem}[data-licht=abend] .linie.zug{background:#8f97a3;color:#181a1e}
 .bus .zwei{grid-template-rows:minmax(0,1fr)}.bus .zwei .tafel{overflow:hidden}.bus .fahrten{overscroll-behavior:contain;scrollbar-width:none}.bus .fahrten::-webkit-scrollbar{display:none}.bus .fahrt{flex:none}.bus .fahrten.folgt{-webkit-mask-image:linear-gradient(#000 calc(100% - 3.5rem),transparent);mask-image:linear-gradient(#000 calc(100% - 3.5rem),transparent)}
 @media(max-aspect-ratio:13/10){.bus .zwei{grid-template-rows:minmax(0,max-content) max-content}}
-.wechsel{min-height:3rem;padding:.6rem 1.25rem;border-radius:1.5rem;font:700 1.1rem Figtree,sans-serif;background:var(--feld);color:inherit;white-space:nowrap;align-self:flex-start;justify-self:start}.sammel{position:relative}.sammel>.wechsel{position:absolute;top:.55rem;right:.6rem;min-height:2.6rem;padding:.3rem 1rem;font-size:1rem}.sammel:has(>.wechsel:not([hidden])){padding-top:1.15rem}.sammel:has(>.wechsel:not([hidden])) h2{margin-bottom:.55rem}.zeitfeld .wechsel{background:rgba(255,255,255,.14)}
+.wechsel{min-height:3rem;padding:var(--a8) var(--a21);border-radius:1.5rem;font:700 1.1rem Figtree,sans-serif;background:var(--feld);color:inherit;white-space:nowrap;align-self:flex-start;justify-self:start}.sammel{position:relative}.sammel>.wechsel{position:absolute;top:var(--a8);right:var(--a8);min-height:2.6rem;padding:var(--a5) var(--a13);font-size:1rem}.sammel:has(>.wechsel:not([hidden])){padding-top:var(--a21)}.sammel:has(>.wechsel:not([hidden])) h2{margin-bottom:var(--a8)}.zeitfeld .wechsel{background:rgba(255,255,255,.14)}
 
 /* ===== Kinder: Mein Tag ===== */
 .ansicht.kinder{display:block}
 .meintag{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--luft);height:100%}
 .tagkarten{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--luft);min-height:0}
-.tagkarte{background:var(--k1);border-radius:var(--rk);padding:1.1rem 1.25rem 1.25rem;display:flex;flex-direction:column;gap:.9rem;overflow:hidden}
+.tagkarte{background:var(--k1);border-radius:var(--rk);padding:var(--a21) var(--a21) var(--a21);display:flex;flex-direction:column;gap:var(--a13);overflow:hidden}
 .tagkarte[data-kind="2"]{background:var(--k2)}
-.tagkarte header{display:flex;align-items:center;gap:.9rem}
+.tagkarte header{display:flex;align-items:center;gap:var(--a13)}
 .kfigur{width:4rem;height:4rem;flex:none}.tagkarte h2{font-size:2.5rem;flex:none}
 .satz{flex:1;font-size:1.25rem;line-height:1.25}.satz span,.satz b{display:block}
 .tagkarte .vorlesen{position:static;flex:none}.tagkarte[data-kind="2"] .vorlesen{color:var(--k2)}
-.pfad{list-style:none;padding:.45rem 0 0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative}
+.pfad{list-style:none;padding:var(--a8) 0 0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative}
 .pfad:before{content:"";position:absolute;top:3.1rem;left:calc(50%/var(--n));right:calc(50%/var(--n));height:.55rem;border-radius:.3rem;background:var(--x-offen1)}
 .tagkarte[data-kind="2"] .pfad:before{background:var(--x-offen2)}
-.pfad li{position:relative;text-align:center;padding:0 .25rem}
+.pfad li{position:relative;text-align:center;padding:0 var(--a5)}
 .pfad b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1.2rem;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}.pfad small{display:block;font-size:1.1rem;line-height:1.3}
-.kreis{position:relative;display:block;width:5.8rem;height:5.8rem;padding:1.1rem;margin:0 auto .5rem;border-radius:50%;background:var(--x-kreis1)}
+.kreis{position:relative;display:block;width:5.8rem;height:5.8rem;padding:1.1rem;margin:0 auto var(--a8);border-radius:50%;background:var(--x-kreis1)}
 .tagkarte[data-kind="2"] .pfad .kreis{background:var(--x-kreis2)}
 .pfad .vorbei svg{opacity:.35}.pfad .vorbei b,.pfad .vorbei small{opacity:.7}.pfad .dran .kreis{box-shadow:0 0 0 .38rem var(--tinte)}.pfad .dran small{font-weight:700}
-.pfadmehr{font-size:1.1rem;text-align:center;margin-top:-.4rem}
+.pfadmehr{font-size:1.1rem;text-align:center;margin-top:calc(-1*var(--a8))}
 .kfelder{display:flex;gap:var(--luft);flex:1;min-height:0}
-.kfeld{background:var(--karte);border-radius:1.1rem;padding:.85rem 1rem;flex:1 1 0;display:flex;flex-direction:column}.kfeld:first-child{flex-grow:1.25}.kfeld h3{font-size:1.25rem}
-.aufgaben{list-style:none;padding:0;display:flex;flex:1;align-items:center;gap:.4rem}.aufgaben li{flex:1;text-align:center}
+.kfeld{background:var(--karte);border-radius:1.1rem;padding:var(--a13) var(--a13);flex:1 1 0;display:flex;flex-direction:column}.kfeld:first-child{flex-grow:1.25}.kfeld h3{font-size:1.25rem}
+.aufgaben{list-style:none;padding:0;display:flex;flex:1;align-items:center;gap:var(--a8)}.aufgaben li{flex:1;text-align:center}
 .aufgabe{width:100%;touch-action:none;font:600 1.1rem/1.2 Figtree,sans-serif}.aufgabe .kreis{width:6.4rem;height:6.4rem;padding:0;background:var(--feld)}.aufgabe .bild{position:absolute;inset:18%}.aufgabe.haelt .kreis{transform:scale(.97)}
 .aufgabe.fertig .bild{opacity:.35}.aufgabe .haken{position:absolute;right:-.2rem;top:-.2rem;width:2.1rem;height:2.1rem;padding:.4rem;border-radius:50%;background:#1e7f45;color:#fff}
-.vorfreude{flex:1;display:flex;align-items:center;gap:1rem}.vorfreude .bild{width:4.6rem;height:4.6rem;flex:none}.vorfreude b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;hyphens:auto;font-size:1.25rem;line-height:1.2;overflow-wrap:anywhere}.vorfreude small{font-size:1.1rem}
-.monde{display:flex;flex-wrap:wrap;gap:.25rem;margin:.35rem 0 .2rem}.monde i{width:1.6rem;height:1.6rem}
+.vorfreude{flex:1;display:flex;align-items:center;gap:var(--a13)}.vorfreude .bild{width:4.6rem;height:4.6rem;flex:none}.vorfreude b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;hyphens:auto;font-size:1.25rem;line-height:1.2;overflow-wrap:anywhere}.vorfreude small{font-size:1.1rem}
+.monde{display:flex;flex-wrap:wrap;gap:var(--a5);margin:var(--a5) 0 var(--a3)}.monde i{width:1.6rem;height:1.6rem}
 .starter{display:grid;grid-template-columns:1fr 1fr;gap:var(--luft)}
-.starter button{display:flex;align-items:center;gap:1rem;text-align:left;background:var(--karte);border-radius:var(--rk);padding:.8rem 1.3rem}.starter svg{width:3.4rem;height:3.4rem;flex:none}.starter b{display:block;font-size:1.4rem;line-height:1.2}.starter small{font-size:1.1rem}.starter .passt{box-shadow:inset 0 0 0 .25rem var(--tinte)}
+.starter button{display:flex;align-items:center;gap:var(--a13);text-align:left;background:var(--karte);border-radius:var(--rk);padding:var(--a13) var(--a21)}.starter svg{width:3.4rem;height:3.4rem;flex:none}.starter b{display:block;font-size:1.4rem;line-height:1.2}.starter small{font-size:1.1rem}.starter .passt{box-shadow:inset 0 0 0 .25rem var(--tinte)}
 .ansicht.kinder:has(.laufkopf){display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--luft)}
-.laufkopf{display:flex;align-items:center;justify-content:space-between}.laufkopf h1{font-size:1.6rem;padding-right:.6rem}.laufkopf .knopf.leise{background:var(--karte);border-radius:2rem}
+.laufkopf{display:flex;align-items:center;justify-content:space-between}.laufkopf h1{font-size:1.6rem;padding-right:var(--a8)}.laufkopf .knopf.leise{background:var(--karte);border-radius:2rem}
 /* Schritte stehen auf ruhigen Kreisen, der aktuelle hat einen Ring */
 .stein,.ende{background:var(--x-kreis1);padding:.75rem;border-radius:50%}.spur[data-kind="2"] .stein,.spur[data-kind="2"] .ende{background:var(--x-kreis2)}.stein.dran{box-shadow:0 0 0 .25rem var(--tinte)}
 [data-licht=abend] .spur,[data-licht=abend] .tagkarte{--p1:#cf6450;--p2:#78a5d8}
-.wochentage{flex-basis:100%;display:flex;gap:.35rem;padding:.2rem 0 .5rem}.wochentage button{flex:1;min-height:2.75rem;border-radius:.75rem;background:var(--feld);font-weight:600}.wochentage [aria-pressed=true]{background:var(--tinte);color:var(--grund)}
+.wochentage{flex-basis:100%;display:flex;gap:var(--a5);padding:var(--a3) 0 var(--a8)}.wochentage button{flex:1;min-height:2.75rem;border-radius:.75rem;background:var(--feld);font-weight:600}.wochentage [aria-pressed=true]{background:var(--tinte);color:var(--grund)}
 .aufgabenliste li{flex-wrap:wrap}
 @media(max-aspect-ratio:13/10){.tagkarten{grid-auto-flow:row;grid-auto-rows:minmax(0,1fr)}}
 [data-licht=abend] .aufgabe .kreis{background:var(--x-kreis1)}[data-licht=abend] .tagkarte[data-kind="2"] .aufgabe .kreis{background:var(--x-kreis2)}
+
+/* ===== Rhythmus: 5 in der Zeile, 8 zwischen Zeilen, 13 zwischen Karten, 21 bis zum Kartenrand und zwischen Abschnitten ===== */
+.brett .tafel,.brett .plan,.zwei .tafel,.zwei .tafel+.tafel,.feld{padding:var(--a21) var(--a13) var(--a13)}
+.plan h2,.brett .tafel h2{margin-bottom:var(--a8)}.zwei .tafel h2,.feld h2{margin-bottom:var(--a13)}
+.tafel{gap:0}
+.plan h2:not(:first-child){margin-top:var(--a21)}
+.zimmer{padding:var(--a21)}.zimmer .lampe{top:var(--a21);right:var(--a21)}
+.tagkarte{padding:var(--a21);gap:var(--a13)}.kfeld{padding:var(--a13) var(--a21)}
+.starter button{padding:var(--a13) var(--a21);gap:var(--a21)}
+@media(max-aspect-ratio:13/10) and (min-width:561px){
+.tag{padding:var(--a13)}.tag h2{margin-top:var(--a8);padding-left:var(--a8)}
+.start .spur,.kinder .spur{padding:var(--a21)}.start .vorlesen,.kinder .vorlesen{top:var(--a21);right:var(--a21)}
+.zeitfeld{padding:var(--a21) 0}.infoteil{gap:var(--a21)}.uhrteil{gap:var(--a13)}
+.block{padding:var(--a21)}
+}
