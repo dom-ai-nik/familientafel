@@ -8,6 +8,8 @@ export const HALTE = {
 export const nachLoebtau = a => /Löbtau/.test(a.ziel);
 /** S-Bahn und Regionalbahn, also kein Bus. */
 export const istZug = a => a.art === 'SuburbanRailway' || a.art === 'Train' || /^(S|RB|RE)\s?\d/.test(a.linie);
+/** Züge stadtauswärts über Freital, Tharandt und Freiberg, auch wenn sie erst dahinter enden. */
+export const stadtauswaerts = a => istZug(a) && /Freital|Tharandt|Edle Krone|Klingenberg|Colmnitz|Bobritzsch|Muldenhütten|Freiberg|Oederan|Flöha|Chemnitz|Hohenstein|Egidien|Glauchau|Zwickau|^Hof\b/.test(a.ziel);
 /** Ab Altplauen zählt nur die 160. 62, 63 und 85 fahren auch ab S-Bahnhof Plauen, der näher liegt. */
 export const einstieg = a => a.halt !== 'altplauen' || a.linie === '160';
 

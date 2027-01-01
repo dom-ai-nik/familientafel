@@ -1,7 +1,7 @@
 // Abfahrten: beide Haltestellen, dazu die Bausteine für den Startbildschirm.
 import { h, wennNeu, jetzt, uhrzeit, um, minBis, nMinuten } from '../kern.js';
 import { konfig, hatDienst } from '../konfig.js';
-import { HALTE, nachLoebtau, einstieg, istZug, erreichbar } from '../daten/abfahrten.js';
+import { HALTE, nachLoebtau, einstieg, istZug, stadtauswaerts, erreichbar } from '../daten/abfahrten.js';
 
 /** Wann muss ich losgehen, damit ich diesen Bus kriege? */
 export const losgehen = a => new Date(a.ab - konfig.weg[a.halt] * 60000);
@@ -68,7 +68,7 @@ export default {
       update() {
         zeit.textContent = uhrzeit(jetzt());
         for (const k of ['plauen', 'altplauen']) {
-          const q = ctx.daten[k], l = erreichbar(q?.wert || [], konfig.weg).filter(a => einstieg(a) && (alle || k === 'altplauen' || istZug(a) || nachLoebtau(a))); // die 160 und die Züge immer in beide Richtungen
+          const q = ctx.daten[k], l = erreichbar(q?.wert || [], konfig.weg).filter(a => einstieg(a) && (alle || k === 'altplauen' || (istZug(a) && !stadtauswaerts(a)) || nachLoebtau(a))); // die 160 immer in beide Richtungen, Züge stadtauswärts nur unter "Alle Richtungen"
           t[k].update(k === 'altplauen' ? l.slice(0, 4) : l, q, { zeigeHalt: false });
         }
         rest();
