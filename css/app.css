@@ -576,4 +576,4 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 }
 .kalender .tage.einzeln{grid-template-columns:minmax(0,1fr);overflow:auto}.tage.einzeln .tag{overflow:auto}
 @media(max-width:560px){.kalender .tage{grid-template-columns:minmax(0,1fr)}.kalender .leiste h1{white-space:normal}}
-[data-licht=abend] .kalender .tag.heute{background:#3a4453}.tage:not(.einzeln) .tag{cursor:pointer}
+:root:not([data-licht=abend]) .kalender .tag.heute{background:#d3dff0;color:var(--tinte)}:root:not([data-licht=abend]) .kalender .tag.heute h2 small{color:var(--leise)}.tage:not(.einzeln) .tag{cursor:pointer}
