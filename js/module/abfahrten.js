@@ -59,14 +59,19 @@ export default {
     const wahl = h('div', { class: 'umschalter', role: 'group', 'aria-label': 'Richtung' }, [[false, 'Nach Löbtau'], [true, 'Alle Richtungen']].map(([w, n]) =>
       h('button', { type: 'button', 'aria-pressed': w === alle, onclick: e => { alle = w; wahl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); ctx.neu(); } }, n)));
     const t = { plauen: tafel('S-Bahnhof Plauen'), altplauen: tafel('Altplauen') };
+    // S-Bahnhof Plauen zeigt alles und lässt sich schieben. Unten läuft die Liste aus, solange noch etwas folgt.
+    const rolle = t.plauen.el.querySelector('.fahrten');
+    const rest = () => rolle.classList.toggle('folgt', rolle.scrollHeight - rolle.scrollTop - rolle.clientHeight > 8);
+    rolle.addEventListener('scroll', rest, { passive: true });
     const zeit = h('p', { class: 'buszeit', 'aria-label': 'Aktuelle Uhrzeit' });
     return { el: h('div', { class: 'ansicht bus' }, h('div', { class: 'buskopf' }, wahl, zeit), h('div', { class: 'zwei' }, t.plauen.el, t.altplauen.el)),
       update() {
         zeit.textContent = uhrzeit(jetzt());
         for (const k of ['plauen', 'altplauen']) {
           const q = ctx.daten[k], l = erreichbar(q?.wert || [], konfig.weg).filter(a => einstieg(a) && (alle || k === 'altplauen' || istZug(a) || nachLoebtau(a))); // die 160 und die Züge immer in beide Richtungen
-          t[k].update(l.slice(0, innerHeight > innerWidth ? (k === 'plauen' ? 8 : 5) : 7), q, { zeigeHalt: false });
+          t[k].update(k === 'altplauen' ? l.slice(0, 4) : l, q, { zeigeHalt: false });
         }
+        rest();
       } };
   },
 };
