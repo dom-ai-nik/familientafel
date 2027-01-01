@@ -6,13 +6,15 @@ import { HALTE, nachLoebtau, erreichbar } from '../daten/abfahrten.js';
 /** Wann muss ich losgehen, damit ich diesen Bus kriege? */
 export const losgehen = a => new Date(a.ab - konfig.weg[a.halt] * 60000);
 
+/** Unsere Linien nach Löbtau: 63 ab S-Bahnhof Plauen, 160 ab Altplauen. Ihre Nummer steht auf Grün. */
+const unsere = a => nachLoebtau(a) && ((a.halt === 'plauen' && a.linie === '63') || (a.halt === 'altplauen' && a.linie === '160'));
+
 /** Der Weg zur Kita: 63 ab S-Bahnhof Plauen oder 160 ab Altplauen, sobald jemand vom Schulweg zurück ist. */
 export function kitaPlan(ctx) {
   const kind = konfig.kinder.find(k => k.ziel === 'kita');
   if (!kind || !hatDienst(kind)) return null;
   const ab = um(jetzt(), kind.los), alle = ctx.daten.kita?.wert || [];
-  const passt = a => nachLoebtau(a) && ((a.halt === 'plauen' && a.linie === '63') || (a.halt === 'altplauen' && a.linie === '160'));
-  const moeglich = erreichbar(alle.filter(a => passt(a) && !a.aus), konfig.weg, ab).sort((a, b) => a.ab - b.ab);
+  const moeglich = erreichbar(alle.filter(a => unsere(a) && !a.aus), konfig.weg, ab).sort((a, b) => a.ab - b.ab);
   // Zuerst die nächste Fahrt jeder Linie, damit 63 und 160 immer beide zu sehen sind.
   const erste = moeglich.filter((a, i) => moeglich.findIndex(b => b.linie === a.linie) === i);
   const wahl = [...erste, ...moeglich.filter(a => !erste.includes(a))].slice(0, 3);
@@ -24,7 +26,7 @@ const losText = (a, kurz) => { const m = minBis(losgehen(a)); return m > 0 ? `in
 /** Eine Zeile der Tafel. */
 export function zeile(a, { gross = false, zeigeHalt = true, knapp = false } = {}) {
   return h('li', { class: `fahrt${gross ? ' vorn' : ''}${a.aus ? ' aus' : ''}${!a.aus && minBis(losgehen(a)) <= 0 ? ' eilig' : ''}` },
-    h('span', { class: 'linie', 'data-art': a.art }, a.linie),
+    h('span', { class: `linie${unsere(a) ? ' unsere' : ''}`, 'data-art': a.art }, a.linie),
     h('span', { class: 'wohin' }, h('b', {}, zeigeHalt ? HALTE[a.halt].name : a.ziel), h('small', {}, zeigeHalt ? `nach ${a.ziel}` : a.steig ? `Steig ${a.steig}` : '')),
     h('span', { class: 'wann' }, h('b', {}, uhrzeit(new Date(a.ab))), h('small', {}, a.aus ? 'fällt aus' : a.spaet > 0 ? `${a.spaet} Min. später` : a.live ? 'pünktlich' : 'geplant')),
     !a.aus && !knapp && h('span', { class: 'los' }, losText(a, gross)));
