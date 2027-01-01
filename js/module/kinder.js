@@ -1,6 +1,7 @@
 // Kinderroutine: eine Spur pro Kind, ein Schritt nach dem anderen.
 import { h, wennNeu, jetzt, tagKey, um, minuteDesTages, nMinuten, speicher, sprich, klang, halten } from '../kern.js';
 import { konfig, SCHRITTE, hatDienst } from '../konfig.js';
+import { bettzeit } from '../daten/ablauf.js';
 import { SCHRITTBILD, FIGUR, SZENE, ZEICHEN } from '../bilder.js';
 
 // --- Zustand: gilt für einen Tag ------------------------------------------------
@@ -30,8 +31,8 @@ function lage(kind, teil) {
 export function restzeit(kind, teil, plan) {
   const d = jetzt();
   if (teil === 'abend') {
-    const m = Math.ceil((um(d, kind.bett) - d) / 60000);
-    return m > 0 ? { min: m, bis: um(d, kind.bett), text: 'bis zum Bett' } : { min: 0, satz: 'Schlafenszeit' };
+    const bett = bettzeit(kind, d), m = Math.ceil((bett - d) / 60000);
+    return m > 0 ? { min: m, bis: bett, text: 'bis zum Bett' } : { min: 0, satz: 'Schlafenszeit' };
   }
   if (!hatDienst(kind)) return { satz: 'Heute ist frei' };
   const los = kind.ziel === 'kita' && plan?.los ? plan.los : um(d, kind.los), s = (los - d) / 1000;

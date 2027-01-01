@@ -1,6 +1,7 @@
 // Rahmen der App: Leiste, Tageszeit, Daten holen. Funktionen stecken in js/module.
 import { h, jetzt, setzeTon, minuten, speicher, stelleUhr, stille, uhrVerstellt, um } from './kern.js';
 import { konfig, phase, verbinde } from './konfig.js';
+import { ablauf } from './daten/ablauf.js';
 import { ZEICHEN } from './bilder.js';
 import { holeAbfahrten } from './daten/abfahrten.js';
 import { holeFamilie, liesCode } from './daten/familie.js';
@@ -58,6 +59,8 @@ const ctx = {
     takt();
   },
   neu() { sicht?.update(); ruf.update(ctx); },
+  /** Nach einem Wechsel der Ansicht sofort neu zeichnen und die passenden Daten holen. */
+  takt: () => takt(),
   async lade(k) {
     const q = daten[k]; if (q.laeuft) return false;
     q.laeuft = true; q.naechste = Date.now() + QUELLEN[k].alle * 1000;
@@ -86,9 +89,8 @@ function takt() {
   meldeWach();
   if (uhrVerstellt() && seitTipp() > 300) { beendeProbe(); return; }
   if (modul && modul.id !== 'jetzt' && seitTipp() > (modul.id === 'eltern' ? 300 : 90)) { ctx.gehe('jetzt'); return; }
-  const p = phase();
-  ctx.phase = p === 'nacht' ? 'spaet' : p;
-  const licht = ctx.phase === 'abend' || ctx.phase === 'spaet' ? 'abend' : 'tag';
+  ctx.phase = ablauf().phase;
+  const licht = ctx.phase === 'abend' || ctx.phase === 'spaet' || phase() === 'abend' ? 'abend' : 'tag';
   if (document.documentElement.dataset.licht !== licht) document.documentElement.dataset.licht = licht;
   try { sicht?.update(); ruf.update(ctx); } catch (e) { console.error(e); }
   for (const k of modul?.braucht(ctx) || []) if (Date.now() >= daten[k].naechste && !daten[k].laeuft) ctx.lade(k);
@@ -109,7 +111,7 @@ function wacheAuf() {
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-const FASSUNG = '1.10.7'; // muss zu version.json passen
+const FASSUNG = '1.11.0'; // muss zu version.json passen
 async function pruefeFassung(sofort = false) {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;

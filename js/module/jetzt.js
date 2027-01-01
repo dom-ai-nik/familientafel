@@ -9,6 +9,7 @@ import { termin, nichtVerbunden, standFamilie } from './kalender.js';
 import { heutigesBriefing, mitbringen, wichtig } from './briefing.js';
 import { wetterband, jetztWetter, morgenWetter } from './wetter.js';
 import { waeschekachel } from './waesche.js';
+import { ablauf, wechsle } from '../daten/ablauf.js';
 import { inHuelle } from '../huelle.js';
 
 // --- Zeigeruhr. Der farbige Keil läuft vom Minutenzeiger bis zum Losgehen. ----------------
@@ -32,6 +33,16 @@ export function uhr() {
   } };
 }
 
+/** Wechselt zwischen Standardansicht und Routine. Steht in beiden Ansichten oben rechts. */
+function wechselknopf(ctx) {
+  const el = h('button', { class: 'wechsel', type: 'button', onclick: () => { wechsle(); ctx.takt(); } });
+  return { el, update() {
+    const a = ablauf(); el.hidden = !a.knopf;
+    const text = a.routine ? 'Standardansicht' : a.teil === 'morgen' ? 'Morgenroutine starten' : 'Abendroutine starten';
+    wennNeu(el, text, () => text);
+  } };
+}
+
 const laeuftUeber = e => !e.hidden && e.scrollHeight > e.clientHeight + 2;
 
 // --- Morgen und Abend: Kinderspuren mit Uhr -------------------------------------------------
@@ -42,8 +53,8 @@ function routine(teil, ctx) {
   const seite = h('aside', { class: 'seite' }, h('div', { class: 'uhrblock' }, u.el, digital), sammel);
   // Morgens das Wetter von heute unter den Spuren, abends ein kurzer Blick auf morgen in der Seitenleiste.
   const band = teil === 'morgen' ? wetterband({ auf: () => ctx.gehe('vorhersage') }) : null, morgen = teil === 'abend' ? morgenWetter({ auf: () => ctx.gehe('vorhersage') }) : null;
-  const waesche = waeschekachel(), heute = teil === 'morgen' ? wichtig(ctx) : null;
-  if (morgen) sammel.append(morgen.el); sammel.append(waesche.el);
+  const waesche = waeschekachel(), heute = teil === 'morgen' ? wichtig(ctx) : null, wechsel = wechselknopf(ctx);
+  if (morgen) sammel.append(morgen.el); sammel.append(waesche.el, wechsel.el);
   const el = h('div', { class: `ansicht start ${teil}` }, s.el, heute?.el, band?.el, seite);
   return { el, update() {
     const plan = teil === 'morgen' ? kitaPlan(ctx) : null;
@@ -60,7 +71,7 @@ function routine(teil, ctx) {
     tasche.hidden = !l.length;
     wennNeu(tasche, l, () => morgens ? [h('h2', {}, 'Mitnehmen'), mitbringen(l)] : [h('h2', {}, 'Morgen'), h('ul', {}, l.map(x => termin(x, tag, ctx)))]);
     // Bus, Mitnehmen und Termine gehen vor: Die Wäsche weicht, wenn der Platz fehlt.
-    waesche.update(ctx); sammel.hidden = false;
+    waesche.update(ctx); wechsel.update(); sammel.hidden = false;
     if ([sammel, tasche, bus.el, morgen?.el].some(e => e && laeuftUeber(e))) waesche.el.hidden = true;
     sammel.hidden = [...sammel.children].every(e => e.hidden);
   } };
@@ -79,15 +90,15 @@ function kuerze(plan) {
 
 // --- Tag und später Abend: Uhr, Termine, Bus ---------------------------------------------------
 function brett(ctx, spaet) {
-  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), waesche = waeschekachel(), band = wetterband({ titel: 'Wetter heute', auf: () => ctx.gehe('vorhersage') });
+  const u = uhr(), digital = h('p', { class: 'digital' }), datum = h('p', { class: 'datum' }), draussen = jetztWetter(), waesche = waeschekachel(), wechsel = wechselknopf(ctx), band = wetterband({ titel: 'Wetter heute', auf: () => ctx.gehe('vorhersage') });
   const plan = h('section', { class: 'plan' }), bus = tafel('Nach Löbtau'), heute = wichtig(ctx);
-  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, h('div', { class: 'uhrteil' }, u.el, digital), h('div', { class: 'infoteil' }, datum, draussen.el, waesche.el)), heute.el, plan, bus.el, band.el), update() {
+  return { el: h('div', { class: 'ansicht brett' }, h('section', { class: 'zeitfeld' }, h('div', { class: 'uhrteil' }, u.el, digital), h('div', { class: 'infoteil' }, datum, draussen.el, waesche.el, wechsel.el)), heute.el, plan, bus.el, band.el), update() {
     const d = jetzt(), q = ctx.daten.familie, t = q?.wert?.termine;
     u.update(); digital.textContent = uhrzeit(d); wennNeu(datum, tagKey(d), () => { const [tag, rest] = datumLang(d).split(', '); return [h('b', {}, tag), h('span', { class: 'komma' }, ', '), h('span', {}, rest)]; });
     // Spät am Abend zählt der nächste Tag. Nach Mitternacht heißt er schon „heute“.
     const vor = spaet && d.getHours() >= 12;
     heute.update({ hinweise: !vor });
-    draussen.update(ctx.daten.wetter); waesche.update(ctx); band.update(ctx.daten.wetter, d, d.getHours(), vor ? 'Wetter heute Nacht' : 'Wetter heute');
+    draussen.update(ctx.daten.wetter); waesche.update(ctx); wechsel.update(); band.update(ctx.daten.wetter, d, d.getHours(), vor ? 'Wetter heute Nacht' : 'Wetter heute');
     if (wennNeu(plan, [tagKey(d), Math.floor(d / 300000), q?.stand, vor, !!konfig.quelle, plan.clientHeight, plan.clientWidth, document.fonts?.status], () => {
       if (!t) return [h('h2', {}, 'Heute'), konfig.quelle ? h('p', { class: 'frei' }, 'Kalender wird geladen.') : nichtVerbunden(ctx)];
       const block = (name, tag) => {

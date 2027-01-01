@@ -1,5 +1,5 @@
 // Elternbereich: alles, was sich einstellen lässt. Davor steht eine Rechenaufgabe.
-import { h, jetzt, stelleUhr, uhrVerstellt, setzeTon, sprich, um } from '../kern.js';
+import { h, jetzt, stelleUhr, uhrVerstellt, setzeTon, sprich, um, plusTage } from '../kern.js';
 import { konfig, sichere, SCHRITTE, hatDienst, stelleDienst, verbinde } from '../konfig.js';
 import { SCHRITTBILD, FIGUR, ZEICHEN } from '../bilder.js';
 import { liesCode } from '../daten/familie.js';
@@ -98,7 +98,8 @@ export default {
     const update = () => { if (!ordneSpalten || lage === quer.matches) return; lage = quer.matches; ordneSpalten(!lage); };
     const oeffne = () => {
       const probe = [['morgen', 'Morgen', '7:05'], ['kita', 'Kita-Weg', '7:42'], ['tag', 'Tag', '14:30'], ['abend', 'Abend', '18:25']];
-      const naechsterSchultag = () => { const d = jetzt(); for (let i = 0; i < 60 && !konfig.kinder.every(k => hatDienst(k, d)); i++) d.setDate(d.getDate() + 1); return d; };
+      // Der Abend zählt nur vor einem Schultag, deshalb muss auch der Tag danach einer sein.
+      const naechsterSchultag = () => { const d = jetzt(), voll = t => konfig.kinder.every(k => hatDienst(k, t)); for (let i = 0; i < 90 && !(voll(d) && voll(plusTage(d, 1))); i++) d.setDate(d.getDate() + 1); return d; };
       const vollbild = document.fullscreenEnabled && !document.fullscreenElement && !matchMedia('(display-mode: fullscreen)').matches;
       el.replaceChildren(h('div', { class: 'leiste' }, h('h1', {}, 'Elternbereich'), h('button', { class: 'knopf', type: 'button', onclick: () => ctx.gehe('jetzt') }, 'Fertig')),
         flaeche);
