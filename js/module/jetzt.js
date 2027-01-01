@@ -72,7 +72,10 @@ function routine(teil, ctx) {
     wennNeu(tasche, l, () => morgens ? [h('h2', {}, 'Mitnehmen'), mitbringen(l)] : [h('h2', {}, 'Morgen'), kurzliste(l, tag, ctx, 'kurz')]);
     // Bus, Mitnehmen und Termine gehen vor: Die Wäsche weicht, wenn der Platz fehlt.
     waesche.update(ctx); wechsel.update(); sammel.hidden = false;
-    if ([sammel, tasche, bus.el, morgen?.el].some(e => e && laeuftUeber(e))) waesche.el.hidden = true;
+    const voll = () => [sammel, tasche, bus.el, morgen?.el].some(e => e && laeuftUeber(e));
+    sammel.classList.remove('eng');
+    if (voll()) waesche.el.hidden = true;
+    if (morgens) sammel.classList.toggle('eng', voll()); else kuerze(tasche, voll);
     sammel.hidden = [...sammel.children].every(e => e.hidden);
   } };
 }
@@ -89,8 +92,8 @@ function kurzliste(l, tag, ctx, kl) {
 }
 
 /** Zu viele Termine: ganze Zeilen zeigen und den Rest zählen, statt eine Zeile anzuschneiden. */
-function kuerze(plan) {
-  while (plan.scrollHeight > plan.clientHeight + 1) {
+function kuerze(plan, voll = () => plan.scrollHeight > plan.clientHeight + 1) {
+  while (voll()) {
     const l = [...plan.querySelectorAll('li')].at(-1); if (!l) break;
     const ul = l.parentNode; l.remove(); zaehle(ul, +ul.dataset.rest + 1);
   }
