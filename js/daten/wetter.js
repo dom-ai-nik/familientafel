@@ -28,11 +28,12 @@ const stunde = x => +x.um.slice(11, 13);
 const vonTag = (w, tag) => (w?.stunden || []).filter(x => x.um.startsWith(tagKey(tag)));
 
 /**
- * Der Tagesverlauf in höchstens `hoechstens` Feldern, von `ab` bis 20 Uhr.
+ * Der Verlauf von der Stunde `ab` bis in die Nacht in höchstens `hoechstens` Feldern: bis 2 Uhr, spät am Abend mindestens sechs Stunden weit.
  * Fasst ein Feld mehrere Stunden zusammen, zählen höchster Regen-, UV- und Wetterwert.
  */
 export function verlauf(w, tag, ab = 7, hoechstens = 7) {
-  const l = vonTag(w, tag).filter(x => stunde(x) >= Math.max(ab, 7) && stunde(x) <= Math.max(20, Math.min(ab + 2, 23)));
+  const alle = w?.stunden || [], i = alle.findIndex(x => x.um.startsWith(tagKey(tag)) && stunde(x) === ab);
+  const l = i < 0 ? [] : alle.slice(i, i + Math.max(26 - ab, 6) + 1);
   const schritt = Math.max(1, Math.ceil(l.length / hoechstens)), felder = [];
   for (let i = 0; i < l.length; i += schritt) {
     const teil = l.slice(i, i + schritt), hoch = k => Math.max(...teil.map(x => x[k]));

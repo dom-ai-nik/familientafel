@@ -87,7 +87,7 @@ function brett(ctx, spaet) {
     // Spät am Abend zählt der nächste Tag. Nach Mitternacht heißt er schon „heute“.
     const vor = spaet && d.getHours() >= 12;
     heute.update({ hinweise: !vor });
-    draussen.update(ctx.daten.wetter); waesche.update(ctx); band.update(ctx.daten.wetter, vor ? plusTage(d, 1) : d, vor ? 7 : d.getHours(), vor ? 'Wetter morgen' : 'Wetter heute');
+    draussen.update(ctx.daten.wetter); waesche.update(ctx); band.update(ctx.daten.wetter, d, d.getHours(), vor ? 'Wetter heute Nacht' : 'Wetter heute');
     if (wennNeu(plan, [tagKey(d), Math.floor(d / 300000), q?.stand, vor, !!konfig.quelle, plan.clientHeight, plan.clientWidth, document.fonts?.status], () => {
       if (!t) return [h('h2', {}, 'Heute'), konfig.quelle ? h('p', { class: 'frei' }, 'Kalender wird geladen.') : nichtVerbunden(ctx)];
       const block = (name, tag) => {
