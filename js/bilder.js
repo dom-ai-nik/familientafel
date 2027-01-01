@@ -94,9 +94,9 @@ const HEMD = (y, g) => `<g transform="translate(100 ${y}) scale(${g})"><path d="
 const STRICH = d => `<path d="${d}" fill="none" stroke="var(--pi)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
 export const WAESCHE = {
   ja: svg(STRICH('M10 38h180') + HEMD(112, 1.35)),
-  nein: svg(STRICH('M12 80 100 14l88 66') + HEMD(138, 1.02)),
+  rein: svg(STRICH('M12 80 100 14l88 66') + HEMD(138, 1.02)),
 };
-WAESCHE.fehlt = WAESCHE.nein;
+WAESCHE.haengt = WAESCHE.ja;
 
 const N = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const zeichen = d => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" ${N}>${d}</svg>`;

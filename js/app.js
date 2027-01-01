@@ -5,6 +5,8 @@ import { ZEICHEN } from './bilder.js';
 import { holeAbfahrten } from './daten/abfahrten.js';
 import { holeFamilie, liesCode } from './daten/familie.js';
 import { holeWetter } from './daten/wetter.js';
+import { holeLeine } from './daten/waesche.js';
+import { waescheruf } from './module/waesche.js';
 import { holeFritz, holeHue, holeKlima } from './daten/haus.js';
 import { beiEreignis, inHuelle, sag } from './huelle.js';
 import jetztM from './module/jetzt.js';
@@ -31,6 +33,7 @@ export const QUELLEN = {
   fritz:     { alle: 20, merken: true, hole: holeFritz },
   hue:       { alle: 10, merken: true, hole: holeHue },
   switchbot: { alle: 300, merken: true, hole: holeKlima },
+  leine:     { alle: 30, hole: holeLeine },
   familie:   { alle: 300, merken: true, hole: holeFamilie },
 };
 
@@ -40,7 +43,7 @@ for (const k in QUELLEN) daten[k] = QUELLEN[k].merken ? { ...speicher.lies('date
 let modul, sicht, zuletzt = Date.now(), dunkelSeit = 0;
 /** Sekunden seit der letzten Berührung. Echte Zeit, denn performance.now() steht still, während das Tablet schläft. */
 const seitTipp = () => (Date.now() - zuletzt) / 1000;
-const buehne = h('main', { id: 'buehne' }), leiste = h('nav', { 'aria-label': 'Ansichten' });
+const buehne = h('main', { id: 'buehne' }), leiste = h('nav', { 'aria-label': 'Ansichten' }), ruf = waescheruf();
 
 const ctx = {
   daten, phase: 'tag',
@@ -53,7 +56,7 @@ const ctx = {
     leiste.querySelectorAll('button').forEach(b => b.dataset.id === m.id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     takt();
   },
-  neu() { sicht?.update(); },
+  neu() { sicht?.update(); ruf.update(ctx); },
   async lade(k) {
     const q = daten[k]; if (q.laeuft) return false;
     q.laeuft = true; q.naechste = Date.now() + QUELLEN[k].alle * 1000;
@@ -86,7 +89,7 @@ function takt() {
   ctx.phase = p === 'nacht' ? 'spaet' : p;
   const licht = ctx.phase === 'abend' || ctx.phase === 'spaet' ? 'abend' : 'tag';
   if (document.documentElement.dataset.licht !== licht) document.documentElement.dataset.licht = licht;
-  try { sicht?.update(); } catch (e) { console.error(e); }
+  try { sicht?.update(); ruf.update(ctx); } catch (e) { console.error(e); }
   for (const k of modul?.braucht(ctx) || []) if (Date.now() >= daten[k].naechste && !daten[k].laeuft) ctx.lade(k);
 }
 
@@ -105,7 +108,7 @@ function wacheAuf() {
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-const FASSUNG = '1.8.1'; // muss zu version.json passen
+const FASSUNG = '1.9.1'; // muss zu version.json passen
 async function pruefeFassung(sofort = false) {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;
@@ -126,9 +129,10 @@ export function starte() {
   if (code) { verbinde(code); daten.familie = { naechste: 0 }; try { history.replaceState(null, '', location.pathname); } catch { /* Vorschau */ } }
   setzeTon(konfig.ton);
   for (const m of MODULE) leiste.append(h('button', { type: 'button', 'data-id': m.id, bild: ZEICHEN[m.zeichen], onclick: () => ctx.gehe(m.id) }, h('span', {}, m.name)));
-  document.getElementById('app').replaceChildren(buehne, leiste);
+  document.getElementById('app').replaceChildren(buehne, leiste, ruf.el);
   for (const n of ['pointerdown', 'keydown', 'input']) addEventListener(n, () => { zuletzt = Date.now(); }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wacheAuf(); else { dunkelSeit = Date.now(); stille(); } });
+  beiEreignis(e => { if (e === 'waesche') ctx.lade('leine'); });
   beiEreignis(e => { if (e === 'eingerichtet') for (const k of ['fritz', 'hue', 'switchbot']) { daten[k] = { naechste: 0 }; ctx.lade(k); } });
   ctx.gehe('jetzt');
   setInterval(takt, 1000);

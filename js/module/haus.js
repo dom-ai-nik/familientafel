@@ -4,6 +4,7 @@ import { TROPFEN, RAUMBILD, LAMPE, ZEICHEN } from '../bilder.js';
 import { inHuelle } from '../huelle.js';
 import { alsCode } from '../daten/familie.js';
 import { konfig } from '../konfig.js';
+import { waescheknopf } from './waesche.js';
 import { raeume, stelleHeizung, schalte, dimme, rufeSzene } from '../daten/haus.js';
 
 const APP = 'io.github.domainik.familientafel';
@@ -32,12 +33,13 @@ const merkmale = r => [r.heizungen.some(x => x.fenster) && 'Fenster offen, Heizu
 
 export default {
   id: 'haus', name: 'Zuhause', zeichen: 'haus',
-  braucht: () => (inHuelle ? ['fritz', 'hue', 'switchbot'] : []),
+  braucht: () => (inHuelle ? ['fritz', 'hue', 'switchbot', 'wetter', 'leine'] : []),
   mount(ctx) {
     let offen = null, zieht = false, meldung = null;
     const hinweis = h('p', { class: 'alter hausmeldung', role: 'status' }), flaeche = h('div', { class: 'hausflaeche' });
-    const el = h('div', { class: 'ansicht haus' }, hinweis, flaeche);
     const melde = (text, ms = 7000) => { meldung = { text, bis: Date.now() + ms }; ctx.neu(); };
+    const aushang = waescheknopf(() => melde('Wäsche hängt draußen, ist gespeichert.'));
+    const el = h('div', { class: 'ansicht haus' }, hinweis, aushang.el, flaeche);
     const danach = quelle => setTimeout(() => ctx.lade(quelle), 1500);
     const licht = tat => tat.then(() => danach('hue'), e => melde('Licht: ' + e.message));
 
@@ -84,6 +86,7 @@ export default {
     return { el, update() {
       if (!inHuelle) { wennNeu(flaeche, 'ohne', ohneApp); hinweis.hidden = true; return; }
       if (zieht) return;
+      aushang.update(ctx, !offen);
       const q = { 'FRITZ!Box': ctx.daten.fritz, Hue: ctx.daten.hue, SwitchBot: ctx.daten.switchbot }, alle = Object.values(q);
       const stoerung = Object.entries(q).filter(([, d]) => d.fehler).map(([n, d]) => `${n}: ${d.fehler}${d.stand ? ` Werte von ${uhrzeit(new Date(d.stand))} Uhr.` : ''}`).join(' ');
       if (meldung && Date.now() > meldung.bis) meldung = null;

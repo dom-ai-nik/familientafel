@@ -107,7 +107,7 @@ function brett(ctx, spaet) {
 export default {
   id: 'jetzt', name: 'Jetzt', zeichen: 'jetzt',
   braucht(ctx) {
-    const immer = ['familie', 'wetter', ...(inHuelle ? ['switchbot'] : [])]; // der Balkonsensor für die Wäsche
+    const immer = ['familie', 'wetter', ...(inHuelle ? ['switchbot', 'leine'] : [])]; // der Balkonsensor für die Wäsche
     if (ctx.phase === 'morgen') return [...immer, ...(konfig.kinder.some(k => k.ziel === 'kita' && hatDienst(k)) ? ['kita'] : [])];
     return ctx.phase === 'abend' ? immer : [...immer, 'altplauen', 'plauen'];
   },

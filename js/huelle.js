@@ -3,7 +3,7 @@ const B = window.Haus, offen = new Map(), hoerer = new Set();
 let nr = 0, fassung = null;
 
 /** Neueste Fassung der App. Ältere bekommen im Elternbereich einen Hinweis. */
-const APP_FASSUNG = 9; // ab 9 darf der Bildschirm ausgehen
+const APP_FASSUNG = 9; // ab 9 darf der Bildschirm ausgehen. Ab 10 erinnert die App an die Wäsche, ohne fehlt nur der Knopf.
 export const appVeraltet = () => fassung != null && fassung < APP_FASSUNG;
 export const appLaedtSelbst = () => fassung >= 2; // ab 2 öffnet die App den Download im Browser
 

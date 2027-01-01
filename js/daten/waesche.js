@@ -2,6 +2,7 @@
 // Temperatur und Feuchte messen die Sensoren drinnen und draußen. Regen, Wind und Tageslicht meldet der Wetterdienst.
 import { tagKey } from '../kern.js';
 import { geraete, raeume } from './haus.js';
+import { ruf } from '../huelle.js';
 
 const ZU_FEUCHT = 85;                      // Luftfeuchte in Prozent: darüber wird die Wäsche eher klamm
 const REGEN_AB = 30, SPERRE = 3, BLICK = 8; // Prozent Risiko; Stunden bis zum Regen, ab denen es sich nicht lohnt; Stunden Vorschau
@@ -17,7 +18,7 @@ export function messwert(daten) {
   const gut = x => x.temp != null && x.feuchte != null;
   const k = raeume(daten).filter(r => r.draussen).flatMap(r => r.klima).find(gut)
     || geraete(daten).find(g => g.art === 'klima' && DRAUSSEN.test(g.name) && gut(g.x))?.x; // im Reiter „Zuhause“ ausgeblendet
-  return k ? { grad: k.temp, feuchte: k.feuchte } : null;
+  return k ? { grad: k.temp, feuchte: k.feuchte, id: k.id } : null;
 }
 
 /**
@@ -64,18 +65,31 @@ export function dazwischen(q, d) {
   return null;
 }
 
-/** Das Urteil für diesen Moment. null, wenn SwitchBot nicht verbunden ist. */
+/** Lohnt es sich jetzt? null, wenn nicht oder wenn Messwert oder Vorhersage fehlen: Dann zeigt der Startbildschirm nichts zur Wäsche. */
 export function waesche(daten, d) {
-  if (!daten.switchbot?.wert?.klima) return null;
-  const m = messwert(daten); if (!m) return { art: 'fehlt', titel: 'Wäsche: Wert fehlt', zeilen: ['Der Sensor draußen', 'meldet sich nicht'], messwert: null };
-  const z = dazwischen(daten.wetter, d), dunkel = z?.was === 'dunkel', feucht = z?.was === 'zu feucht';
-  const nein = warum => ({ art: 'nein', titel: 'Wäsche drin lassen', zeilen: [warum], messwert: m });
-  if (dunkel && !z.in) return nein('Im Dunkeln wird sie klamm');
-  if (m.feuchte > ZU_FEUCHT) return nein('Draußen ist es zu feucht');
-  if (trockenkraft(m, balkonwind(daten.wetter, d)) <= drinnen(daten)) return nein('Drinnen trocknet sie schneller');
-  if (z === undefined) return nein('Regenvorhersage fehlt gerade');
+  const m = messwert(daten), z = dazwischen(daten.wetter, d), dunkel = z?.was === 'dunkel';
+  if (!m || z === undefined || m.feuchte > ZU_FEUCHT || trockenkraft(m, balkonwind(daten.wetter, d)) <= drinnen(daten)) return null;
   // Vor der Dämmerung muss sie wieder rein, deshalb eine Stunde früher.
-  if (z && z.in < SPERRE + (dunkel ? 1 : 0)) return nein(dunkel ? 'Heute zu spät, bald dunkel' : feucht ? `Ab ${z.um} Uhr zu feucht` : z.in ? `Ab ${z.um} Uhr ${z.was} gemeldet` : `${z.was} gemeldet`);
-  const hinweis = !z ? `Bis ${(d.getHours() + BLICK) % 24} Uhr kein Regen` : dunkel ? `Bis ${z.um - 1} Uhr reinholen` : feucht ? `Ab ${z.um} Uhr zu feucht` : `Ab ${z.um} Uhr ${z.was} möglich`;
-  return { art: 'ja', titel: 'Wäsche jetzt raus', zeilen: ['Trocknet schneller als drinnen', hinweis], messwert: m };
+  if (z && z.in < SPERRE + (dunkel ? 1 : 0)) return null;
+  const hinweis = !z ? `Bis ${(d.getHours() + BLICK) % 24} Uhr kein Regen` : dunkel ? `Bis ${z.um - 1} Uhr reinholen` : z.was === 'zu feucht' ? `Ab ${z.um} Uhr zu feucht` : `Ab ${z.um} Uhr ${z.was} möglich`;
+  return { art: 'ja', titel: 'Wäsche jetzt raus', zeilen: [hinweis], messwert: m };
+}
+
+// --- Wäsche hängt draußen: Die App auf dem Tablet merkt es sich und meldet sich, auch bei dunklem Bildschirm (ab Fassung 10) ---
+/** { seit, grund, gesehen } oder { alt } bei einer älteren App. seit = 0: Es hängt nichts draußen. */
+export const holeLeine = async () => ((await ruf('stand')).fassung >= 10 ? ruf('waesche') : { alt: true });
+
+/** Aushängen melden. Die App bekommt den Sensor draußen und als Vergleich, wie gut es drinnen gerade trocknet. */
+export const rausgehaengt = daten => { const id = messwert(daten)?.id || ''; return ruf('waesche', { tun: 'raus', sensor: id.startsWith('s:') ? id.slice(2) : '', drinnen: Math.round(drinnen(daten) * 10) / 10 }); };
+export const reingeholt = () => ruf('waesche', { tun: 'drin' });
+export const gesehen = () => ruf('waesche', { tun: 'gesehen' });
+
+/** Was die Kachel zeigt, solange Wäsche draußen hängt. */
+export function leine(daten, d) {
+  const l = daten.leine?.wert; if (!l?.seit) return null;
+  const seit = new Date(l.seit), heute = tagKey(seit) === tagKey(d), messung = messwert(daten);
+  if (l.grund) return { art: 'rein', titel: 'Wäsche reinholen', zeilen: [l.grund], messwert: messung };
+  const z = dazwischen(daten.wetter, d);
+  return { art: 'haengt', titel: 'Wäsche hängt draußen', zeilen: [`Seit ${heute ? '' : 'gestern, '}${seit.getHours()}:${String(seit.getMinutes()).padStart(2, '0')} Uhr`,
+    !z || !z.in ? null : z.was === 'dunkel' ? `Bis ${z.um - 1} Uhr reinholen` : z.was === 'zu feucht' ? `Ab ${z.um} Uhr zu feucht` : `Ab ${z.um} Uhr ${z.was} möglich`].filter(Boolean), messwert: messung };
 }

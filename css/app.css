@@ -157,8 +157,6 @@ nav button:last-child{flex:0 0 6.5rem}nav button:last-child span{font-size:0} na
 .zeitfeld .waesche{width:100%;margin-top:auto;padding:0}.zeitfeld .wetter:not([hidden])+.waesche{margin-top:.9rem}
 .zeitfeld .wbild,.zeitfeld .waesche .leinenbild{width:4.4rem;height:4.4rem}.zeitfeld .wetter b,.zeitfeld .waesche b{font-size:1.45rem}.zeitfeld .wetter{line-height:1.2}
 .zeitfeld .waesche[data-art=ja]{width:calc(100% + 1.4rem);margin-left:-.7rem;margin-right:-.7rem;padding:.6rem .7rem}
-.zeitfeld .waesche[data-art=nein] .leinenbild,.zeitfeld .waesche[data-art=fehlt] .leinenbild{--pi:#fff;--pw:#1b2a41}
-[data-licht=abend] .waesche[data-art=nein] .leinenbild,[data-licht=abend] .waesche[data-art=fehlt] .leinenbild{--pi:#f3dfc1!important;--pw:#6b5a49!important}
 
 /* Kalender, Bus, Heute */
 .kalender,.bus,.kinder{display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -243,7 +241,7 @@ input[type=number]{width:5.5rem}textarea{width:100%}
 
 /* Zuhause: ein Raum mit Licht wird auch auf der Tafel hell */
 
-.haus{display:grid;grid-template-rows:auto minmax(0,1fr)}.hausflaeche{overflow:auto;grid-row:2}
+.haus{display:grid;grid-template-rows:auto auto minmax(0,1fr)}.hausflaeche{overflow:auto;grid-row:3}
 .hausmeldung{padding:.8rem 1.6rem;font-size:1.25rem;border-bottom:2px solid var(--linie)}.hausmeldung.gut{color:var(--tinte)}
 .haus .leerbild{padding:3rem 2.2rem;gap:1.4rem;max-width:60rem}.haus .leerbild h1{font-size:2.8rem}.haus a.knopf{text-decoration:none;display:inline-grid;align-items:center}
 .raeume{display:grid;grid-template-columns:repeat(var(--spalten),minmax(0,1fr));grid-auto-rows:minmax(20rem,1fr);min-height:100%;gap:2px}
@@ -285,7 +283,6 @@ input[type=number]{width:5.5rem}textarea{width:100%}
 .keil.k1{fill:var(--x-keil1)!important}.keil.k2{fill:var(--x-keil2)!important}
 .wetterband,.morgenwetter,.haus,[data-licht=abend] .wetterband,[data-licht=abend] .morgenwetter,[data-licht=abend] .haus{--pi:var(--x-wpi);--pw:var(--x-wpw);}
 .zeitfeld .wbild{--pi:var(--x-zpi)!important;--pw:var(--x-zpw)!important}
-.zeitfeld .waesche[data-art=nein] .leinenbild,.zeitfeld .waesche[data-art=fehlt] .leinenbild{--pi:var(--x-lpi)!important;--pw:var(--x-lpw)!important}
 .tube{--pi:var(--x-cpi)!important;--pw:var(--x-cpw)!important;--p1:var(--x-cp1)!important;--p3:var(--x-cp3)!important}.creme,.uv.schutz{color:var(--x-auffarbe)!important}
 
 
@@ -466,3 +463,17 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 .brett:has(.wichtig:not([hidden])){grid-template-rows:auto auto minmax(0,1fr) auto}.brett:has(.wichtig:not([hidden]))>.zeitfeld{grid-row:1}.brett>.wichtig{grid-column:1/3}
 .start.morgen:has(.wichtig:not([hidden])){grid-template-rows:auto auto minmax(0,1fr) auto}.start.morgen>.wichtig{grid-column:1;grid-row:2}.start.morgen:has(.wichtig:not([hidden]))>.spuren{grid-row:3}.start.morgen:has(.wichtig:not([hidden]))>.wetterband{grid-row:4}
 }
+
+/* Wäsche: Knopf in der Kachel, Hinweis zum Reinholen über allem */
+.waesche{flex-wrap:wrap}.waesche>div{flex:1;min-width:0}.waesche button,.ruf button{flex-basis:100%;min-height:3.2rem;border:0;border-radius:1rem;padding:.5rem 1rem;font:700 1.2rem/1.15 Figtree,sans-serif;color:inherit;background:color-mix(in srgb,currentColor 14%,transparent)}
+.waesche button:disabled,.ruf button:disabled{opacity:.5}.waesche .fehler,.ruf .fehler{flex-basis:100%;margin:.2rem 0 0;font-size:1.05rem;line-height:1.25}
+.waesche[data-art=ja] button{background:var(--pi);color:#fff}
+.waesche[data-art=rein],.zeitfeld .waesche[data-art=rein]{background:#ffb454;color:#1b2a41;--pi:#1b2a41;padding:.7rem!important}.waesche[data-art=rein] button{background:#1b2a41;color:#fff}
+.zeitfeld .waesche[data-art=rein]{margin:0 -.7rem!important}
+.ruf{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(15,17,20,.72);padding:1.5rem}.ruf[hidden]{display:none}
+.ruf section{width:min(34rem,100%);display:flex;flex-direction:column;align-items:center;gap:.9rem;text-align:center;background:#ffb454;color:#1b2a41;--pi:#1b2a41;border-radius:var(--rk);padding:2rem 1.6rem 1.6rem}
+.ruf .leinenbild{width:9rem;height:9rem}.ruf h1{margin:0;font:700 2.6rem/1.08 Figtree,sans-serif}.ruf p{margin:0 0 .6rem;font-size:1.5rem;line-height:1.25}
+.ruf button{width:100%;min-height:4.4rem;font-size:1.6rem;background:#1b2a41;color:#fff}
+.waesche[data-art=haengt] .leinenbild{--pi:currentColor!important}
+.aushaengen{grid-row:2;margin-bottom:var(--luft)}.aushaengen button{width:100%;min-height:4rem;display:flex;align-items:center;justify-content:center;gap:.8rem;border:0;border-radius:var(--rk);padding:.5rem 1.2rem;font:700 1.35rem/1.15 Figtree,sans-serif;color:inherit;background:var(--karte)}
+.aushaengen button:disabled{opacity:.5}.aushaengen .leinenbild{width:2.6rem;height:2.6rem}.aushaengen .fehler{margin:.4rem .6rem 0;font-size:1.15rem;line-height:1.25}
