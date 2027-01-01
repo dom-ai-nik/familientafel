@@ -492,3 +492,4 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 .vorhersage .stunden{grid-template-columns:1fr;align-content:space-evenly;margin:0}.vorhersage .stunden li{grid-template-columns:3.9rem 2.2rem 2.7rem 1fr;column-gap:.15rem;justify-content:stretch;justify-items:start}.vorhersage .stunden .um{grid-column:auto;font-size:1rem}.vorhersage .stunden .wbild{width:2rem;height:2rem}.vorhersage .stunden b{font-size:1.3rem}.vorhersage .stunden .werte{grid-column:auto;margin:0}.vorhersage .regen{font-size:1rem}.vorhersage .stunden .tropfen{display:none}}
 /* Unsere Buslinien */
 .linie.unsere{background:#1f7a45;color:#fff}[data-licht=abend] .linie.unsere{background:#7db892;color:#181a1e}
+.buskopf{display:flex;align-items:center;justify-content:space-between;gap:1rem}.buszeit{margin:0 0 var(--luft);padding-right:1.1rem;font:700 2.9rem/1 Figtree,sans-serif;font-variant-numeric:tabular-nums}

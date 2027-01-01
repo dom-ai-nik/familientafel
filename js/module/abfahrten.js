@@ -59,8 +59,10 @@ export default {
     const wahl = h('div', { class: 'umschalter', role: 'group', 'aria-label': 'Richtung' }, [[false, 'Nach Löbtau'], [true, 'Alle Richtungen']].map(([w, n]) =>
       h('button', { type: 'button', 'aria-pressed': w === alle, onclick: e => { alle = w; wahl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); ctx.neu(); } }, n)));
     const t = { plauen: tafel('S-Bahnhof Plauen'), altplauen: tafel('Altplauen') };
-    return { el: h('div', { class: 'ansicht bus' }, wahl, h('div', { class: 'zwei' }, t.plauen.el, t.altplauen.el)),
+    const zeit = h('p', { class: 'buszeit', 'aria-label': 'Aktuelle Uhrzeit' });
+    return { el: h('div', { class: 'ansicht bus' }, h('div', { class: 'buskopf' }, wahl, zeit), h('div', { class: 'zwei' }, t.plauen.el, t.altplauen.el)),
       update() {
+        zeit.textContent = uhrzeit(jetzt());
         for (const k of ['plauen', 'altplauen']) {
           const q = ctx.daten[k], l = erreichbar(q?.wert || [], konfig.weg).filter(a => alle || nachLoebtau(a));
           t[k].update(l.slice(0, 7), q, { zeigeHalt: false });
