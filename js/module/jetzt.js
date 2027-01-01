@@ -98,8 +98,11 @@ function brett(ctx, spaet) {
     })) kuerze(plan);
     const alle = [...(ctx.daten.altplauen?.wert || []), ...(ctx.daten.plauen?.wert || [])].filter(a => nachLoebtau(a) && einstieg(a));
     const eigene = erreichbar(alle, konfig.weg).sort((x, y) => x.ab - y.ab);
+    // Die nächste 63 und die nächste 160 stehen immer da, auch wenn vorher viele andere Busse fahren.
+    const fest = ['63', '160'].map(n => eigene.find(x => x.linie === n && !x.aus)).filter(Boolean);
+    const zeige = n => [...fest, ...eigene.filter(x => !fest.includes(x))].slice(0, n).sort((x, y) => x.ab - y.ab);
     const a = ctx.daten.altplauen, p = ctx.daten.plauen;
-    bus.update(eigene.slice(0, heute.el.hidden ? 4 : innerWidth > innerHeight * 1.3 ? 2 : 3), !a?.stand || !p?.stand ? a : a.stand < p.stand ? a : p, { gross: 1 });
+    bus.update(zeige(heute.el.hidden ? 4 : innerWidth > innerHeight * 1.3 ? 2 : 3), !a?.stand || !p?.stand ? a : a.stand < p.stand ? a : p, { gross: 1 });
   } };
 }
 
