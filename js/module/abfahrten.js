@@ -52,7 +52,7 @@ export function tafel(titel, { leer = 'Gerade fährt nichts.' } = {}) {
 }
 
 export default {
-  id: 'bus', name: 'Bus', zeichen: 'bus',
+  id: 'bus', name: 'ÖPNV', zeichen: 'bus',
   braucht: () => ['altplauen', 'plauen'],
   mount(ctx) {
     let alle = false;
