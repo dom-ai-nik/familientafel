@@ -1,7 +1,7 @@
 // Startbildschirm: zeigt je nach Uhrzeit das, was gerade gebraucht wird.
 import { h, wennNeu, jetzt, uhrzeit, datumLang, plusTage, tagKey } from '../kern.js';
 import { konfig, hatDienst } from '../konfig.js';
-import { nachLoebtau, erreichbar } from '../daten/abfahrten.js';
+import { nachLoebtau, einstieg, erreichbar } from '../daten/abfahrten.js';
 import { termineAm, istElternsache } from '../daten/familie.js';
 import { spuren, restzeit } from './kinder.js';
 import { kitaPlan, tafel } from './abfahrten.js';
@@ -96,9 +96,8 @@ function brett(ctx, spaet) {
       };
       return [vor ? [] : block('Heute', d), block('Morgen', plusTage(d, 1)), vor ? block('Übermorgen', plusTage(d, 2)) : [], standFamilie(q) && h('p', { class: 'alter' }, standFamilie(q))];
     })) kuerze(plan);
-    const alle = [...(ctx.daten.altplauen?.wert || []), ...(ctx.daten.plauen?.wert || []).filter(a => a.linie === '63')].filter(nachLoebtau);
-    // Die 63 fährt beide Haltestellen an. Gezeigt wird sie dort, wo ihr einsteigt: S-Bahnhof Plauen.
-    const eigene = erreichbar(alle.filter(a => a.linie !== '63' || a.halt === 'plauen'), konfig.weg).sort((x, y) => x.ab - y.ab);
+    const alle = [...(ctx.daten.altplauen?.wert || []), ...(ctx.daten.plauen?.wert || [])].filter(a => nachLoebtau(a) && einstieg(a));
+    const eigene = erreichbar(alle, konfig.weg).sort((x, y) => x.ab - y.ab);
     const a = ctx.daten.altplauen, p = ctx.daten.plauen;
     bus.update(eigene.slice(0, heute.el.hidden ? 4 : innerWidth > innerHeight * 1.3 ? 2 : 3), !a?.stand || !p?.stand ? a : a.stand < p.stand ? a : p, { gross: 1 });
   } };

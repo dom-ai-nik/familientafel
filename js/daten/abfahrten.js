@@ -6,6 +6,8 @@ export const HALTE = {
   altplauen: { id: '33000157', name: 'Altplauen' },
 };
 export const nachLoebtau = a => /Löbtau/.test(a.ziel);
+/** Ab Altplauen zählt nur die 160. 62, 63 und 85 fahren auch ab S-Bahnhof Plauen, der näher liegt. */
+export const einstieg = a => a.halt !== 'altplauen' || a.linie === '160';
 
 const zeit = s => { const m = /\((\d+)/.exec(s || ''); return m ? new Date(+m[1]) : null; };
 
