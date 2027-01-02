@@ -71,6 +71,7 @@ export const TAGBILD = {
   mond: svg(P('M118 16a86 86 0 1 0 66 124A76 76 0 0 1 118 16Z', 3)),
 };
 TAGBILD.buch = SCHRITTBILD.buch;
+TAGBILD.geschenk = svg(`${Z('M100 54C78 10 36 24 56 50c8 8 26 8 44 4 18 4 36 4 44-4 20-26-22-40-44 4Z', 3, 12)}${R(26, 92, 148, 92, 12, 1)}${R(14, 56, 172, 40, 10, 2)}${R(86, 56, 28, 128, 0, 3)}`);
 
 /** Bilder für "Meine Aufgaben". */
 export const AUFGABENBILD = {

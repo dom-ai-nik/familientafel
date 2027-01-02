@@ -6,7 +6,7 @@ import { SCHRITTBILD, FIGUR, AUFGABENBILD } from '../kinderbilder.js';
 import { KURZTAG, AUFGABEN_AM_TAG } from '../daten/kindertag.js';
 import { liesCode } from '../daten/familie.js';
 import { routineNeu } from './kinder.js';
-import { ARTEN, feiere } from './belohnung.js';
+import { ARTEN, feiere, rechentor } from './belohnung.js';
 import { inHuelle, ruf, sag, appVeraltet, appLaedtSelbst } from '../huelle.js';
 import { geraete, raeume, raumname, schluessel, ordne, verschiebe } from '../daten/haus.js';
 
@@ -142,12 +142,7 @@ export default {
         .map(l => h('div', { class: 'spalte' }, l)));
       lage = null; update();
     };
-    const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4), hinweis = h('p', { class: 'meldung', role: 'status' });
-    let ein = '';
-    const anz = h('output', { class: 'anzeige' }, '');
-    const tippe = z => { ein = z === 'weg' ? ein.slice(0, -1) : (ein + z).slice(0, 2); anz.textContent = ein; hinweis.textContent = ''; if (ein.length === 2) { if (+ein === a * b) oeffne(); else { hinweis.textContent = 'Das stimmt noch nicht.'; ein = ''; anz.textContent = ''; } } };
-    el.append(h('div', { class: 'tor' }, h('h1', {}, `Wie viel ist ${a} mal ${b}?`), anz, h('div', { class: 'tasten' }, [1, 2, 3, 4, 5, 6, 7, 8, 9].map(z => h('button', { type: 'button', onclick: () => tippe(String(z)) }, z)),
-      h('button', { type: 'button', onclick: () => ctx.gehe('jetzt') }, 'Zurück'), h('button', { type: 'button', onclick: () => tippe('0') }, 0), h('button', { type: 'button', onclick: () => tippe('weg') }, 'Löschen')), hinweis));
+    el.append(rechentor(oeffne, () => ctx.gehe('jetzt')));
     return { el, update };
   },
 };

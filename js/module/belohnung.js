@@ -13,12 +13,33 @@ const heute = () => { const z = speicher.lies('belohnung', {}); return z.tag ===
 const passt = teil => { const m = minuteDesTages(jetzt()); return teil === 'aufgaben' || (teil === 'morgen' ? m < 12 * 60 : m >= 16 * 60); };
 /** Ab 17 Uhr ist Abend: leiser, und beim Zug der Tag statt der Nacht. */
 const spaet = teil => teil === 'abend' || (teil === 'aufgaben' && minuteDesTages(jetzt()) >= 17 * 60);
-/** teil: 'morgen', 'aufgaben' oder 'abend'. Ergebnis: 'da', 'aufgaben' (die fehlen noch) oder null. */
+/** teil: 'morgen', 'aufgaben' oder 'abend'. Ergebnis: 'da', 'aufgaben' (die fehlen noch), 'frei' (Eltern müssen noch freigeben) oder null. */
 export function belohnung(kind, teil) {
   if (!ARTEN[kind.belohnung] || kind.belohnung === 'keine' || !passt(teil) || heute()[kind.id]?.includes(teil)) return null;
   const a = teil === 'morgen' ? [] : aufgaben(kind);
   if (teil === 'aufgaben' && !a.length) return null;
-  return a.some(x => !x.fertig) ? 'aufgaben' : 'da';
+  return a.some(x => !x.fertig) ? 'aufgaben' : a.length && !heute().frei?.includes(kind.id) ? 'frei' : 'da';
+}
+/** Die Eltern haben die Aufgaben gesehen. Nimmt jemand danach einen Haken zurück, gilt die Freigabe nicht mehr. */
+export function gibFrei(kind, ja = true) { const z = heute(); z.frei = [...(z.frei || []).filter(x => x !== kind.id), ...(ja ? [kind.id] : [])]; speicher.schreib('belohnung', z); }
+
+/** Rechenaufgabe, die nur Erwachsene im Kopf lösen. Steht vor dem Elternbereich und vor der Freigabe. */
+export function rechentor(gut, zurueck, ...oben) {
+  const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4), hinweis = h('p', { class: 'meldung', role: 'status' });
+  let ein = '';
+  const anz = h('output', { class: 'anzeige' }, '');
+  const tippe = z => { ein = z === 'weg' ? ein.slice(0, -1) : (ein + z).slice(0, 2); anz.textContent = ein; hinweis.textContent = ''; if (ein.length === 2) { if (+ein === a * b) gut(); else { hinweis.textContent = 'Das stimmt noch nicht.'; ein = ''; anz.textContent = ''; } } };
+  return h('div', { class: 'tor' }, oben, h('h1', {}, `Wie viel ist ${a} mal ${b}?`), anz, h('div', { class: 'tasten' }, [1, 2, 3, 4, 5, 6, 7, 8, 9].map(z => h('button', { type: 'button', onclick: () => tippe(String(z)) }, z)),
+    h('button', { type: 'button', onclick: zurueck }, 'Zurück'), h('button', { type: 'button', onclick: () => tippe('0') }, 0), h('button', { type: 'button', onclick: () => tippe('weg') }, 'Löschen')), hinweis);
+}
+/** Fragt die Eltern, ob die Aufgaben wirklich erledigt sind. Danach startet die Überraschung. */
+let frage = null;
+export function frageEltern(kind, teil, ctx) {
+  const app = document.getElementById('app'), zu = () => { frage?.remove(); frage = null; app.classList.remove('feiert'); };
+  zu();
+  frage = h('section', { class: 'belohnung freigabe', role: 'dialog', 'aria-label': `Freigabe für ${kind.name}` }, rechentor(() => { zu(); gibFrei(kind); feiere(kind, teil, ctx); }, () => { zu(); ctx.neu(); },
+    h('h2', {}, `Für Eltern: Hat ${kind.name} alles erledigt?`), h('ul', {}, aufgaben(kind).map(x => h('li', {}, x.name))), h('p', { class: 'erklaer' }, 'Wenn nicht: Zurück tippen und den Finger auf die Aufgabe halten, dann ist sie wieder offen.')));
+  app.append(frage); app.classList.add('feiert');
 }
 const merke = (kind, teil) => { const z = heute(); z[kind.id] = [...(z[kind.id] || []), teil, ...(teil === 'abend' ? ['aufgaben'] : [])]; speicher.schreib('belohnung', z); };
 
@@ -40,7 +61,7 @@ export function feiere(kind, teil, ctx, probe = false) {
   (kind.belohnung === 'zug' ? zug : konfetti)(b);
   el.append(h('button', { class: 'rund zu', type: 'button', 'aria-label': 'Schließen', bild: ZEICHEN.zu || '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>', onclick: () => { stille(); b.schluss(); } }));
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') { reihe.length = 0; offen?.schluss(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') { reihe.length = 0; offen?.schluss(); if (frage) { frage.remove(); frage = null; document.getElementById('app').classList.remove('feiert'); } } });
 
 const zufall = (a, b) => a + Math.random() * (b - a);
 /** So lange braucht die Stimme höchstens für einen Satz. */

@@ -601,3 +601,5 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 .belohnung.nacht .f1{fill:#b0503f}.belohnung.nacht .f2{fill:#41699a}.belohnung.nacht .f3{fill:#c79d46}.belohnung.nacht .f4{fill:#47785a}.belohnung.nacht .fl{fill:#ffdf94}.belohnung.nacht .losfahren{background:#a8402f;color:#fff1dc;box-shadow:0 .4rem 0 #6f2a1f}
 .mitte .ueberraschung{min-height:4rem;font-size:1.4rem;padding:var(--a13) var(--a34);background:#c8432d;color:#fff}.kfeld .aufgabe.wartet .bild{opacity:.5}
 .ueberraschungswahl{display:flex;align-items:end;gap:var(--a13)}.ueberraschungswahl label{flex:1;display:flex;flex-direction:column;gap:var(--a5)}
+.vorfreude .ueberraschung{min-height:3.4rem;font-size:1.25rem;padding:var(--a8) var(--a21);background:#c8432d;color:#fff}.vorfreude b+.ueberraschung{margin-top:var(--a8)}
+.belohnung.freigabe{background:var(--seite);color:var(--tinte)}.belohnung.freigabe h1{font-size:2rem}.freigabe .tor{padding:var(--a21)}.freigabe h2{font-size:1.8rem;text-align:center}.freigabe ul{margin:0;padding:0;list-style:none;text-align:center;font-weight:600;font-size:1.3rem}.freigabe .erklaer{max-width:32rem;text-align:center}
