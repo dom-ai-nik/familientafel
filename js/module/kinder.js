@@ -191,7 +191,7 @@ export default {
     const karten = konfig.kinder.map((k, i) => tagkarte(k, i + 1, ctx));
     const knoepfe = [['morgen', 'Morgenroutine', TAGBILD.frei], ['abend', 'Abendroutine', TAGBILD.mond]].map(([teil, name, bild]) => {
       const text = h('small'), b = h('button', { type: 'button', bild, onclick: () => starte(teil) }, h('span', {}, h('b', {}, name), text));
-      return { b, update() { const a = ablauf(), p = passt(teil, a); b.classList.toggle('passt', p); text.textContent = p && a.routine ? 'läuft gerade, öffnen' : p ? 'jetzt starten' : 'starten'; } };
+      return { b, update() { const a = ablauf(), p = passt(teil, a); b.classList.toggle('passt', p && !konfig.kinder.every(k => geschafft(k, teil))); text.textContent = p && a.routine ? 'läuft gerade, öffnen' : p ? 'jetzt starten' : 'starten'; } };
     });
     const ptext = h('small'), pknopf = h('button', { type: 'button', bild: TAGBILD.punkt, onclick: () => ctx.gehe('punkte') }, h('span', {}, h('b', {}, 'Punkte'), ptext));
     knoepfe.push({ b: pknopf, update() { ptext.textContent = konfig.kinder.some(k => punkte(k).da) || familie().da ? 'Ziel geschafft!' : 'ansehen'; } });

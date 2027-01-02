@@ -45,7 +45,7 @@ export const AUFGABEN = {
 const JEDEN_TAG = [0, 1, 2, 3, 4, 5, 6];
 /** Gilt, bis die Eltern etwas anderes einstellen. Auch für Tablets, deren Einstellungen älter sind. */
 const KINDVORGABE = {
-  schule: { punkteziel: 20, punktelohn: '', punktebild: 'geschenk', belohnung: 'zug', zurueck: '15:00', aufgaben: [{ was: 'tischwechsel', tage: JEDEN_TAG }, { was: 'spielzeug', tage: JEDEN_TAG }, { was: 'ranzen', tage: [0, 1, 2, 3, 4] }, { was: 'socken', tage: [6] }] },
+  schule: { punkteziel: 20, punktelohn: '', punktebild: 'geschenk', belohnung: 'zug', zurueck: '15:00', aufgaben: [{ was: 'tischwechsel', tage: JEDEN_TAG }, { was: 'spielzeug', tage: JEDEN_TAG }, { was: 'ranzen', tage: [0, 1, 2, 3, 4] }, { was: 'socken', tage: [6] }, { was: 'lesen', tage: JEDEN_TAG }] },
   kita: { punkteziel: 10, punktelohn: '', punktebild: 'geschenk', belohnung: 'konfetti', zurueck: '15:00', aufgaben: [{ was: 'tischwechsel', tage: JEDEN_TAG }, { was: 'spielzeug', tage: JEDEN_TAG }, { was: 'schuhe', tage: [1, 2, 3, 4, 5] }, { was: 'socken', tage: [6] }] },
 };
 
@@ -89,6 +89,12 @@ if (konfig.plan !== 2) {
 if (!konfig.haare) {
   if (speicher.lies('konfig', null)) for (const k of konfig.kinder) if (!k.morgens.includes('haare') && k.morgens.length < 7) k.morgens.splice(k.morgens.indexOf('zaehne') + 1 || k.morgens.length, 0, 'haare');
   konfig.haare = true;
+  if (speicher.lies('konfig', null)) speicher.schreib('konfig', konfig);
+}
+// Einmalig „Lesen“ jeden Tag für das Schulkind, Wunsch vom 2.1.2027. Die übrigen Aufgaben bleiben.
+if (!konfig.lesen) {
+  for (const k of konfig.kinder) if (k.ziel === 'schule') { const a = k.aufgaben.find(x => x.was === 'lesen'); if (a) a.tage = [...JEDEN_TAG]; else k.aufgaben.push({ was: 'lesen', tage: [...JEDEN_TAG] }); }
+  konfig.lesen = true;
   if (speicher.lies('konfig', null)) speicher.schreib('konfig', konfig);
 }
 export function sichere() { speicher.schreib('konfig', konfig); }

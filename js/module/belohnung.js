@@ -10,8 +10,8 @@ export const ARTEN = { konfetti: 'Konfetti und Witz', zug: 'Dampflok', keine: 'K
 
 // --- Wann? Je Kind einmal am Tag nach der Morgenroutine, nach allen Aufgaben und nach der Abendroutine (die erst mit allen Aufgaben). ---
 const heute = () => { const z = speicher.lies('belohnung', {}); return z.tag === tagKey(jetzt()) ? z : { tag: tagKey(jetzt()) }; };
-/** Nur zur passenden Tageszeit, sonst wäre die Belohnung für den Abend schon mittags verbraucht. */
-const passt = teil => { const m = minuteDesTages(jetzt()); return teil === 'aufgaben' || (teil === 'morgen' ? m < 12 * 60 : m >= 16 * 60); };
+/** Die Abendbelohnung erst ab 16 Uhr, sonst wäre sie schon mittags verbraucht. Die Morgenroutine zählt immer, am Wochenende wird sie oft erst mittags fertig. */
+const passt = teil => teil !== 'abend' || minuteDesTages(jetzt()) >= 16 * 60;
 /** Ab 17 Uhr ist Abend: leiser, und beim Zug der Tag statt der Nacht. */
 const spaet = teil => teil === 'abend' || (teil === 'aufgaben' && minuteDesTages(jetzt()) >= 17 * 60);
 /** teil: 'morgen', 'aufgaben' oder 'abend'. Ergebnis: 'da', 'aufgaben' (die fehlen noch), 'frei' (Eltern müssen noch freigeben) oder null. */

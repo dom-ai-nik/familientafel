@@ -64,7 +64,7 @@ export function vorfreude(kind, familie, d = jetzt()) {
 export const schlafen = n => (n === 1 ? 'noch 1-mal schlafen' : `noch ${n}-mal schlafen`);
 
 // --- Aufgaben: welche heute dran sind, steht in den Einstellungen. Geschafftes gilt für einen Tag. ---
-export const AUFGABEN_AM_TAG = 3;
+export const AUFGABEN_AM_TAG = 4;
 const geschafft = () => { const z = speicher.lies('aufgaben', {}); return z.tag === tagKey(jetzt()) ? z : { tag: tagKey(jetzt()) }; };
 /** Ein Kind deckt den Tisch, das andere räumt ab, jeden Tag andersherum. Zählt Kalendertage, damit es auch über Sonntag wechselt. */
 const tischdienst = (kind, was, d) => was !== 'tischwechsel' ? was : (Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) + konfig.kinder.indexOf(kind)) % 2 ? 'tisch' : 'abraeumen';

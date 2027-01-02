@@ -526,7 +526,7 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 .vorfreude{flex:1;display:flex;align-items:center;gap:var(--a13)}.vorfreude .bild{width:4.6rem;height:4.6rem;flex:none}.vorfreude b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;hyphens:auto;font-size:1.25rem;line-height:1.2;overflow-wrap:anywhere}.vorfreude small{font-size:1.1rem}
 .monde{display:flex;flex-wrap:wrap;gap:var(--a5);margin:var(--a5) 0 var(--a3)}.monde i{width:1.6rem;height:1.6rem}
 .starter{display:grid;grid-template-columns:1fr 1fr;gap:var(--luft)}
-.starter button{display:flex;align-items:center;gap:var(--a13);text-align:left;background:var(--karte);border-radius:var(--rk);padding:var(--a13) var(--a21)}.starter svg{width:3.4rem;height:3.4rem;flex:none}.starter b{display:block;font-size:1.4rem;line-height:1.2}.starter small{font-size:1.1rem}.starter .passt{box-shadow:inset 0 0 0 .25rem var(--tinte)}
+.starter button{display:flex;align-items:center;gap:var(--a13);text-align:left;background:var(--karte);border-radius:var(--rk);padding:var(--a13) var(--a21)}.starter svg{width:3.4rem;height:3.4rem;flex:none}.starter b{display:block;font-size:1.4rem;line-height:1.2}.starter small{font-size:1.1rem}
 .ansicht.kinder:has(.laufkopf){display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--luft)}
 .laufkopf{display:flex;align-items:center;justify-content:space-between}.laufkopf h1{font-size:1.6rem;padding-right:var(--a8)}.laufkopf .knopf.leise{background:var(--karte);border-radius:2rem}
 /* Schritte stehen auf ruhigen Kreisen, der aktuelle hat einen Ring */
@@ -623,3 +623,8 @@ nav svg,nav button:last-child svg{width:2rem;height:2rem}
 .famkarte .strecke{--g:4.4rem;height:3.4rem;margin:0}.famkarte .bahn{left:0;right:calc(var(--g)*1.1);bottom:.9rem;height:1.6rem;border-radius:.8rem;background:var(--feld);overflow:hidden}.famkarte .bahn i{top:0;left:0;height:100%;margin:0;border-radius:0;transition:width 2s}.famkarte .bahn .t1{width:calc(var(--t1)*100%)!important;background:var(--k1)}.famkarte .bahn .t2{width:calc(var(--t2)*100%)!important;background:var(--k2)}
 .famkarte .zielbild{width:3.4rem;height:3.4rem}.famlohn{font-weight:600}[data-licht=abend] .famkarte .bahn .t1{background:var(--x-weg1)}[data-licht=abend] .famkarte .bahn .t2{background:var(--x-weg2)}
 .punktregler .figuren button{width:3.9rem;height:3.9rem;padding:var(--a5)}.punktregler .einloesen{text-align:left}
+/* Die Routine, die gerade dran ist: oranger Rand, der Schein darum pulsiert */
+.starter .passt{position:relative;box-shadow:inset 0 0 0 .3rem #f58a1f}.starter .passt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 .2rem #f58a1f,0 0 1.3rem .5rem #f58a1f;animation:dranschein 1.8s ease-in-out infinite alternate}@keyframes dranschein{from{opacity:.15}to{opacity:1}}
+/* Vier Aufgaben am Tag: alle in einer Reihe, das Feld wird dafür breiter */
+.kfelder .kfeld:first-child:has(.aufgaben li:nth-child(4)){flex-grow:2.2}.kfeld .aufgaben:has(li:nth-child(4)){gap:var(--a5)}.kfeld .aufgaben:has(li:nth-child(4)) .aufgabe{font-size:1rem}
+.kfeld:has(.aufgaben li:nth-child(4))+.kfeld .vorfreude{flex-direction:column;text-align:center;gap:var(--a3)}.kfeld:has(.aufgaben li:nth-child(4))+.kfeld .vorfreude .bild{width:3.4rem;height:3.4rem}.kfeld:has(.aufgaben li:nth-child(4))+.kfeld .monde{justify-content:center}.kfeld:has(.aufgaben li:nth-child(4))+.kfeld h3{text-align:center}
