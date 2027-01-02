@@ -7,16 +7,20 @@ import { FIGUR } from '../kinderbilder.js';
 
 export const ARTEN = { konfetti: 'Konfetti und Witz', zug: 'Dampflok', keine: 'Keine' };
 
-// --- Wann? Je Kind einmal morgens und einmal abends, abends erst mit allen Aufgaben. ---
+// --- Wann? Je Kind einmal am Tag nach der Morgenroutine, nach allen Aufgaben und nach der Abendroutine (die erst mit allen Aufgaben). ---
 const heute = () => { const z = speicher.lies('belohnung', {}); return z.tag === tagKey(jetzt()) ? z : { tag: tagKey(jetzt()) }; };
 /** Nur zur passenden Tageszeit, sonst wäre die Belohnung für den Abend schon mittags verbraucht. */
-const passt = teil => { const m = minuteDesTages(jetzt()); return teil === 'morgen' ? m < 12 * 60 : m >= 16 * 60; };
-/** Nach der fertigen Routine: 'da', 'aufgaben' (die fehlen noch) oder null. */
+const passt = teil => { const m = minuteDesTages(jetzt()); return teil === 'aufgaben' || (teil === 'morgen' ? m < 12 * 60 : m >= 16 * 60); };
+/** Ab 17 Uhr ist Abend: leiser, und beim Zug der Tag statt der Nacht. */
+const spaet = teil => teil === 'abend' || (teil === 'aufgaben' && minuteDesTages(jetzt()) >= 17 * 60);
+/** teil: 'morgen', 'aufgaben' oder 'abend'. Ergebnis: 'da', 'aufgaben' (die fehlen noch) oder null. */
 export function belohnung(kind, teil) {
   if (!ARTEN[kind.belohnung] || kind.belohnung === 'keine' || !passt(teil) || heute()[kind.id]?.includes(teil)) return null;
-  return teil === 'abend' && aufgaben(kind).some(a => !a.fertig) ? 'aufgaben' : 'da';
+  const a = teil === 'morgen' ? [] : aufgaben(kind);
+  if (teil === 'aufgaben' && !a.length) return null;
+  return a.some(x => !x.fertig) ? 'aufgaben' : 'da';
 }
-const merke = (kind, teil) => { const z = heute(); z[kind.id] = [...(z[kind.id] || []), teil]; speicher.schreib('belohnung', z); };
+const merke = (kind, teil) => { const z = heute(); z[kind.id] = [...(z[kind.id] || []), teil, ...(teil === 'abend' ? ['aufgaben'] : [])]; speicher.schreib('belohnung', z); };
 
 // --- Rahmen ---------------------------------------------------------------------------
 let offen = null; const reihe = [];
@@ -24,9 +28,9 @@ let offen = null; const reihe = [];
     probe: Vorschau aus dem Elternbereich, zählt nicht. */
 export function feiere(kind, teil, ctx, probe = false) {
   if (offen) { if (!reihe.some(r => r[0] === kind)) reihe.push([kind, teil, ctx, probe]); return; }
-  const leise = teil === 'abend', nacht = kind.belohnung === 'zug' ? !leise : leise, uhren = new Set(); let bild = 0, zu = false;
+  const leise = spaet(teil), nacht = kind.belohnung === 'zug' ? !leise : leise, uhren = new Set(); let bild = 0, zu = false;
   const el = h('section', { class: `belohnung b-${kind.belohnung}${nacht ? ' nacht' : ''}`, role: 'dialog', 'aria-label': `Belohnung für ${kind.name}` });
-  const b = { el, kind, leise, nach: (ms, f) => { const u = setTimeout(() => { uhren.delete(u); f(); }, ms); uhren.add(u); },
+  const b = { el, kind, leise, gutnacht: teil === 'abend', nach: (ms, f) => { const u = setTimeout(() => { uhren.delete(u); f(); }, ms); uhren.add(u); },
     /** Ruft f(Sekunden seit Beginn, Sekunden seit dem letzten Bild) bis zum Schließen auf. */
     male: f => { let start, alt; const lauf = t => { if (zu) return; start ??= t; f((t - start) / 1000, Math.min(0.05, (t - (alt ?? t)) / 1000)); alt = t; bild = requestAnimationFrame(lauf); }; bild = requestAnimationFrame(lauf); },
     zaehlt: () => { if (!probe) merke(kind, teil); },
@@ -73,7 +77,7 @@ function konfetti(b) {
   sprich(`Alles geschafft, ${kind.name}.`);
   b.nach(5000, () => { menge = .4; frageEl.textContent = frage; el.classList.add('fragt'); sprich(frage);
     b.nach(redezeit(frage) + 900, () => { antwortEl.textContent = antwort; el.classList.add('lacht'); sprich(antwort); salven = leise ? 1 : 3;
-      b.nach(redezeit(antwort) + 2600, () => { if (leise) sprich(`Gute Nacht, ${kind.name}.`); b.nach(leise ? 2400 : 400, b.schluss); }); }); });
+      b.nach(redezeit(antwort) + 2600, () => { if (b.gutnacht) sprich(`Gute Nacht, ${kind.name}.`); b.nach(b.gutnacht ? 2400 : 400, b.schluss); }); }); });
 }
 
 // --- Dampflok mit drei Wagons ----------------------------------------------------------------
@@ -135,7 +139,7 @@ function zug(b) {
     for (let i = wolken.length; i--;) { const w = wolken[i]; w.t += dt; if (w.t > 2.4) { w.g.remove(); wolken.splice(i, 1); continue; }
       w.x += w.vx * dt; w.y -= (44 - w.t * 10) * k * dt; w.g.setAttribute('cx', w.x.toFixed(1)); w.g.setAttribute('cy', w.y.toFixed(1)); w.g.setAttribute('r', (w.r * (1 + w.t * 1.05)).toFixed(1)); w.g.setAttribute('opacity', (Math.min(1, w.t * 6) * (1 - w.t / 2.4) * .92).toFixed(2)); }
   });
-  function ankunft() { da = true; tempo = 0; geraeusch('pfiff', leise); titel.textContent = 'Angekommen!'; b.nach(900, () => sprich(leise ? `Angekommen. Gute Nacht, ${kind.name}.` : 'Angekommen.')); b.nach(4200, b.schluss); }
+  function ankunft() { da = true; tempo = 0; geraeusch('pfiff', leise); titel.textContent = 'Angekommen!'; b.nach(900, () => sprich(b.gutnacht ? `Angekommen. Gute Nacht, ${kind.name}.` : 'Angekommen.')); b.nach(4200, b.schluss); }
   knopf.addEventListener('click', () => { if (faehrt) return; faehrt = 1; b.zaehlt(); knopf.remove(); stille(); geraeusch('pfiff', leise); titel.textContent = 'Gute Fahrt!'; });
   sprich(`Alles geschafft, ${kind.name}. Deine Dampflok ist bereit. Drück auf Losfahren.`);
   b.nach(50000, () => { if (!faehrt) b.schluss(); }); // niemand drückt: später noch einmal über den Knopf auf der Routine

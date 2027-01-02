@@ -156,8 +156,8 @@ function tagkarte(kind, nr, ctx) {
   function knopf(x) {
     const b = h('button', { class: `aufgabe${x.fertig ? ' fertig' : x.wartet ? ' wartet' : ''}`, type: 'button', 'aria-label': x.fertig ? `${x.name}, geschafft. Halten zum Zurücknehmen.` : `${x.name}. Finger halten, wenn es geschafft ist.` },
       h('span', { class: 'kreis', bild: ring }, h('span', { class: 'bild', bild: AUFGABENBILD[x.was] }), x.fertig && h('span', { class: 'haken', bild: ZEICHEN.haken })), h('span', { class: 'wort' }, x.name));
-    halten(b, { dauer: x.fertig ? 1200 : 900, frei: () => x.fertig || !aufgabeWartet(kind), tipp: () => sprich(x.fertig ? `${x.name} ist geschafft.` : aufgabeWartet(kind) ? `${x.sag} Danach kommst du zurück.` : `${x.sag} Geschafft? Dann lass den Finger auf dem Bild.`),
-      fertig: () => { melde(kind, x.was, !x.fertig); if (!x.fertig) { klang(); if (geschafft(kind, 'abend') && belohnung(kind, 'abend') === 'da') feiere(kind, 'abend', ctx); else sprich(`${x.name} ist geschafft.`); } ctx.neu(); } });
+    halten(b, { dauer: x.fertig ? 1200 : 900, frei: () => x.fertig || !aufgabeWartet(kind), tipp: () => x.fertig && belohnung(kind, 'aufgaben') === 'da' ? feiere(kind, 'aufgaben', ctx) : sprich(x.fertig ? `${x.name} ist geschafft.` : aufgabeWartet(kind) ? `${x.sag} Danach kommst du zurück.` : `${x.sag} Geschafft? Dann lass den Finger auf dem Bild.`),
+      fertig: () => { melde(kind, x.was, !x.fertig); if (!x.fertig) { klang(); const teil = ['abend', 'aufgaben'].find(t => belohnung(kind, t) === 'da' && (t === 'aufgaben' || geschafft(kind, t))); if (teil) feiere(kind, teil, ctx); else sprich(`${x.name} ist geschafft.`); } ctx.neu(); } });
     return h('li', {}, b);
   }
   return { el, update() {
