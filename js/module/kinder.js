@@ -4,7 +4,7 @@ import { konfig, SCHRITTE, hatDienst } from '../konfig.js';
 import { kitaPlan } from './abfahrten.js';
 import { ablauf, bettzeit, wechsle } from '../daten/ablauf.js';
 import { weg, vorfreude, schlafen, aufgaben, melde, wartet as aufgabeWartet } from '../daten/kindertag.js';
-import { belohnung, feiere, frageEltern, gibFrei } from './belohnung.js';
+import { belohnung, feiere, frageEltern, gibFrei, nochmal } from './belohnung.js';
 import { ZEICHEN } from '../bilder.js';
 import { SCHRITTBILD, FIGUR, SZENE, TAGBILD, AUFGABENBILD } from '../kinderbilder.js';
 
@@ -16,7 +16,7 @@ const stand = (teil, id) => {
   return ((zustand[teil] ||= {})[id] ||= { fertig: [], dran: null, zuletzt: 0 });
 };
 const merke = () => speicher.schreib('routine', zustand);
-export function routineNeu() { zustand = { tag: tagKey(jetzt()) }; merke(); }
+export function routineNeu() { zustand = { tag: tagKey(jetzt()) }; merke(); konfig.kinder.forEach(k => nochmal(k, 'morgen', 'abend')); }
 
 export function schritte(kind, teil) {
   const liste = teil === 'morgen' ? kind.morgens : kind.abends;
@@ -160,7 +160,7 @@ function tagkarte(kind, nr, ctx) {
     const b = h('button', { class: `aufgabe${x.fertig ? ' fertig' : x.wartet ? ' wartet' : ''}`, type: 'button', 'aria-label': x.fertig ? `${x.name}, geschafft. Halten zum Zurücknehmen.` : `${x.name}. Finger halten, wenn es geschafft ist.` },
       h('span', { class: 'kreis', bild: ring }, h('span', { class: 'bild', bild: AUFGABENBILD[x.bild] }), x.fertig && h('span', { class: 'haken', bild: ZEICHEN.haken })), h('span', { class: 'wort' }, x.name));
     halten(b, { dauer: x.fertig ? 1200 : 900, frei: () => x.fertig || !aufgabeWartet(kind), tipp: () => sprich(x.fertig ? `${x.name} ist geschafft.` : aufgabeWartet(kind) ? `${x.sag} Danach kommst du zurück.` : `${x.sag} Geschafft? Dann lass den Finger auf dem Bild.`),
-      fertig: () => { melde(kind, x.was, !x.fertig); if (x.fertig) gibFrei(kind, false); else { klang(); sprich(wartend() ? `Alles geschafft, ${kind.name}.` : `${x.name} ist geschafft.`); } ctx.neu(); } });
+      fertig: () => { melde(kind, x.was, !x.fertig); if (x.fertig) { gibFrei(kind, false); nochmal(kind, 'aufgaben'); } else { klang(); sprich(wartend() ? `Alles geschafft, ${kind.name}.` : `${x.name} ist geschafft.`); } ctx.neu(); } });
     return h('li', {}, b);
   }
   return { el, update() {

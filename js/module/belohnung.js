@@ -22,6 +22,8 @@ export function belohnung(kind, teil) {
 }
 /** Die Eltern haben die Aufgaben gesehen. Nimmt jemand danach einen Haken zurück, gilt die Freigabe nicht mehr. */
 export function gibFrei(kind, ja = true) { const z = heute(); z.frei = [...(z.frei || []).filter(x => x !== kind.id), ...(ja ? [kind.id] : [])]; speicher.schreib('belohnung', z); }
+/** Zurückgesetzt: Diese Überraschungen dürfen heute noch einmal kommen. */
+export function nochmal(kind, ...teile) { const z = heute(); z[kind.id] = (z[kind.id] || []).filter(t => !teile.includes(t)); speicher.schreib('belohnung', z); }
 
 /** Rechenaufgabe, die nur Erwachsene im Kopf lösen. Steht vor dem Elternbereich und vor der Freigabe. */
 export function rechentor(gut, zurueck, ...oben) {
