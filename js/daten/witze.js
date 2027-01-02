@@ -1,0 +1,36 @@
+// Quatsch-Witze für die Belohnung: [Frage, Antwort]. Geänderte Witze neu aufnehmen, siehe ANLEITUNG.md, Vorlesestimme.
+import { speicher } from '../kern.js';
+export const WITZE = [
+  ['Was macht ein Elefant im Kühlschrank?', 'Fußspuren in der Butter!'],
+  ['Welches Tier kann höher springen als ein Haus?', 'Alle! Häuser können nämlich gar nicht springen.'],
+  ['Was liegt am Strand und redet undeutlich?', 'Eine Nuschel!'],
+  ['Was sagt der große Stift zum kleinen Stift?', 'Wachs mal, Stift!'],
+  ['Was ist grün und klopft an die Tür?', 'Ein Klopfsalat!'],
+  ['Was ist rot und fährt rauf und runter?', 'Eine Tomate im Aufzug!'],
+  ['Was ist braun, klebrig und läuft durch die Wüste?', 'Ein Karamel!'],
+  ['Was essen Autos am liebsten?', 'Parkplätzchen!'],
+  ['Was macht eine Wolke, wenn es sie juckt?', 'Sie fliegt zum Wolkenkratzer!'],
+  ['Was hat vier Beine und kann fliegen?', 'Zwei Vögel!'],
+  ['Warum hat die Giraffe so einen langen Hals?', 'Weil ihr Kopf so weit oben ist!'],
+  ['Was macht Muh und trägt Gummistiefel?', 'Eine Kuh in der Pfütze!'],
+  ['Eine Kuh steht auf dem Dach und ruft: Miau!', 'Da sagt die Katze: Falsches Wort, liebe Kuh!'],
+  ['Die Schnecke reitet auf der Schildkröte. Was ruft sie?', 'Hilfe, nicht so schnell!'],
+  ['Der Pinguin geht in die Eisdiele. Was bestellt er?', 'Eine Kugel Fisch mit Streuseln!'],
+  ['Die Zahnbürste sagt: Puh, immer muss ich in den Mund!', 'Da sagt das Klopapier: Wollen wir tauschen?'],
+  ['Der Löwe brüllt: Wer ist hier der Stärkste?', 'Da piepst die Maus: Ich! Aber heute habe ich Schnupfen.'],
+  ['Der Hase fragt beim Bäcker: Haben Sie Kuchen mit Möhren? Ja, sagt der Bäcker.', 'Igitt, sagt der Hase, ich will Schokolade!'],
+  ['Der Bär sucht seine Brille. Im Schrank? Nein! Unterm Bett? Nein!', 'Er sitzt drauf!'],
+  ['Der Dino hat gepupst. Was sagt er?', 'Das war der Vulkan!'],
+  ['Ein Pups springt in die Badewanne. Was macht er?', 'Blubb, blubb, blubb!'],
+  ['Was ruft die Nudel in der Badewanne?', 'Hilfe, ich werde ganz weich!'],
+  ['Warum trägt der Hund Socken an den Ohren?', 'Weil er seine Mütze nicht findet!'],
+  ['Warum cremt sich die Banane ein?', 'Damit sie sich nicht schält!'],
+  ['Wie viele Bananen passen in einen leeren Bauch?', 'Nur eine! Danach ist er ja nicht mehr leer.'],
+  ['Was macht der Frosch, wenn es regnet?', 'Er ruft: Hurra, Badewetter!'],
+  ['Ein Schwein will fliegen. Es wackelt mit den Ohren, hüpft hoch, und platsch!', 'Da liegt es im Pudding.'],
+  ['Warum schläft die Erbse nicht im Bett?', 'Weil sie immer rauskullert!'],
+  ['Klopf, klopf! Wer ist da? Der Käse! Und wo ist dein Schlüssel?', 'Durch ein Loch gefallen!'],
+  ['Was macht der Schneemann im Sommer?', 'Eine Pfütze!'],
+];
+/** Jedes Mal der nächste Witz, damit sich 30-mal keiner wiederholt. */
+export function naechsterWitz() { const n = speicher.lies('witz', -1) + 1; speicher.schreib('witz', n % WITZE.length); return WITZE[n % WITZE.length]; }

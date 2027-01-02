@@ -3,7 +3,8 @@ import { h, wennNeu, jetzt, tagKey, um, nMinuten, speicher, sprich, klang, halte
 import { konfig, SCHRITTE, hatDienst } from '../konfig.js';
 import { kitaPlan } from './abfahrten.js';
 import { ablauf, bettzeit, wechsle } from '../daten/ablauf.js';
-import { weg, vorfreude, schlafen, aufgaben, melde } from '../daten/kindertag.js';
+import { weg, vorfreude, schlafen, aufgaben, melde, wartet as aufgabeWartet } from '../daten/kindertag.js';
+import { belohnung, feiere } from './belohnung.js';
 import { ZEICHEN } from '../bilder.js';
 import { SCHRITTBILD, FIGUR, SZENE, TAGBILD, AUFGABENBILD } from '../kinderbilder.js';
 
@@ -29,6 +30,9 @@ function lage(kind, teil, frei) {
   const dran = offen.includes(z.dran) ? z.dran : offen[0] || null;
   return { z, alle, fertig, dran, rest: offen.filter(s => s !== dran) };
 }
+
+/** Ist die Routine ganz geschafft, zur üblichen Zeit oder ohne Uhr? */
+const geschafft = (kind, teil) => [false, true].some(frei => { const l = lage(kind, teil, frei); return l.alle.length && !l.dran; });
 
 /** Text und Zustand der Restzeit. `plan` liefert für das Kita-Kind den Bus. */
 export function restzeit(kind, teil, plan) {
@@ -65,6 +69,8 @@ export function spur(kind, nr, teil, ctx, frei = false) {
     z.dran = null; z.zuletzt = Date.now(); merke(); klang(teil === 'abend'); ctx.neu();
     const l = lage(kind, teil, frei);
     if (l.dran) sprich(`${kind.name}, ${SCHRITTE[s].name} ist geschafft. ${SCHRITTE[l.dran].sag}`);
+    else if (belohnung(kind, teil) === 'da') feiere(kind, teil, ctx);
+    else if (belohnung(kind, teil)) sprich(`Alles geschafft, ${kind.name}. Noch deine Aufgaben, dann kommt die Überraschung.`);
     else if (teil === 'abend' && !frei) sprich(`Alles geschafft. Gute Nacht, ${kind.name}.`);
     else sprich(`Alles geschafft, ${kind.name}. Jetzt hast du freie Zeit.`);
   }
@@ -77,9 +83,11 @@ export function spur(kind, nr, teil, ctx, frei = false) {
   function baueMitte(l, r) {
     if (r.unterwegs) return [h('div', { class: 'szene', bild: SZENE.haus }), h('p', { class: 'gross' }, r.satz)];
     if (!l.dran) {
+      const art = belohnung(kind, teil);
       return [h('div', { class: 'szene', bild: teil === 'abend' ? SZENE.bett : SZENE.tuer }),
         h('p', { class: 'gross' }, teil === 'abend' && !frei ? `Gute Nacht, ${kind.name}` : 'Alles geschafft'),
-        h('p', { class: 'hinweis' }, frei ? '' : teil === 'abend' ? 'Ab ins Bett mit dem Buch.' : r.min > 0 ? 'Bis zum Losgehen gehört die Zeit dir.' : '')];
+        art ? h('button', { class: 'knopf ueberraschung', type: 'button', onclick: () => art === 'da' ? feiere(kind, teil, ctx) : ctx.gehe('kinder', true) }, art === 'da' ? 'Überraschung ansehen' : 'Noch deine Aufgaben')
+          : h('p', { class: 'hinweis' }, frei ? '' : teil === 'abend' ? 'Ab ins Bett mit dem Buch.' : r.min > 0 ? 'Bis zum Losgehen gehört die Zeit dir.' : '')];
     }
     const s = SCHRITTE[l.dran];
     const knopf = h('button', { class: 'schritt', type: 'button', 'aria-label': `${s.name}. Finger halten, wenn es geschafft ist.`, bild: ring }, h('span', { class: 'bild', bild: SCHRITTBILD[l.dran] }));
@@ -112,7 +120,7 @@ export function spur(kind, nr, teil, ctx, frei = false) {
     el.classList.toggle('klein', !!r.unterwegs);
     const zeig = r.min > 0 && r.min <= 120;
     wennNeu(kopf.lastChild, zeig ? r.min + r.text : r.satz || '', () => zeig ? ['noch ', h('b', {}, nMinuten(r.min)), ' ' + r.text] : r.satz ? [h('b', {}, r.satz)] : []);
-    wennNeu(mitte, [l.dran, r.unterwegs, l.dran ? 0 : r.min > 0, kind.name], () => baueMitte(l, r));
+    wennNeu(mitte, [l.dran, r.unterwegs, l.dran ? 0 : r.min > 0, kind.name, l.dran ? 0 : belohnung(kind, teil)], () => baueMitte(l, r));
     weg.hidden = !!r.unterwegs;
     const vorher = weg.style.getPropertyValue('--ort');
     if (wennNeu(weg, [l.fertig, l.dran, l.rest, kind.figur], () => baueWeg(l)) && vorher) { // Figur und Gleis fahren vom alten zum neuen Ort
@@ -146,14 +154,14 @@ function tagkarte(kind, nr, ctx) {
     h('header', {}, figur, name, satz, h('button', { class: 'vorlesen', type: 'button', 'aria-label': `Den Tag von ${kind.name} vorlesen`, bild: ZEICHEN.stimme, onclick: lies })), pfad, mehr, unten);
 
   function knopf(x) {
-    const b = h('button', { class: `aufgabe${x.fertig ? ' fertig' : ''}`, type: 'button', 'aria-label': x.fertig ? `${x.name}, geschafft. Halten zum Zurücknehmen.` : `${x.name}. Finger halten, wenn es geschafft ist.` },
+    const b = h('button', { class: `aufgabe${x.fertig ? ' fertig' : x.wartet ? ' wartet' : ''}`, type: 'button', 'aria-label': x.fertig ? `${x.name}, geschafft. Halten zum Zurücknehmen.` : `${x.name}. Finger halten, wenn es geschafft ist.` },
       h('span', { class: 'kreis', bild: ring }, h('span', { class: 'bild', bild: AUFGABENBILD[x.was] }), x.fertig && h('span', { class: 'haken', bild: ZEICHEN.haken })), h('span', { class: 'wort' }, x.name));
-    halten(b, { dauer: x.fertig ? 1200 : 900, tipp: () => sprich(x.fertig ? `${x.name} ist geschafft.` : `${x.sag} Geschafft? Dann lass den Finger auf dem Bild.`),
-      fertig: () => { melde(kind, x.was, !x.fertig); if (!x.fertig) { klang(); sprich(`${x.name} ist geschafft.`); } ctx.neu(); } });
+    halten(b, { dauer: x.fertig ? 1200 : 900, frei: () => x.fertig || !aufgabeWartet(kind), tipp: () => sprich(x.fertig ? `${x.name} ist geschafft.` : aufgabeWartet(kind) ? `${x.sag} Danach kommst du zurück.` : `${x.sag} Geschafft? Dann lass den Finger auf dem Bild.`),
+      fertig: () => { melde(kind, x.was, !x.fertig); if (!x.fertig) { klang(); if (geschafft(kind, 'abend') && belohnung(kind, 'abend') === 'da') feiere(kind, 'abend', ctx); else sprich(`${x.name} ist geschafft.`); } ctx.neu(); } });
     return h('li', {}, b);
   }
   return { el, update() {
-    const f = ctx.daten.familie?.wert; w = weg(kind, f); a = aufgaben(kind); v = vorfreude(kind, f);
+    const f = ctx.daten.familie?.wert; w = weg(kind, f); a = aufgaben(kind).map(x => ({ ...x, wartet: !x.fertig && aufgabeWartet(kind) })); v = vorfreude(kind, f);
     wennNeu(figur, kind.figur, () => { const t = document.createElement('div'); t.innerHTML = FIGUR[kind.figur].bild; return t.firstChild; }); name.textContent = kind.name;
     wennNeu(satz, w.satz, () => [h('span', {}, w.satz[0]), h('b', {}, w.satz[1])]);
     pfad.style.setProperty('--n', w.punkte.length);

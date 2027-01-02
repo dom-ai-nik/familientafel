@@ -70,7 +70,11 @@ export function aufgaben(kind, d = jetzt()) {
   const fertig = geschafft()[kind.id] || [];
   return (kind.aufgaben || []).filter(a => AUFGABEN[a.was] && a.tage.includes(d.getDay())).slice(0, AUFGABEN_AM_TAG).map(a => ({ was: a.was, ...AUFGABEN[a.was], fertig: fertig.includes(a.was) }));
 }
+/** Kurze Pause zwischen zwei Aufgaben, damit sie erledigt und nicht nur abgehakt werden. */
+const zuletzt = {};
+export const wartet = kind => Date.now() - (zuletzt[kind.id] || 0) < konfig.pause * 1000;
 export function melde(kind, was, fertig) {
+  zuletzt[kind.id] = fertig ? Date.now() : 0;
   const z = geschafft(), l = (z[kind.id] || []).filter(x => x !== was);
   z[kind.id] = fertig ? [...l, was] : l; speicher.schreib('aufgaben', z);
 }

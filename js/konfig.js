@@ -31,8 +31,8 @@ export const AUFGABEN = {
 const JEDEN_TAG = [0, 1, 2, 3, 4, 5, 6];
 /** Gilt, bis die Eltern etwas anderes einstellen. Auch für Tablets, deren Einstellungen älter sind. */
 const KINDVORGABE = {
-  schule: { zurueck: '15:00', aufgaben: [{ was: 'tisch', tage: JEDEN_TAG }, { was: 'blumen', tage: [3, 6] }] },
-  kita: { zurueck: '15:00', aufgaben: [{ was: 'spielzeug', tage: JEDEN_TAG }, { was: 'haende', tage: JEDEN_TAG }] },
+  schule: { belohnung: 'zug', zurueck: '15:00', aufgaben: [{ was: 'tisch', tage: JEDEN_TAG }, { was: 'blumen', tage: [3, 6] }] },
+  kita: { belohnung: 'konfetti', zurueck: '15:00', aufgaben: [{ was: 'spielzeug', tage: JEDEN_TAG }, { was: 'haende', tage: JEDEN_TAG }] },
 };
 
 export const VORGABE = {

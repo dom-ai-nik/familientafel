@@ -85,6 +85,19 @@ export function klang(leise = false) {
   } catch { /* kein Ton */ }
 }
 
+/** Geräusche der Belohnung: knall (Feuerwerk), tuff und pfiff (Dampflok). Bewusst leise. */
+export function geraeusch(art, leise = false) {
+  if (!tonAn) return;
+  try {
+    ac ||= new AudioContext(); const s = ac.currentTime, laut = leise ? 0.4 : 1, g = ac.createGain(); g.connect(ac.destination);
+    if (art === 'pfiff') { g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.06 * laut, s + 0.06); g.gain.setValueAtTime(0.06 * laut, s + 0.55); g.gain.exponentialRampToValueAtTime(0.0001, s + 0.85);
+      for (const f of [740, 932, 1109]) { const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f * 0.96, s); o.frequency.linearRampToValueAtTime(f, s + 0.1); o.connect(g); o.start(s); o.stop(s + 0.9); } return; }
+    const [dauer, hoehe, staerke] = art === 'knall' ? [0.5, 520, 0.22] : [0.17, 1500, 0.07], p = ac.createBuffer(1, ac.sampleRate * dauer, ac.sampleRate), d = p.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+    const q = ac.createBufferSource(), f = ac.createBiquadFilter(); q.buffer = p; f.type = 'lowpass'; f.frequency.value = hoehe; g.gain.value = staerke * laut; q.connect(f).connect(g); q.start(s);
+  } catch { /* kein Ton */ }
+}
+
 /**
  * Finger halten: ruft fertig() nach `dauer` ms, tipp() bei kurzem Antippen.
  * Der Fortschritt läuft über die CSS-Klasse "haelt".

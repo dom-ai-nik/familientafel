@@ -6,6 +6,7 @@ import { SCHRITTBILD, FIGUR, AUFGABENBILD } from '../kinderbilder.js';
 import { KURZTAG, AUFGABEN_AM_TAG } from '../daten/kindertag.js';
 import { liesCode } from '../daten/familie.js';
 import { routineNeu } from './kinder.js';
+import { ARTEN, feiere } from './belohnung.js';
 import { inHuelle, ruf, sag, appVeraltet, appLaedtSelbst } from '../huelle.js';
 import { geraete, raeume, raumname, schluessel, ordne, verschiebe } from '../daten/haus.js';
 
@@ -67,11 +68,13 @@ function kindblock(kind, ctx) {
   const id = 'name' + nr++;
   const figuren = h('div', { class: 'figuren', role: 'group', 'aria-label': 'Figur' }, Object.entries(FIGUR).map(([k, v]) => h('button', { type: 'button', 'aria-label': v.name, 'aria-pressed': kind.figur === k, bild: v.bild,
     onclick: e => { kind.figur = k; sichere(); figuren.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); } })));
+  const wahl = h('select', { 'aria-label': `Überraschung für ${kind.name}`, onchange: e => { kind.belohnung = e.target.value; sichere(); } }, Object.entries(ARTEN).map(([k, n]) => h('option', { value: k, selected: kind.belohnung === k }, n)));
+  const ueberraschung = h('div', { class: 'ueberraschungswahl' }, h('label', {}, 'Überraschung, wenn alles geschafft ist', wahl), h('button', { class: 'knopf leise', type: 'button', onclick: () => { if (kind.belohnung !== 'keine') feiere(kind, 'morgen', ctx, true); } }, 'Ansehen'));
   const heute = h('div', { class: 'umschalter' }, [[true, kind.ziel === 'schule' ? 'Schultag' : 'Kitatag'], [false, 'Frei']].map(([w, n]) => h('button', { type: 'button', 'aria-pressed': hatDienst(kind) === w,
     onclick: e => { stelleDienst(kind, w); heute.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); } }, n)));
   return block(kind.name, h('div', { class: 'einstellung' }, h('span', {}, 'Heute'), heute),
     zeileE('Name', h('input', { id, type: 'text', maxlength: 14, value: kind.name, onchange: e => { kind.name = e.target.value.trim() || kind.name; sichere(); } }), id),
-    zeitfeld(kind.ziel === 'schule' ? 'Losgehen zur Schule' : 'Frühestens losgehen, wenn ihr vom Schulweg zurück seid', kind, 'los'), zeitfeld(kind.ziel === 'schule' ? 'Zurück aus der Schule' : 'Zurück aus der Kita', kind, 'zurueck'), zeitfeld('Schlafenszeit', kind, 'bett'), figuren, aufgabenliste(kind),
+    zeitfeld(kind.ziel === 'schule' ? 'Losgehen zur Schule' : 'Frühestens losgehen, wenn ihr vom Schulweg zurück seid', kind, 'los'), zeitfeld(kind.ziel === 'schule' ? 'Zurück aus der Schule' : 'Zurück aus der Kita', kind, 'zurueck'), zeitfeld('Schlafenszeit', kind, 'bett'), figuren, aufgabenliste(kind), ueberraschung,
     schrittliste(kind, 'morgens', 'Morgens'), schrittliste(kind, 'abends', 'Abends'));
 }
 
