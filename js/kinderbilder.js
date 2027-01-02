@@ -71,7 +71,21 @@ export const TAGBILD = {
   mond: svg(P('M118 16a86 86 0 1 0 66 124A76 76 0 0 1 118 16Z', 3)),
 };
 TAGBILD.buch = SCHRITTBILD.buch;
+TAGBILD.punkt = svg(STERN(100, 106, 88));
 TAGBILD.geschenk = svg(`${Z('M100 54C78 10 36 24 56 50c8 8 26 8 44 4 18 4 36 4 44-4 20-26-22-40-44 4Z', 3, 12)}${R(26, 92, 148, 92, 12, 1)}${R(14, 56, 172, 40, 10, 2)}${R(86, 56, 28, 128, 0, 3)}`);
+
+/** Belohnungen für erreichte Punkteziele. Ein Bild, damit auch Kinder ihr Ziel erkennen, die noch nicht lesen. */
+export const LOHNBILD = {
+  geschenk: { name: 'Überraschung', bild: TAGBILD.geschenk },
+  eis: { name: 'Eis essen', bild: svg(`${K(70, 68, 32, 1)}${K(130, 68, 32, 3)}${K(100, 44, 32, 5)}${P('M44 92h112c5 0 8 5 6 10l-54 84c-4 6-12 6-16 0L38 102c-2-5 1-10 6-10Z', 3)}${Z('M68 104l40 50M132 104l-40 50', 1, 6)}`) },
+  kino: { name: 'Filmabend', bild: svg(`${[[60, 62], [88, 44], [118, 46], [144, 64], [102, 68]].map(([x, y]) => K(x, y, 24, 3)).join('')}${P('M34 78h132l-14 98c-1 7-6 10-12 10H60c-6 0-11-3-12-10Z', 5)}${P('M56 78h22l6 108H70ZM122 78h22l-14 108h-14Z', 1)}`) },
+  pizza: { name: 'Pizza essen', bild: svg(`${P('M16 54c50-34 118-34 168 0l-78 128c-3 5-9 5-12 0Z', 3)}${Z('M20 52c50-32 110-32 160 0', 1, 20)}${K(76, 84, 13, 1)}${K(124, 88, 13, 1)}${K(100, 126, 13, 1)}${K(100, 76, 7, 4)}${K(86, 110, 6, 4)}`) },
+  schwimmen: { name: 'Schwimmbad', bild: TAGBILD.schwimmen },
+  ausflug: { name: 'Ausflug', bild: TAGBILD.reise },
+  ball: { name: 'Zusammen Fußball spielen', bild: TAGBILD.ball },
+  backen: { name: 'Kuchen backen', bild: TAGBILD.kuchen },
+  buch: { name: 'Extra lange vorlesen', bild: TAGBILD.buch },
+};
 
 /** Bilder für "Meine Aufgaben". */
 export const AUFGABENBILD = {

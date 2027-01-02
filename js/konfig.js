@@ -44,8 +44,8 @@ export const AUFGABEN = {
 const JEDEN_TAG = [0, 1, 2, 3, 4, 5, 6];
 /** Gilt, bis die Eltern etwas anderes einstellen. Auch für Tablets, deren Einstellungen älter sind. */
 const KINDVORGABE = {
-  schule: { belohnung: 'zug', zurueck: '15:00', aufgaben: [{ was: 'tischwechsel', tage: JEDEN_TAG }, { was: 'spielzeug', tage: JEDEN_TAG }, { was: 'ranzen', tage: [0, 1, 2, 3, 4] }, { was: 'socken', tage: [6] }] },
-  kita: { belohnung: 'konfetti', zurueck: '15:00', aufgaben: [{ was: 'tischwechsel', tage: JEDEN_TAG }, { was: 'spielzeug', tage: JEDEN_TAG }, { was: 'schuhe', tage: [1, 2, 3, 4, 5] }, { was: 'socken', tage: [6] }] },
+  schule: { punkteziel: 20, punktelohn: '', punktebild: 'geschenk', belohnung: 'zug', zurueck: '15:00', aufgaben: [{ was: 'tischwechsel', tage: JEDEN_TAG }, { was: 'spielzeug', tage: JEDEN_TAG }, { was: 'ranzen', tage: [0, 1, 2, 3, 4] }, { was: 'socken', tage: [6] }] },
+  kita: { punkteziel: 10, punktelohn: '', punktebild: 'geschenk', belohnung: 'konfetti', zurueck: '15:00', aufgaben: [{ was: 'tischwechsel', tage: JEDEN_TAG }, { was: 'spielzeug', tage: JEDEN_TAG }, { was: 'schuhe', tage: [1, 2, 3, 4, 5] }, { was: 'socken', tage: [6] }] },
 };
 
 export const VORGABE = {
@@ -60,6 +60,7 @@ export const VORGABE = {
   zeiten: { morgenAb: '5:45', morgenBis: '9:00', freiBis: '10:00', abendAb: '18:00', abendBis: '20:15', nachtAb: '22:00' },
   // Fußweg in Minuten bis zur Haltestelle
   weg: { plauen: 5, altplauen: 3 },
+  familienziel: { punkteziel: 50, punktelohn: '', punktebild: 'geschenk' }, // darauf zahlen beide Kinder ein, siehe daten/punkte.js
   pause: 20,          // Sekunden, bis der nächste Schritt gemeldet werden kann
   wach: { von: '6:30', bis: '8:30' }, // Montag bis Freitag geht der Bildschirm von selbst an und bleibt an, siehe Wecker in der App
   ton: true,

@@ -5,6 +5,7 @@ import { kitaPlan } from './abfahrten.js';
 import { ablauf, bettzeit, wechsle } from '../daten/ablauf.js';
 import { weg, vorfreude, schlafen, aufgaben, melde, wartet as aufgabeWartet } from '../daten/kindertag.js';
 import { belohnung, feiere, frageEltern, gibFrei, nochmal } from './belohnung.js';
+import { punkte, familie, nimmZurueck } from '../daten/punkte.js';
 import { ZEICHEN } from '../bilder.js';
 import { SCHRITTBILD, FIGUR, SZENE, TAGBILD, AUFGABENBILD } from '../kinderbilder.js';
 
@@ -160,7 +161,7 @@ function tagkarte(kind, nr, ctx) {
     const b = h('button', { class: `aufgabe${x.fertig ? ' fertig' : x.wartet ? ' wartet' : ''}`, type: 'button', 'aria-label': x.fertig ? `${x.name}, geschafft. Halten zum Zurücknehmen.` : `${x.name}. Finger halten, wenn es geschafft ist.` },
       h('span', { class: 'kreis', bild: ring }, h('span', { class: 'bild', bild: AUFGABENBILD[x.bild] }), x.fertig && h('span', { class: 'haken', bild: ZEICHEN.haken })), h('span', { class: 'wort' }, x.name));
     halten(b, { dauer: x.fertig ? 1200 : 900, frei: () => x.fertig || !aufgabeWartet(kind), tipp: () => sprich(x.fertig ? `${x.name} ist geschafft.` : aufgabeWartet(kind) ? `${x.sag} Danach kommst du zurück.` : `${x.sag} Geschafft? Dann lass den Finger auf dem Bild.`),
-      fertig: () => { melde(kind, x.was, !x.fertig); if (x.fertig) { gibFrei(kind, false); nochmal(kind, 'aufgaben'); } else { klang(); sprich(wartend() ? `Alles geschafft, ${kind.name}.` : `${x.name} ist geschafft.`); } ctx.neu(); } });
+      fertig: () => { melde(kind, x.was, !x.fertig); if (x.fertig) { gibFrei(kind, false); nochmal(kind, 'aufgaben'); nimmZurueck(kind, x.was); } else { klang(); sprich(wartend() ? `Alles geschafft, ${kind.name}.` : `${x.name} ist geschafft.`); } ctx.neu(); } });
     return h('li', {}, b);
   }
   return { el, update() {
@@ -192,6 +193,8 @@ export default {
       const text = h('small'), b = h('button', { type: 'button', bild, onclick: () => starte(teil) }, h('span', {}, h('b', {}, name), text));
       return { b, update() { const a = ablauf(), p = passt(teil, a); b.classList.toggle('passt', p); text.textContent = p && a.routine ? 'läuft gerade, öffnen' : p ? 'jetzt starten' : 'starten'; } };
     });
+    const ptext = h('small'), pknopf = h('button', { type: 'button', bild: TAGBILD.punkt, onclick: () => ctx.gehe('punkte') }, h('span', {}, h('b', {}, 'Punkte'), ptext));
+    knoepfe.push({ b: pknopf, update() { ptext.textContent = konfig.kinder.some(k => punkte(k).da) || familie().da ? 'Ziel geschafft!' : 'ansehen'; } });
     const uebersicht = h('div', { class: 'meintag' }, h('div', { class: 'tagkarten' }, karten.map(k => k.el)), h('div', { class: 'starter' }, knoepfe.map(k => k.b)));
 
     /** Zur üblichen Zeit läuft dieselbe Routine wie auf „Jetzt“. Sonst läuft sie nur hier und ohne Uhr. */

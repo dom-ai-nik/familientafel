@@ -1,5 +1,6 @@
 // Belohnung, wenn ein Kind fertig ist: Konfetti, Feuerwerk und Witz oder eine Fahrt mit der Dampflok. Liegt über allem und schließt von selbst.
 import { h, speicher, sprich, stille, geraeusch, jetzt, tagKey, minuteDesTages } from '../kern.js';
+import { offen as ohnePunkt, schreibGut } from '../daten/punkte.js';
 import { aufgaben } from '../daten/kindertag.js';
 import { naechsterWitz } from '../daten/witze.js';
 import { ZEICHEN } from '../bilder.js';
@@ -15,13 +16,14 @@ const passt = teil => { const m = minuteDesTages(jetzt()); return teil === 'aufg
 const spaet = teil => teil === 'abend' || (teil === 'aufgaben' && minuteDesTages(jetzt()) >= 17 * 60);
 /** teil: 'morgen', 'aufgaben' oder 'abend'. Ergebnis: 'da', 'aufgaben' (die fehlen noch), 'frei' (Eltern müssen noch freigeben) oder null. */
 export function belohnung(kind, teil) {
-  if (!ARTEN[kind.belohnung] || kind.belohnung === 'keine' || !passt(teil) || heute()[kind.id]?.includes(teil)) return null;
+  const ohne = !ARTEN[kind.belohnung] || kind.belohnung === 'keine'; // Punkte gibt es auch ohne Überraschung, dafür braucht es nur die Freigabe
+  if (ohne && (teil !== 'aufgaben' || heute().frei?.includes(kind.id)) || !passt(teil) || heute()[kind.id]?.includes(teil)) return null;
   const a = teil === 'morgen' ? [] : aufgaben(kind);
   if (teil === 'aufgaben' && !a.length) return null;
   return a.some(x => !x.fertig) ? 'aufgaben' : a.length && !heute().frei?.includes(kind.id) ? 'frei' : 'da';
 }
 /** Die Eltern haben die Aufgaben gesehen. Nimmt jemand danach einen Haken zurück, gilt die Freigabe nicht mehr. */
-export function gibFrei(kind, ja = true) { const z = heute(); z.frei = [...(z.frei || []).filter(x => x !== kind.id), ...(ja ? [kind.id] : [])]; speicher.schreib('belohnung', z); }
+export function gibFrei(kind, ja = true) { const z = heute(); z.frei = [...(z.frei || []).filter(x => x !== kind.id), ...(ja ? [kind.id] : [])]; speicher.schreib('belohnung', z); if (ja) schreibGut(kind); }
 /** Zurückgesetzt: Diese Überraschungen dürfen heute noch einmal kommen. */
 export function nochmal(kind, ...teile) { const z = heute(); z[kind.id] = (z[kind.id] || []).filter(t => !teile.includes(t)); speicher.schreib('belohnung', z); }
 
@@ -35,12 +37,12 @@ export function rechentor(gut, zurueck, ...oben) {
     h('button', { type: 'button', onclick: zurueck }, 'Zurück'), h('button', { type: 'button', onclick: () => tippe('0') }, 0), h('button', { type: 'button', onclick: () => tippe('weg') }, 'Löschen')), hinweis);
 }
 /** Fragt die Eltern, ob die Aufgaben wirklich erledigt sind. Danach startet die Überraschung. */
-let frage = null;
+let frage = null, danach = null; // danach: Nach der Überraschung sieht das Kind, wie seine Punkte ankommen
 export function frageEltern(kind, teil, ctx) {
   const app = document.getElementById('app'), zu = () => { frage?.remove(); frage = null; app.classList.remove('feiert'); };
   zu();
-  frage = h('section', { class: 'belohnung freigabe', role: 'dialog', 'aria-label': `Freigabe für ${kind.name}` }, rechentor(() => { zu(); gibFrei(kind); feiere(kind, teil, ctx); }, () => { zu(); ctx.neu(); },
-    h('h2', {}, `Für Eltern: Hat ${kind.name} alles erledigt?`), h('ul', {}, aufgaben(kind).map(x => h('li', {}, x.name))), h('p', { class: 'erklaer' }, 'Wenn nicht: Zurück tippen und den Finger auf die Aufgabe halten, dann ist sie wieder offen.')));
+  frage = h('section', { class: 'belohnung freigabe', role: 'dialog', 'aria-label': `Freigabe für ${kind.name}` }, rechentor(() => { zu(); gibFrei(kind); const zeige = () => ctx.gehe('punkte'); if (ARTEN[kind.belohnung] && kind.belohnung !== 'keine') { if (teil === 'aufgaben') danach = zeige; feiere(kind, teil, ctx); } else zeige(); }, () => { zu(); ctx.neu(); },
+    h('h2', {}, `Für Eltern: Hat ${kind.name} alles erledigt?`), h('ul', {}, aufgaben(kind).map(x => h('li', {}, x.name))), h('p', { class: 'erklaer' }, `${ohnePunkt(kind).length ? `Das gibt ${ohnePunkt(kind).length === 1 ? '1 Punkt' : ohnePunkt(kind).length + ' Punkte'}. ` : ''}Wenn etwas fehlt: Zurück tippen und den Finger auf die Aufgabe halten, dann ist sie wieder offen.`)));
   app.append(frage); app.classList.add('feiert');
 }
 const merke = (kind, teil) => { const z = heute(); z[kind.id] = [...(z[kind.id] || []), teil, ...(teil === 'abend' ? ['aufgaben'] : [])]; speicher.schreib('belohnung', z); };
@@ -57,13 +59,13 @@ export function feiere(kind, teil, ctx, probe = false) {
     /** Ruft f(Sekunden seit Beginn, Sekunden seit dem letzten Bild) bis zum Schließen auf. */
     male: f => { let start, alt; const lauf = t => { if (zu) return; start ??= t; f((t - start) / 1000, Math.min(0.05, (t - (alt ?? t)) / 1000)); alt = t; bild = requestAnimationFrame(lauf); }; bild = requestAnimationFrame(lauf); },
     zaehlt: () => { if (!probe) merke(kind, teil); },
-    schluss: () => { if (zu) return; zu = true; cancelAnimationFrame(bild); uhren.forEach(clearTimeout); el.remove(); app.classList.remove('feiert'); offen = null; ctx.neu(); const n = reihe.shift(); if (n) feiere(...n); } };
+    schluss: () => { if (zu) return; zu = true; cancelAnimationFrame(bild); uhren.forEach(clearTimeout); el.remove(); app.classList.remove('feiert'); offen = null; ctx.neu(); const n = reihe.shift(); if (n) feiere(...n); else { const d = danach; danach = null; d?.(); } } };
   const app = document.getElementById('app');
   offen = b; app.append(el); app.classList.add('feiert');
   (kind.belohnung === 'zug' ? zug : konfetti)(b);
   el.append(h('button', { class: 'rund zu', type: 'button', 'aria-label': 'Schließen', bild: ZEICHEN.zu || '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>', onclick: () => { stille(); b.schluss(); } }));
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') { reihe.length = 0; offen?.schluss(); if (frage) { frage.remove(); frage = null; document.getElementById('app').classList.remove('feiert'); } } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') { reihe.length = 0; danach = null; offen?.schluss(); if (frage) { frage.remove(); frage = null; document.getElementById('app').classList.remove('feiert'); } } });
 
 const zufall = (a, b) => a + Math.random() * (b - a);
 /** So lange braucht die Stimme höchstens für einen Satz. */

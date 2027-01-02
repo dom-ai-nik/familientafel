@@ -18,9 +18,10 @@ import hausM from './module/haus.js';
 import briefingM from './module/briefing.js';
 import elternM from './module/eltern.js';
 import vorhersageM from './module/vorhersage.js';
+import punkteM from './module/punkte.js';
 
 /** Neue Funktion? Modul schreiben, oben importieren, hier eintragen. */
-const MODULE = [jetztM, kinderM, kalenderM, busM, hausM, briefingM, elternM, vorhersageM];
+const MODULE = [jetztM, kinderM, kalenderM, busM, hausM, briefingM, elternM, vorhersageM, punkteM];
 
 const ab = () => (uhrVerstellt() ? jetzt() : null);
 /** Datenquellen: alle = Sekunden zwischen zwei Abfragen. */
@@ -114,7 +115,7 @@ function wacheAuf() {
 }
 
 // --- Neue Fassung der App: wird geladen, sobald gerade niemand tippt -------------------------
-const FASSUNG = '1.19.1'; // muss zu version.json passen
+const FASSUNG = '1.20.0'; // muss zu version.json passen
 async function pruefeFassung(sofort = false) {
   try {
     const v = (await (await fetch('./version.json', { cache: 'no-store' })).json()).version;
