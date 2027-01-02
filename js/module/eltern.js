@@ -48,10 +48,11 @@ function aufgabenliste(kind) {
       h('button', { class: 'knopf leise', type: 'button', onclick: () => { an.splice(an.indexOf(a), 1); sichere(); male(); } }, 'Entfernen'),
       h('div', { class: 'wochentage', role: 'group', 'aria-label': `${AUFGABEN[a.was].name}, Wochentage` }, KURZTAG.map(([n, kurz, lang]) => { const da = a.tage.includes(n);
         return h('button', { type: 'button', 'aria-label': lang, 'aria-pressed': da, disabled: !da && voll(n), onclick: () => { a.tage = da ? a.tage.filter(x => x !== n) : [...a.tage, n]; sichere(); male(); } }, kurz); })))),
-    aus.length ? h('li', { class: 'dazu' }, h('span', {}, 'Hinzufügen'), aus.map(w => h('button', { class: 'mini', type: 'button', 'aria-label': `${AUFGABEN[w].name} hinzufügen`, bild: AUFGABENBILD[w], onclick: () => { an.push({ was: w, tage: KURZTAG.map(x => x[0]).filter(n => !voll(n)) }); sichere(); male(); } }))) : '');
+    aus.length ? h('li', { class: 'dazu' }, h('select', { 'aria-label': `Aufgabe für ${kind.name} hinzufügen`, onchange: e => { an.push({ was: e.target.value, tage: KURZTAG.map(x => x[0]).filter(n => !voll(n)) }); sichere(); male(); } }, h('option', { value: '' }, 'Aufgabe hinzufügen'),
+      [4, 6].map(ab => h('optgroup', { label: `Ab ${ab} Jahren` }, aus.filter(w => AUFGABEN[w].ab === ab).map(w => h('option', { value: w }, AUFGABEN[w].name)))))) : '');
   };
   male();
-  return h('div', {}, h('h3', {}, 'Aufgaben'), h('p', { class: 'erklaer' }, `Höchstens ${AUFGABEN_AM_TAG} am Tag.`), ul);
+  return h('div', {}, h('h3', {}, 'Aufgaben'), h('p', { class: 'erklaer' }, `Höchstens ${AUFGABEN_AM_TAG} am Tag. Zum Wechseln erst eine entfernen oder einen Tag abwählen, dann unten eine neue hinzufügen.`), ul);
 }
 
 /** Morgens geht der Bildschirm von selbst an. Die Probe zeigt, ob Android das auf diesem Tablet zulässt. */

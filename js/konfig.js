@@ -16,33 +16,46 @@ export const SCHRITTE = {
 };
 
 /** Aufgaben, die ein Kind bekommen kann. Neue Aufgaben: hier eintragen, Bild in kinderbilder.js. */
+// ab: empfohlenes Alter, ordnet die Auswahl im Elternbereich. tischwechsel wird in kindertag.js jeden Tag zu Decken oder Abräumen, ranzen steht nur vor einem Schultag an.
 export const AUFGABEN = {
-  tisch:       { name: 'Tisch decken',       sag: 'Hilf beim Tischdecken.' },
-  blumen:      { name: 'Blumen gießen',      sag: 'Gieß die Blumen.' },
-  spielzeug:   { name: 'Spielzeug aufräumen', sag: 'Räum dein Spielzeug auf.' },
-  sportbeutel: { name: 'Sportbeutel packen', sag: 'Pack deinen Sportbeutel.' },
-  brotdose:    { name: 'Brotdose ausräumen', sag: 'Räum deine Brotdose aus.' },
-  haende:      { name: 'Hände waschen',      sag: 'Wasch dir die Hände.' },
-  lesen:       { name: 'Lesen',              sag: 'Lies ein bisschen.' },
-  waesche:     { name: 'Wäsche in den Korb', sag: 'Leg deine Wäsche in den Korb.' },
-  muell:       { name: 'Müll rausbringen',   sag: 'Hilf, den Müll rauszubringen.' },
-  haustier:    { name: 'Tier füttern',       sag: 'Füttere das Tier.' },
+  tischwechsel: { name: 'Tisch im Wechsel', sag: 'Hilf beim Tisch.', ab: 4 },
+  tisch:        { name: 'Tisch decken', sag: 'Hilf beim Tischdecken.', ab: 4 },
+  abraeumen:    { name: 'Tisch abräumen', sag: 'Hilf beim Tischabräumen.', ab: 4 },
+  spielzeug:    { name: 'Spielsachen aufräumen', sag: 'Räum deine Spielsachen auf.', ab: 4 },
+  schuhe:       { name: 'Schuhe und Jacke wegräumen', sag: 'Räum deine Schuhe und deine Jacke weg.', ab: 4 },
+  socken:       { name: 'Socken-Paare finden', sag: 'Finde die Socken, die zusammengehören.', ab: 4 },
+  waesche:      { name: 'Wäsche in den Korb', sag: 'Leg deine Wäsche in den Korb.', ab: 4 },
+  brotdose:     { name: 'Brotdose ausräumen', sag: 'Räum deine Brotdose aus.', ab: 4 },
+  bett:         { name: 'Bett machen', sag: 'Mach dein Bett.', ab: 4 },
+  buecher:      { name: 'Bücher ins Regal', sag: 'Stell deine Bücher ins Regal.', ab: 4 },
+  stifte:       { name: 'Stifte aufräumen', sag: 'Räum deine Stifte auf.', ab: 4 },
+  kleidung:     { name: 'Kleidung rauslegen', sag: 'Leg deine Kleidung für morgen raus.', ab: 4 },
+  obst:         { name: 'Obst waschen', sag: 'Wasch das Obst.', ab: 4 },
+  haustier:     { name: 'Tier füttern', sag: 'Füttere das Tier.', ab: 4 },
+  ranzen:       { name: 'Ranzen packen', sag: 'Pack deinen Ranzen für morgen.', ab: 6 },
+  sportbeutel:  { name: 'Sportbeutel packen', sag: 'Pack deinen Sportbeutel.', ab: 6 },
+  lesen:        { name: 'Lesen', sag: 'Lies ein bisschen.', ab: 6 },
+  besteck:      { name: 'Besteck einsortieren', sag: 'Sortier das Besteck ein.', ab: 6 },
+  falten:       { name: 'Wäsche falten', sag: 'Hilf beim Wäschefalten.', ab: 6 },
+  fegen:        { name: 'Boden fegen', sag: 'Feg den Boden.', ab: 6 },
+  post:         { name: 'Post holen', sag: 'Hol die Post aus dem Briefkasten.', ab: 6 },
+  muell:        { name: 'Müll rausbringen', sag: 'Hilf, den Müll rauszubringen.', ab: 6 },
 };
 const JEDEN_TAG = [0, 1, 2, 3, 4, 5, 6];
 /** Gilt, bis die Eltern etwas anderes einstellen. Auch für Tablets, deren Einstellungen älter sind. */
 const KINDVORGABE = {
-  schule: { belohnung: 'zug', zurueck: '15:00', aufgaben: [{ was: 'tisch', tage: JEDEN_TAG }, { was: 'blumen', tage: [3, 6] }] },
-  kita: { belohnung: 'konfetti', zurueck: '15:00', aufgaben: [{ was: 'spielzeug', tage: JEDEN_TAG }, { was: 'haende', tage: JEDEN_TAG }] },
+  schule: { belohnung: 'zug', zurueck: '15:00', aufgaben: [{ was: 'tischwechsel', tage: JEDEN_TAG }, { was: 'spielzeug', tage: JEDEN_TAG }, { was: 'ranzen', tage: [0, 1, 2, 3, 4] }, { was: 'socken', tage: [6] }] },
+  kita: { belohnung: 'konfetti', zurueck: '15:00', aufgaben: [{ was: 'tischwechsel', tage: JEDEN_TAG }, { was: 'spielzeug', tage: JEDEN_TAG }, { was: 'schuhe', tage: [1, 2, 3, 4, 5] }, { was: 'socken', tage: [6] }] },
 };
 
 export const VORGABE = {
   kinder: [
     { id: 'k1', name: 'Kind 1', figur: 'feuerwehr', ziel: 'schule', los: '7:30', bett: '19:00',
       morgens: ['anziehen', 'fruehstuecken', 'zaehne', 'jacke', 'tasche'],
-      abends: ['aufraeumen', 'schlafanzug', 'zaehne', 'toilette', 'buch'] },
+      abends: ['schlafanzug', 'zaehne', 'toilette', 'buch'] },
     { id: 'k2', name: 'Kind 2', figur: 'vogel', ziel: 'kita', los: '7:50', bett: '19:00',
       morgens: ['anziehen', 'fruehstuecken', 'zaehne', 'jacke', 'tasche'],
-      abends: ['aufraeumen', 'schlafanzug', 'zaehne', 'toilette', 'buch'] },
+      abends: ['schlafanzug', 'zaehne', 'toilette', 'buch'] },
   ],
   zeiten: { morgenAb: '5:45', morgenBis: '9:00', freiBis: '10:00', abendAb: '18:00', abendBis: '20:15', nachtAb: '22:00' },
   // Fußweg in Minuten bis zur Haltestelle
@@ -64,6 +77,12 @@ const verschmelze = (a, b) => {
 
 export const konfig = verschmelze(VORGABE, speicher.lies('konfig', undefined));
 for (const k of konfig.kinder) for (const [n, w] of Object.entries(KINDVORGABE[k.ziel] || KINDVORGABE.kita)) k[n] ??= structuredClone(w);
+// Einmalig der vereinbarte Aufgabenplan vom 2.1.2027, auch über ältere Einstellungen. Aufräumen ist seitdem Aufgabe und nicht mehr Abendschritt.
+if (konfig.plan !== 2) {
+  for (const k of konfig.kinder) { k.aufgaben = structuredClone((KINDVORGABE[k.ziel] || KINDVORGABE.kita).aufgaben); k.abends = k.abends.filter(x => x !== 'aufraeumen'); }
+  konfig.plan = 2;
+  if (speicher.lies('konfig', null)) speicher.schreib('konfig', konfig);
+}
 export function sichere() { speicher.schreib('konfig', konfig); }
 export function verbinde(quelle, namen = []) {
   konfig.quelle = quelle;
