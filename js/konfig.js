@@ -6,6 +6,7 @@ export const SCHRITTE = {
   anziehen:      { name: 'Anziehen',           sag: 'Zieh dich an.' },
   fruehstuecken: { name: 'Frühstücken',        sag: 'Geh frühstücken.' },
   zaehne:        { name: 'Zähne putzen',       sag: 'Putz dir die Zähne.' },
+  haare:         { name: 'Haare kämmen',       sag: 'Kämm dir die Haare.' },
   jacke:         { name: 'Schuhe und Jacke',   sag: 'Zieh Schuhe und Jacke an.' },
   tasche:        { name: 'Tasche nehmen',      sag: 'Nimm deine Tasche.' },
   aufraeumen:    { name: 'Aufräumen',          sag: 'Räum dein Spielzeug auf.' },
@@ -51,10 +52,10 @@ const KINDVORGABE = {
 export const VORGABE = {
   kinder: [
     { id: 'k1', name: 'Kind 1', figur: 'feuerwehr', ziel: 'schule', los: '7:30', bett: '19:00',
-      morgens: ['anziehen', 'fruehstuecken', 'zaehne', 'jacke', 'tasche'],
+      morgens: ['anziehen', 'fruehstuecken', 'zaehne', 'haare', 'jacke', 'tasche'],
       abends: ['schlafanzug', 'zaehne', 'toilette', 'buch'] },
     { id: 'k2', name: 'Kind 2', figur: 'vogel', ziel: 'kita', los: '7:50', bett: '19:00',
-      morgens: ['anziehen', 'fruehstuecken', 'zaehne', 'jacke', 'tasche'],
+      morgens: ['anziehen', 'fruehstuecken', 'zaehne', 'haare', 'jacke', 'tasche'],
       abends: ['schlafanzug', 'zaehne', 'toilette', 'buch'] },
   ],
   zeiten: { morgenAb: '5:45', morgenBis: '9:00', freiBis: '10:00', abendAb: '18:00', abendBis: '20:15', nachtAb: '22:00' },
@@ -82,6 +83,12 @@ for (const k of konfig.kinder) for (const [n, w] of Object.entries(KINDVORGABE[k
 if (konfig.plan !== 2) {
   for (const k of konfig.kinder) { k.aufgaben = structuredClone((KINDVORGABE[k.ziel] || KINDVORGABE.kita).aufgaben); k.abends = k.abends.filter(x => x !== 'aufraeumen'); }
   konfig.plan = 2;
+  if (speicher.lies('konfig', null)) speicher.schreib('konfig', konfig);
+}
+// Einmalig „Haare kämmen“ nach dem Zähneputzen, Wunsch vom 2.1.2027. Mehr als sieben Schritte hat keine Routine.
+if (!konfig.haare) {
+  if (speicher.lies('konfig', null)) for (const k of konfig.kinder) if (!k.morgens.includes('haare') && k.morgens.length < 7) k.morgens.splice(k.morgens.indexOf('zaehne') + 1 || k.morgens.length, 0, 'haare');
+  konfig.haare = true;
   if (speicher.lies('konfig', null)) speicher.schreib('konfig', konfig);
 }
 export function sichere() { speicher.schreib('konfig', konfig); }
